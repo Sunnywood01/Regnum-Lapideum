@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "regnum-lapideum",
+	"version": "${version}",
+	"name": "Regnum Lapideum",
+	"description": "Yummy rocky minerals",
+	"authors": [
+		"Sunnywo0d"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/regnum-lapideum/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.regnum_lapideum.RegnumLapideum"
+		],
+		"client": [
+			"com.regnum_lapideum.client.RegnumLapideumClient"
+		],
+		"fabric-datagen": [
+			"com.regnum_lapideum.client.RegnumLapideumDataGenerator"
+		]
+	},
+	"mixins": [
+		"regnum-lapideum.mixins.json",
+		{
+			"config": "regnum-lapideum.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
