@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "regnum-lapideum:item/chrysocolla"
+    "model": "regnum_lapideum:item/chrysocolla"
   }
 }

@@ -1,12 +1,19 @@
 package com.regnum_lapideum.item;
 
+import com.regnum_lapideum.RegnumLapideum;
+import com.regnum_lapideum.block.ModBlocks;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.ItemLore;
 
+import java.util.List;
 import java.util.function.Function;
 
 public class ModItems {
@@ -31,4 +38,18 @@ public class ModItems {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).
                 register((creativeTab)->creativeTab.accept(ModItems.CHRYSOCOLLA));
     }
+    public static final ResourceKey<CreativeModeTab> CUSTOM_CREATIVE_TAB_KEY = ResourceKey.create(
+		BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "minerals_tab"));
+
+    public static final CreativeModeTab CUSTOM_CREATIVE_TAB = FabricCreativeModeTab.builder()
+		.icon(() -> new ItemStack(ModItems.CHRYSOCOLLA))
+		.title(Component.translatable("mineralsTab.regnum_lapideum"))
+		.displayItems((params, output) -> {
+			output.accept(ModItems.CHRYSOCOLLA);
+
+			// The tab builder also accepts Blocks
+			output.accept(ModBlocks.CHRYSOCOLLAORE);
+		})
+
+            .build();
 }
