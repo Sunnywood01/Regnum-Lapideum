@@ -43,6 +43,19 @@ public class ModBlocks {
             BlockBehaviour.Properties.of().sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()
     );
 
+    public static final Block BAUXITE = register(
+            ModBlockItemsId.BAUXITE,
+            Block::new,
+            BlockBehaviour.Properties.of().sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()
+    );
+
+
+    public static final Block PYRITE_ORE = register(
+            ModBlockItemsId.PYRITE_ORE,
+            Block::new,
+            BlockBehaviour.Properties.of().sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()
+    );
+
     public static void initialize() {
     }
 }

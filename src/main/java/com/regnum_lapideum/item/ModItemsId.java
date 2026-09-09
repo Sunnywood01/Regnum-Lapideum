@@ -12,4 +12,7 @@ public class ModItemsId {
     }
 
     public static final ResourceKey<Item> CHRYSOCOLLA = create("chrysocolla");
+
+
+    public static final ResourceKey<Item> PYRITE_CRYSTAL = create("pyrite_crystal");
 }

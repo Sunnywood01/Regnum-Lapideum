@@ -22,7 +22,7 @@
 			"com.regnum_lapideum.client.RegnumLapideumClient"
 		],
 		"fabric-datagen": [
-			"com.regnum_lapideum.client.RegnumLapideumDataGenerator"
+			"com.regnum_lapideum.client.datagen.RegnumLapideumDataGenerator"
 		]
 	},
 	"mixins": [

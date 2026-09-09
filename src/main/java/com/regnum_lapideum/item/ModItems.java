@@ -30,6 +30,10 @@ public class ModItems {
     public static final Item CHRYSOCOLLA = register(com.regnum_lapideum.item.ModItemsId.CHRYSOCOLLA,
             Item::new, new Item.Properties());
 
+
+    public static final Item PYRITE_CRYSTAL = register(ModItemsId.PYRITE_CRYSTAL,
+            Item::new, new Item.Properties());
+
     public static void initialize() {
         // Get the event for modifying entries in the ingredients group.
         // And register an event handler that adds our suspicious item to the ingredients group.
@@ -42,13 +46,18 @@ public class ModItems {
 		BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "minerals_tab"));
 
     public static final CreativeModeTab CUSTOM_CREATIVE_TAB = FabricCreativeModeTab.builder()
-		.icon(() -> new ItemStack(ModItems.CHRYSOCOLLA))
+		.icon(() -> new ItemStack(ModItems.PYRITE_CRYSTAL))
 		.title(Component.translatable("mineralsTab.regnum_lapideum"))
 		.displayItems((params, output) -> {
-			output.accept(ModItems.CHRYSOCOLLA);
 
-			// The tab builder also accepts Blocks
+            // Items
+			output.accept(ModItems.CHRYSOCOLLA);
+            output.accept(ModItems.PYRITE_CRYSTAL);
+
+			// Blocks
 			output.accept(ModBlocks.CHRYSOCOLLAORE);
+            output.accept(ModBlocks.BAUXITE);
+            output.accept(ModBlocks.PYRITE_ORE);
 		})
 
             .build();

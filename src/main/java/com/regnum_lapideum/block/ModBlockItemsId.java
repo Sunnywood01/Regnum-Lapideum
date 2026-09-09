@@ -17,4 +17,10 @@ public class ModBlockItemsId {
 
     public static final BlockItemId CHRYSOCOLLAORE =
             create("chrysocollaore");
+
+    public static final BlockItemId BAUXITE =
+        create("bauxite");
+
+    public static final BlockItemId PYRITE_ORE =
+            create("pyrite_ore");
 }
