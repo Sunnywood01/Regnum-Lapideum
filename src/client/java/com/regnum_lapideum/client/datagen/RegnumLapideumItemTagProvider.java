@@ -1,0 +1,53 @@
+package com.regnum_lapideum.client.datagen;
+
+import com.regnum_lapideum.RegnumLapideum;
+import com.regnum_lapideum.block.ModBlockItemsId;
+import com.regnum_lapideum.item.ModItemsId;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.references.BlockItemId;
+import net.minecraft.references.BlockItemIds;
+import net.minecraft.references.ItemIds;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+
+import java.util.concurrent.CompletableFuture;
+
+public class RegnumLapideumItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
+    public RegnumLapideumItemTagProvider (FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+        super(output, registriesFuture);
+    }
+
+    public static final TagKey<Item>minerals= TagKey.create(Registries.ITEM, Identifier.
+            fromNamespaceAndPath(RegnumLapideum.MOD_ID,"minerals"));
+
+    @Override
+    protected void addTags(HolderLookup.Provider wrapperLookup) {
+        builder(minerals)
+
+                .add(ItemIds.RAW_COPPER)
+                .add(ItemIds.RAW_GOLD)
+                .add(ItemIds.RAW_IRON)
+
+                .add(BlockItemIds.ICE)
+                .add(BlockItemIds.PACKED_ICE)
+                .add(BlockItemIds.BLUE_ICE)
+
+                .add(ModItemsId.CHRYSOCOLLA)
+                .add(ModItemsId.PYRITE_CRYSTAL)
+
+                .addOptionalTag(ItemTags.IRON_ORES)
+
+                .add(ModBlockItemsId.PYRITE_ORE)
+                .add(ModBlockItemsId.CHRYSOCOLLAORE)
+                .add(ModBlockItemsId.BAUXITE)
+
+                .forceAddTag(ItemTags.TRIM_MATERIALS)
+                .setReplace(true);
+    }
+}

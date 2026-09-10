@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "got_mineral": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#regnum_lapideum:minerals"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": "Get your first mineral",
+    "icon": {
+      "id": "regnum_lapideum:pyrite_ore"
+    },
+    "title": "The Kingdom of Minerals"
+  },
+  "requirements": [
+    [
+      "got_mineral"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

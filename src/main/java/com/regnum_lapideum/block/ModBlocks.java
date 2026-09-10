@@ -40,20 +40,29 @@ public class ModBlocks {
     public static final Block CHRYSOCOLLAORE = register(
             ModBlockItemsId.CHRYSOCOLLAORE,
             Block::new,
-            BlockBehaviour.Properties.of().sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()
+            BlockBehaviour.Properties.of().
+                    sound(SoundType.DRIPSTONE_BLOCK).
+                    requiresCorrectToolForDrops()
+                    .destroyTime(3.0f) // Hrd = 2 a 4
     );
 
     public static final Block BAUXITE = register(
             ModBlockItemsId.BAUXITE,
             Block::new,
-            BlockBehaviour.Properties.of().sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()
+            BlockBehaviour.Properties.of().
+                    sound(SoundType.DRIPSTONE_BLOCK).
+                    requiresCorrectToolForDrops()
+                    .destroyTime(2.8f) // Hrd = 1 a 3
     );
 
 
     public static final Block PYRITE_ORE = register(
             ModBlockItemsId.PYRITE_ORE,
             Block::new,
-            BlockBehaviour.Properties.of().sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.DRIPSTONE_BLOCK)
+                    .requiresCorrectToolForDrops()
+                    .destroyTime(3.4f) // Hrd = 6
     );
 
     public static void initialize() {

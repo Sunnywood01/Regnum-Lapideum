@@ -11,6 +11,10 @@ public class RegnumLapideumDataGenerator implements DataGeneratorEntrypoint {
 
 		pack.addProvider(RegnumLapideumEnglishLangProvider::new);
 		pack.addProvider(RegnumLapideumModModelProvider::new);
+		pack.addProvider(RegnumLapideumBlockLootTableProvider::new);
+		pack.addProvider(RegnumLapideumAdvancementProvider::new);
+		pack.addProvider(RegnumLapideumItemTagProvider::new);
+		pack.addProvider(RegnumLapideumBlockTagProvider::new);
 
 	}
 }
