@@ -2,12 +2,17 @@ package com.regnum_lapideum;
 
 import com.regnum_lapideum.block.ModBlocks;
 import com.regnum_lapideum.item.ModItems;
+import com.regnum_lapideum.tag.ModBlockTags;
+import com.regnum_lapideum.worldgen.RegnumLapideumWorldPlacedFeatures;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
+import net.minecraft.world.level.levelgen.GenerationStep;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -27,14 +32,22 @@ public class RegnumLapideum implements ModInitializer {
 
 		ModItems.initialize();
 		ModBlocks.initialize();
+
+		// Spawns everywhere in the overworld
+		BiomeModifications.addFeature(
+				BiomeSelectors.foundInOverworld(),
+				GenerationStep.Decoration.UNDERGROUND_ORES,
+				RegnumLapideumWorldPlacedFeatures.PYRITE_ORE_VEIN_PLACED_KEY
+		);
+
 		// Register the group.
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CUSTOM_CREATIVE_TAB_KEY, CUSTOM_CREATIVE_TAB);
 
-		// This code runs as soon as Minecraft is in a mod-load-rea	dy state.
+		// This code runs as soon as Minecraft is in a mod-load-ready state.
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 
-		LOGGER.info("Hello Fabric world!");
+		LOGGER.info("Hello Mineralia Kingdom!");
 	}
 
 	public static Identifier id(String path) {

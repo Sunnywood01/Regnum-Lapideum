@@ -1,0 +1,77 @@
+package com.regnum_lapideum.worldgen;
+
+import com.regnum_lapideum.RegnumLapideum;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.heightproviders.BiasedToBottomHeight;
+import net.minecraft.world.level.levelgen.heightproviders.TrapezoidHeight;
+import net.minecraft.world.level.levelgen.heightproviders.UniformHeight;
+import net.minecraft.world.level.levelgen.placement.*;
+
+import java.util.List;
+
+public class RegnumLapideumWorldPlacedFeatures {
+    public static void configure(BootstrapContext<PlacedFeature> context) {
+
+        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+
+        List<PlacementModifier> pyriteOreVeinModifiers = List.of(
+                CountPlacement.of(10),
+                BiomeFilter.biome(),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(
+                        VerticalAnchor.absolute(50),
+                        VerticalAnchor.absolute(0))
+                )
+        );
+        // BiasedToBottomHeight.of
+        // (VerticalAnchor.BOTTOM, VerticalAnchor.absolute(0), 3))
+        //
+        // The function of each modifier listed is as follows:
+        //
+        // CountPlacement: Roughly the amount of instances of this feature (in this case veins) per chunk
+        //
+        // BiomeFilter: Allows us to control what biomes/dimensions it spawns (we'll do more with this later)
+        //
+        // InSquarePlacement: Spreads the features more pseudo-randomly
+        //
+        // HeightRangePlacement: Specifies the range of y coordinates where a feature can spawn;
+        //  v                          Trees n' surface structures should include the modifier
+        //  v                          PlacedFeatures.WORLD_SURFACE_WG_HEIGHTMAP
+        //  v                         instead to make sure the tree spawns on the surface.
+        // it supports three main types of distributions:
+        //
+        // + Uniform: All Y values within the range are equally likely to contain the feature.
+        //
+        // If you're unsure, just use this one.
+        //
+        // + Trapezoid: Y values closer to the median Y value have a higher probability of containing the feature.
+        //
+        // + Biased-Bottom: Uses a logarithmic scale where lower Y values are more likely to get the feature.
+        //
+        // It receives a starting Y coordinate, below which the feature never spawns.
+        // The second argument is the maximum height where the feature can spawn.
+        // The third argument defines a range in blocks over which the maximum probability is extended.
+
+        context.register(
+                PYRITE_ORE_VEIN_PLACED_KEY,
+                new PlacedFeature(
+                        configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.PYRITE_ORE_VEIN_CONFIGURED_KEY),
+                        pyriteOreVeinModifiers
+                )
+        );
+
+    }
+
+    public static final ResourceKey<PlacedFeature> PYRITE_ORE_VEIN_PLACED_KEY =
+            ResourceKey.create(
+                    Registries.PLACED_FEATURE,
+                    Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "pyrite_ore_vein")
+            );
+
+}

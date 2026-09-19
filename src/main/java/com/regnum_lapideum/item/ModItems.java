@@ -34,6 +34,13 @@ public class ModItems {
     public static final Item PYRITE_CRYSTAL = register(ModItemsId.PYRITE_CRYSTAL,
             Item::new, new Item.Properties());
 
+
+    public static final Item CINNABAR_POWDER = register(ModItemsId.CINNABAR_POWDER,
+            Item::new, new Item.Properties());
+
+    public static final Item ROCK_SALT = register(ModItemsId.ROCK_SALT,
+            Item::new, new Item.Properties());
+
     public static void initialize() {
         // Get the event for modifying entries in the ingredients group.
         // And register an event handler that adds our suspicious item to the ingredients group.
