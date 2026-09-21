@@ -3,6 +3,11 @@
   "block.regnum_lapideum.chrysocollaore": "Chrysocolla Ore",
   "block.regnum_lapideum.pyrite_ore": "Pyrite Ore",
   "item.regnum_lapideum.chrysocolla": "Chrysocolla",
+  "item.regnum_lapideum.cinnabar_powder": "Cinnabar Powder",
+  "item.regnum_lapideum.halite": "Halite",
+  "item.regnum_lapideum.iron_ball": "Iron balls",
   "item.regnum_lapideum.pyrite_crystal": "Pyrite Crystal",
+  "item.regnum_lapideum.pyrite_gun": "Pyrite Wheel-Lock",
+  "item.regnum_lapideum.rock_hammer": "Rock Hammer",
   "mineralsTab.regnum_lapideum": "Minerals"
 }

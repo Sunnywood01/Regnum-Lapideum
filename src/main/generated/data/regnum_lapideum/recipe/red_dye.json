@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "regnum_lapideum:cinnabar_powder"
+  ],
+  "result": {
+    "id": "minecraft:red_dye"
+  }
+}

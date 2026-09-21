@@ -14,7 +14,7 @@ public class ModBlockItemsId {
 
         return BlockItemId.create(id, id);
     }
-
+     // mismo q items ids, registras aqui los bloques, SIEMPRE RECUERDA AÑADIRLOS A LA TAB DE CREATIVO
     public static final BlockItemId CHRYSOCOLLAORE =
             create("chrysocollaore");
 
@@ -23,4 +23,7 @@ public class ModBlockItemsId {
 
     public static final BlockItemId PYRITE_ORE =
             create("pyrite_ore");
+
+    public static final BlockItemId ROCK_SALT =
+            create("salt_ore");
 }

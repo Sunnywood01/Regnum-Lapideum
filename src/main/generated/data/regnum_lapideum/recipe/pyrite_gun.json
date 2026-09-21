@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "multi_bench",
+  "key": {
+    "i": "minecraft:copper_ingot",
+    "n": "minecraft:iron_nugget",
+    "p": "regnum_lapideum:pyrite_crystal",
+    "w": "#minecraft:planks"
+  },
+  "pattern": [
+    "n  ",
+    "pii",
+    "wn "
+  ],
+  "result": {
+    "id": "regnum_lapideum:pyrite_gun"
+  }
+}

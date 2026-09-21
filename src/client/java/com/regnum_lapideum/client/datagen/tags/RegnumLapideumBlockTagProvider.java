@@ -1,22 +1,14 @@
-package com.regnum_lapideum.client.datagen;
+package com.regnum_lapideum.client.datagen.tags;
 
 import java.util.concurrent.CompletableFuture;
 
-import com.regnum_lapideum.RegnumLapideum;
 import com.regnum_lapideum.block.ModBlockItemsId;
 import com.regnum_lapideum.tag.ModBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.references.BlockItemIds;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 
 public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
     public RegnumLapideumBlockTagProvider(

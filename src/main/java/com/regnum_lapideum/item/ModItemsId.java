@@ -10,13 +10,19 @@ public class ModItemsId {
     public static ResourceKey<Item> create(String name) {
         return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, name));
     }
-
+    // aqui registras los items, intenta ordenarlos w pq si no se t pierden cuando sean muchos
     public static final ResourceKey<Item> CHRYSOCOLLA = create("chrysocolla");
 
-
     public static final ResourceKey<Item> PYRITE_CRYSTAL = create("pyrite_crystal");
+    public static final ResourceKey<Item> SULPHUR_CRYSTAL = create("sulfur_crystal");
 
     public static final ResourceKey<Item> CINNABAR_POWDER = create("cinnabar_powder");
 
-    public static final ResourceKey<Item> ROCK_SALT = create("rock_salt");
+    public static final ResourceKey<Item> HALITE = create("halite");
+
+    public static final ResourceKey<Item> PYRITE_GUN = create("pyrite_gun");
+
+    public static final ResourceKey<Item> IRON_BALL = create("iron_ball");
+
+    public static final ResourceKey<Item> ROCK_HAMMER = create("rock_hammer");
 }

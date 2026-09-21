@@ -1,8 +1,13 @@
 package com.regnum_lapideum;
 
 import com.regnum_lapideum.block.ModBlocks;
+import com.regnum_lapideum.effect.ModEffects;
+import com.regnum_lapideum.entity.ModEntityTypes;
+import com.regnum_lapideum.hammer.HammerBreaking;
+import com.regnum_lapideum.item.IronBallsItem;
 import com.regnum_lapideum.item.ModItems;
-import com.regnum_lapideum.tag.ModBlockTags;
+import com.regnum_lapideum.item.PyriteGunItem;
+import com.regnum_lapideum.item.RockHammerItem;
 import com.regnum_lapideum.worldgen.RegnumLapideumWorldPlacedFeatures;
 import net.fabricmc.api.ModInitializer;
 
@@ -32,6 +37,13 @@ public class RegnumLapideum implements ModInitializer {
 
 		ModItems.initialize();
 		ModBlocks.initialize();
+		ModEffects.initialize();
+		ModEntityTypes.initialize();
+
+		HammerBreaking.initialize();
+		RockHammerItem.initialize();
+		PyriteGunItem.initialize();
+		IronBallsItem.initialize();
 
 		// Spawns everywhere in the overworld
 		BiomeModifications.addFeature(

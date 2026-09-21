@@ -1,4 +1,4 @@
-package com.regnum_lapideum.client.datagen;
+package com.regnum_lapideum.client.datagen.lang;
 
 import com.regnum_lapideum.block.ModBlocks;
 import com.regnum_lapideum.item.ModItems;
@@ -9,7 +9,7 @@ import net.minecraft.core.HolderLookup;
 import java.util.concurrent.CompletableFuture;
 
 public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
-    protected RegnumLapideumEnglishLangProvider (FabricPackOutput dataOutput,
+    public RegnumLapideumEnglishLangProvider (FabricPackOutput dataOutput,
                                                  CompletableFuture<HolderLookup.Provider> registryLookup) {
         // Specifying en_us is optional, as it's the default language code
         super(dataOutput, "en_us", registryLookup);
@@ -20,7 +20,13 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
             TranslationBuilder translationBuilder) {
 
         translationBuilder.add(ModItems.PYRITE_CRYSTAL, "Pyrite Crystal");
+        translationBuilder.add(ModItems.PYRITE_GUN, "Pyrite Wheel-Lock");
         translationBuilder.add(ModItems.CHRYSOCOLLA, "Chrysocolla");
+        translationBuilder.add(ModItems.HALITE, "Halite");
+        translationBuilder.add(ModItems.IRON_BALL, "Iron balls");
+        translationBuilder.add(ModItems.ROCK_HAMMER, "Rock Hammer");
+        translationBuilder.add(ModItems.CINNABAR_POWDER, "Cinnabar Powder");
+
 
         translationBuilder.add(ModBlocks.PYRITE_ORE, "Pyrite Ore");
         translationBuilder.add(ModBlocks.CHRYSOCOLLAORE, "Chrysocolla Ore");

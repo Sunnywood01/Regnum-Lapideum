@@ -2,6 +2,7 @@ package com.regnum_lapideum.item;
 
 import com.regnum_lapideum.RegnumLapideum;
 import com.regnum_lapideum.block.ModBlocks;
+import com.regnum_lapideum.tier.ModTiers;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
@@ -27,6 +28,9 @@ public class ModItems {
         return item;
     }
 
+
+    // ==================== REGISTRO DE ITEMS ============================
+
     public static final Item CHRYSOCOLLA = register(com.regnum_lapideum.item.ModItemsId.CHRYSOCOLLA,
             Item::new, new Item.Properties());
 
@@ -34,12 +38,30 @@ public class ModItems {
     public static final Item PYRITE_CRYSTAL = register(ModItemsId.PYRITE_CRYSTAL,
             Item::new, new Item.Properties());
 
+    public static final Item SULPHUR_CRYSTAL = register(ModItemsId.SULPHUR_CRYSTAL,
+            Item::new, new Item.Properties());
 
     public static final Item CINNABAR_POWDER = register(ModItemsId.CINNABAR_POWDER,
             Item::new, new Item.Properties());
 
-    public static final Item ROCK_SALT = register(ModItemsId.ROCK_SALT,
+    public static final Item HALITE = register(ModItemsId.HALITE,
             Item::new, new Item.Properties());
+
+    public static final Item ROCK_HAMMER = register(ModItemsId.ROCK_HAMMER,
+            props -> new RockHammerItem(ModTiers.ROCK_HAMMER, props),
+            new Item.Properties()
+    );
+
+    public static final Item PYRITE_GUN = register(ModItemsId.PYRITE_GUN,
+            PyriteGunItem::new, new Item.Properties().stacksTo(1)
+    );
+
+    public static final Item IRON_BALL = register(ModItemsId.IRON_BALL,
+            IronBallsItem::new, new Item.Properties().stacksTo(16)
+    );
+
+    // ================= TERMINA REGISTRO DE ITEMS ======================
+
 
     public static void initialize() {
         // Get the event for modifying entries in the ingredients group.
@@ -51,7 +73,9 @@ public class ModItems {
     }
     public static final ResourceKey<CreativeModeTab> CUSTOM_CREATIVE_TAB_KEY = ResourceKey.create(
 		BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "minerals_tab"));
+    // nombre de la tab en el inventario de creativo
 
+    // =================== AQUI AÑADES OBJETOS A LA TAB, RECUERDALO =================================
     public static final CreativeModeTab CUSTOM_CREATIVE_TAB = FabricCreativeModeTab.builder()
 		.icon(() -> new ItemStack(ModItems.PYRITE_CRYSTAL))
 		.title(Component.translatable("mineralsTab.regnum_lapideum"))
@@ -60,12 +84,18 @@ public class ModItems {
             // Items
 			output.accept(ModItems.CHRYSOCOLLA);
             output.accept(ModItems.PYRITE_CRYSTAL);
-
+            output.accept(ModItems.PYRITE_GUN);
+            output.accept(ModItems.SULPHUR_CRYSTAL);
+            output.accept(ModItems.CINNABAR_POWDER);
+            output.accept(ModItems.ROCK_HAMMER);
+            output.accept(ModItems.HALITE);
+            output.accept(ModItems.IRON_BALL);
 			// Blocks
 			output.accept(ModBlocks.CHRYSOCOLLAORE);
             output.accept(ModBlocks.BAUXITE);
             output.accept(ModBlocks.PYRITE_ORE);
+            output.accept(ModBlocks.ROCK_SALT);
+            // output.accept(ModBlocks.);
 		})
-
-            .build();
+            .build(); // contruir wazzaaaaaaa
 }

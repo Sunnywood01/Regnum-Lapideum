@@ -2,7 +2,6 @@ package com.regnum_lapideum.client.datagen;
 
 import com.regnum_lapideum.RegnumLapideum;
 import com.regnum_lapideum.block.ModBlocks;
-import com.regnum_lapideum.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
 import net.minecraft.advancements.Advancement;
@@ -13,17 +12,14 @@ import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
-import static com.regnum_lapideum.client.datagen.RegnumLapideumItemTagProvider.minerals;
+import static com.regnum_lapideum.client.datagen.tags.RegnumLapideumItemTagProvider.minerals;
 
 public class RegnumLapideumAdvancementProvider extends FabricAdvancementProvider {
     protected RegnumLapideumAdvancementProvider (FabricPackOutput output, CompletableFuture<HolderLookup.Provider>

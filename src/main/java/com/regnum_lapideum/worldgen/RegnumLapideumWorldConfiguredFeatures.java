@@ -21,12 +21,11 @@ public class RegnumLapideumWorldConfiguredFeatures {
             ResourceKey.create(
                     Registries.CONFIGURED_FEATURE,
                     Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "pyrite_ore_vein")
-            );
+            ); // Testea en 7801357209111031676
+    // aqui arriba creas las congiguraciones y las tags que se les asignan
 
 
     public static void configure(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-
-
         List<OreConfiguration.TargetBlockState> pyriteOreConfig =
                 List.of(
                         OreConfiguration.target(
@@ -37,13 +36,13 @@ public class RegnumLapideumWorldConfiguredFeatures {
                                 new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES),
                                 ModBlocks.PYRITE_ORE.defaultBlockState()
                         )
-                );
+                ); // Aqui se añaden las tags a las configs hechas maás arriBA
 
         context.register(
                 PYRITE_ORE_VEIN_CONFIGURED_KEY,
                 new ConfiguredFeature<>(
                         Feature.ORE,
-                        new OreConfiguration(pyriteOreConfig, 10)) // x is the MAX blocks per vein
+                        new OreConfiguration(pyriteOreConfig, 6)) // x is the MAX blocks per vein
         );
     }
 }

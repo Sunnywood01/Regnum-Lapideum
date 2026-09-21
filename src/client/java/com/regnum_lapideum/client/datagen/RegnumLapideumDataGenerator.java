@@ -1,5 +1,10 @@
 package com.regnum_lapideum.client.datagen;
 
+import com.regnum_lapideum.client.datagen.lang.RegnumLapideumEnglishLangProvider;
+import com.regnum_lapideum.client.datagen.lang.RegnumLapideumSpanishLangProvider;
+import com.regnum_lapideum.client.datagen.recipe.RegnumLapideumRecipeProvider;
+import com.regnum_lapideum.client.datagen.tags.RegnumLapideumBlockTagProvider;
+import com.regnum_lapideum.client.datagen.tags.RegnumLapideumItemTagProvider;
 import com.regnum_lapideum.worldgen.RegnumLapideumWorldConfiguredFeatures;
 import com.regnum_lapideum.worldgen.RegnumLapideumWorldPlacedFeatures;
 import com.regnum_lapideum.client.datagen.worldgen.RegnumLapideumWorldgenProvider;
@@ -15,12 +20,14 @@ public class RegnumLapideumDataGenerator implements DataGeneratorEntrypoint {
 		FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
 
 		pack.addProvider(RegnumLapideumEnglishLangProvider::new);
+		pack.addProvider(RegnumLapideumSpanishLangProvider::new);
 		pack.addProvider(RegnumLapideumModModelProvider::new);
 		pack.addProvider(RegnumLapideumBlockLootTableProvider::new);
 		pack.addProvider(RegnumLapideumAdvancementProvider::new);
 		pack.addProvider(RegnumLapideumItemTagProvider::new);
 		pack.addProvider(RegnumLapideumBlockTagProvider::new);
 		pack.addProvider(RegnumLapideumWorldgenProvider::new);
+		pack.addProvider(RegnumLapideumRecipeProvider::new);
 
 
 	}

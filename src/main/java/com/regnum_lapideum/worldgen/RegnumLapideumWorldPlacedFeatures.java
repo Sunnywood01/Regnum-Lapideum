@@ -21,7 +21,7 @@ public class RegnumLapideumWorldPlacedFeatures {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
 
         List<PlacementModifier> pyriteOreVeinModifiers = List.of(
-                CountPlacement.of(10),
+                CountPlacement.of(5),
                 BiomeFilter.biome(),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(
@@ -64,7 +64,7 @@ public class RegnumLapideumWorldPlacedFeatures {
                         configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.PYRITE_ORE_VEIN_CONFIGURED_KEY),
                         pyriteOreVeinModifiers
                 )
-        );
+        ); // registrar la feature (feto creature)
 
     }
 
@@ -72,6 +72,6 @@ public class RegnumLapideumWorldPlacedFeatures {
             ResourceKey.create(
                     Registries.PLACED_FEATURE,
                     Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "pyrite_ore_vein")
-            );
+            ); // el tag de la feature
 
 }

@@ -65,6 +65,15 @@ public class ModBlocks {
                     .destroyTime(3.4f) // Hrd = 6
     );
 
+    public static final Block ROCK_SALT = register(
+            ModBlockItemsId.ROCK_SALT,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.DRIPSTONE_BLOCK)
+                    .requiresCorrectToolForDrops()
+                    .destroyTime(3.4f) // Hrd = 6
+    );
+
     public static void initialize() {
     }
 }
