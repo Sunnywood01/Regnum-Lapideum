@@ -26,6 +26,7 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.IRON_BALL, "Iron balls");
         translationBuilder.add(ModItems.ROCK_HAMMER, "Rock Hammer");
         translationBuilder.add(ModItems.CINNABAR_POWDER, "Cinnabar Powder");
+        translationBuilder.add(ModItems.SULPHUR_CRYSTAL, "Sulfur Crystal");
 
 
         translationBuilder.add(ModBlocks.PYRITE_ORE, "Pyrite Ore");

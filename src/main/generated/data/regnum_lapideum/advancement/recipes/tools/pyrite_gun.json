@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_pyrite_gun": {
+    "has_pyrite_crystal": {
       "conditions": {
         "items": [
           {
-            "items": "regnum_lapideum:pyrite_gun"
+            "items": "regnum_lapideum:pyrite_crystal"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_pyrite_gun"
+      "has_pyrite_crystal"
     ]
   ],
   "rewards": {

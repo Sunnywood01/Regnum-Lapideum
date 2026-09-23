@@ -8,21 +8,27 @@ import com.regnum_lapideum.item.IronBallsItem;
 import com.regnum_lapideum.item.ModItems;
 import com.regnum_lapideum.item.PyriteGunItem;
 import com.regnum_lapideum.item.RockHammerItem;
+import com.regnum_lapideum.potion.ModPotions;
 import com.regnum_lapideum.worldgen.RegnumLapideumWorldPlacedFeatures;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import static com.regnum_lapideum.effect.ModEffects.DIMINISH;
 import static com.regnum_lapideum.item.ModItems.CUSTOM_CREATIVE_TAB;
 import static com.regnum_lapideum.item.ModItems.CUSTOM_CREATIVE_TAB_KEY;
+import static com.regnum_lapideum.potion.ModPotions.DIMINISH_POTION;
 
 public class RegnumLapideum implements ModInitializer {
 	public static final String MOD_ID = "regnum_lapideum";
@@ -45,6 +51,17 @@ public class RegnumLapideum implements ModInitializer {
 		PyriteGunItem.initialize();
 		IronBallsItem.initialize();
 
+		ModPotions.initialize();
+		FabricPotionBrewingBuilder.BUILD.register(builder -> {
+			builder.addMix(
+					// Input potion.
+					Potions.THICK,
+					// Ingredient
+					ModItems.CINNABAR_POWDER,
+					// Output potion.
+					DIMINISH_POTION
+			);
+		});
 		// Spawns everywhere in the overworld
 		BiomeModifications.addFeature(
 				BiomeSelectors.foundInOverworld(),

@@ -56,7 +56,7 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
 
                         .group("multi_bench") // Put it in a group called "multi_bench"
                         // - groups are shown in one slot in the recipe book
-                        .unlockedBy(getHasName(ModItems.PYRITE_GUN), has(ModItems.PYRITE_GUN))
+                        .unlockedBy(getHasName(ModItems.PYRITE_CRYSTAL), has(ModItems.PYRITE_CRYSTAL))
                         .save(output);
 
                 shaped(RecipeCategory.TOOLS, ModItems.ROCK_HAMMER, 1)
@@ -71,7 +71,7 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
 
                         .group("multi_bench") // Put it in a group called "multi_bench"
                         // - groups are shown in one slot in the recipe book
-                        .unlockedBy(getHasName(ModItems.PYRITE_GUN), has(ModItems.PYRITE_GUN))
+                        .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                         .save(output);
 
                 doorBuilder(Items.OAK_DOOR, Ingredient.of(Items.OAK_BUTTON)) // Using a helper method!

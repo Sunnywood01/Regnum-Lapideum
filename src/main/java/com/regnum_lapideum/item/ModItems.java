@@ -79,7 +79,7 @@ public class ModItems {
     public static final CreativeModeTab CUSTOM_CREATIVE_TAB = FabricCreativeModeTab.builder()
 		.icon(() -> new ItemStack(ModItems.PYRITE_CRYSTAL))
 		.title(Component.translatable("mineralsTab.regnum_lapideum"))
-		.displayItems((params, output) -> {
+		.displayItems((params, output) -> { // RECUERDA ORDENAR LA LISTA
 
             // Items
 			output.accept(ModItems.CHRYSOCOLLA);

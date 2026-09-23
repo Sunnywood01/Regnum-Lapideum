@@ -33,7 +33,7 @@ public class HammerBreaking {
                     }
                     if (blockState.is(Blocks.CINNABAR)) {
                         drops.clear();
-                        if (random.nextFloat() < 0.70F) {drops.add(new ItemStack(ModItems.CINNABAR_POWDER,
+                        if (random.nextFloat() < 0.85F) {drops.add(new ItemStack(ModItems.CINNABAR_POWDER,
                                 random.nextIntBetweenInclusive(1, 3)));}
                     // Misma wea con el cinabrio
                     }
