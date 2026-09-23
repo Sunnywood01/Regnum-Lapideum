@@ -30,13 +30,13 @@ public class HammerBreaking {
                         //numero es el porcentaje y este segundo es cuánto suelta
                     // registro de sulfur, RECUERDA SIEMPRE LLAMARLO SULFUR PQ FOKIN MOJANG CREE Q ES MEJOR SULFUR
                     // QUE SULPHUR, MALDITOZ, pero aja luego busca meter GAMBLING AYSHI, probabilidades and such
-
+                    }
                     if (blockState.is(Blocks.CINNABAR)) {
                         drops.clear();
                         if (random.nextFloat() < 0.70F) {drops.add(new ItemStack(ModItems.CINNABAR_POWDER,
                                 random.nextIntBetweenInclusive(1, 3)));}
                     // Misma wea con el cinabrio
-                }}
+                    }
                 }
         );
     }
