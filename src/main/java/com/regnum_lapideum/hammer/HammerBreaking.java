@@ -11,25 +11,32 @@ public class HammerBreaking {
 
         LootTableEvents.MODIFY_DROPS.register
                 ((holder, context, drops) -> {
+
+
                     var tool = context.getOptionalParameter(LootContextParams.TOOL);
                     if (tool == null) {return;} // TE QUEDASTE UNA HORA PARA ENTERARTE Q ERA "params" Y NO "parameters"
                     // Recierda eso waza
+
+                    if (!tool.is(ModItems.ROCK_HAMMER)) {return;}
+                    // Aquí pondré la detección de bloques rotos con rock hammer
+                    var random = context.getRandom(); // meto estoo para q sean random o probabilidad random
 
                     var blockState = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
                     if (blockState == null) {return;}
                     if (blockState.is(Blocks.SULFUR)) {
                         drops.clear();
-                        drops.add(new ItemStack(ModItems.SULPHUR_CRYSTAL));return;}
+                        if (random.nextFloat() < 0.70F) {drops.add(new ItemStack(ModItems.SULPHUR_CRYSTAL,
+                                random.nextIntBetweenInclusive(1, 2)));} // Este es la cantidad random, el primer
+                        //numero es el porcentaje y este segundo es cuánto suelta
                     // registro de sulfur, RECUERDA SIEMPRE LLAMARLO SULFUR PQ FOKIN MOJANG CREE Q ES MEJOR SULFUR
                     // QUE SULPHUR, MALDITOZ, pero aja luego busca meter GAMBLING AYSHI, probabilidades and such
 
                     if (blockState.is(Blocks.CINNABAR)) {
                         drops.clear();
-                        drops.add(new ItemStack(ModItems.CINNABAR_POWDER));}
+                        if (random.nextFloat() < 0.70F) {drops.add(new ItemStack(ModItems.CINNABAR_POWDER,
+                                random.nextIntBetweenInclusive(1, 3)));}
                     // Misma wea con el cinabrio
-
-                    if (!tool.is(ModItems.ROCK_HAMMER)) {return;}
-                    // Aquí pondré la detección de bloques.
+                }}
                 }
         );
     }
