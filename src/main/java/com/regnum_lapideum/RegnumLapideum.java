@@ -29,6 +29,7 @@ import static com.regnum_lapideum.effect.ModEffects.DIMINISH;
 import static com.regnum_lapideum.item.ModItems.CUSTOM_CREATIVE_TAB;
 import static com.regnum_lapideum.item.ModItems.CUSTOM_CREATIVE_TAB_KEY;
 import static com.regnum_lapideum.potion.ModPotions.DIMINISH_POTION;
+import static com.regnum_lapideum.potion.ModPotions.DIMINISH_POTION_II;
 
 public class RegnumLapideum implements ModInitializer {
 	public static final String MOD_ID = "regnum_lapideum";
@@ -52,6 +53,7 @@ public class RegnumLapideum implements ModInitializer {
 		IronBallsItem.initialize();
 
 		ModPotions.initialize();
+		// Copy
 		FabricPotionBrewingBuilder.BUILD.register(builder -> {
 			builder.addMix(
 					// Input potion.
@@ -62,6 +64,19 @@ public class RegnumLapideum implements ModInitializer {
 					DIMINISH_POTION
 			);
 		});
+		// Paste WAZAH
+
+		FabricPotionBrewingBuilder.BUILD.register(builder -> {
+			builder.addMix(
+					// Input potion.
+					DIMINISH_POTION,
+					// Ingredient
+					Items.GLOWSTONE_DUST,
+					// Output potion.
+					DIMINISH_POTION_II
+			);
+		});
+
 		// Spawns everywhere in the overworld
 		BiomeModifications.addFeature(
 				BiomeSelectors.foundInOverworld(),

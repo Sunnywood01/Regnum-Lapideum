@@ -1,7 +1,9 @@
 package com.regnum_lapideum.client.datagen.lang;
 
 import com.regnum_lapideum.block.ModBlocks;
+import com.regnum_lapideum.effect.ModEffects;
 import com.regnum_lapideum.item.ModItems;
+import com.regnum_lapideum.potion.ModPotions;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
@@ -28,6 +30,15 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.CINNABAR_POWDER, "Cinnabar Powder");
         translationBuilder.add(ModItems.SULPHUR_CRYSTAL, "Sulfur Crystal");
 
+        translationBuilder.add(
+                "effect.regnum_lapideum.diminishing",
+                "Diminishing"
+        ); // Aqui los efectos
+
+        translationBuilder.add(
+                "item.minecraft.potion.effect.diminish",
+                "Potion of Diminishing"
+        ); // Aqui las pociones de los efectos
 
         translationBuilder.add(ModBlocks.PYRITE_ORE, "Pyrite Ore");
         translationBuilder.add(ModBlocks.CHRYSOCOLLAORE, "Chrysocolla Ore");
