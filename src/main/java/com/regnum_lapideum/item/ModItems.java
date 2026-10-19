@@ -95,6 +95,8 @@ public class ModItems {
             output.accept(ModBlocks.BAUXITE);
             output.accept(ModBlocks.PYRITE_ORE);
             output.accept(ModBlocks.ROCK_SALT);
+            output.accept(ModBlocks.STIBNITE);
+            output.accept(ModBlocks.GALENA_ORE);
             // output.accept(ModBlocks.);
 		})
             .build(); // contruir wazzaaaaaaa

@@ -40,6 +40,16 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
                 "Potion of Diminishing"
         ); // Aqui las pociones de los efectos
 
+        translationBuilder.add(
+                "item.minecraft.potion.effect.diminish_ii",
+                "Potion of Diminishing II"
+        ); // Aqui las pociones de los efectos
+
+        translationBuilder.add(
+                "effect.regnum_lapideum.diminishing_ii",
+                "Diminishing II"
+        ); // Aqui los efectos
+
         translationBuilder.add(ModBlocks.PYRITE_ORE, "Pyrite Ore");
         translationBuilder.add(ModBlocks.CHRYSOCOLLAORE, "Chrysocolla Ore");
         translationBuilder.add(ModBlocks.BAUXITE, "Bauxite");

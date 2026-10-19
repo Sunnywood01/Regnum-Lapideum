@@ -1,9 +1,11 @@
 {
   "block.regnum_lapideum.bauxite": "Bauxite",
-  "block.regnum_lapideum.chrysocollaore": "Chrysocolla Ore",
+  "block.regnum_lapideum.chrysocolla_ore": "Chrysocolla Ore",
   "block.regnum_lapideum.pyrite_ore": "Pyrite Ore",
   "effect.regnum_lapideum.diminishing": "Diminishing",
+  "effect.regnum_lapideum.diminishing_ii": "Diminishing II",
   "item.minecraft.potion.effect.diminish": "Potion of Diminishing",
+  "item.minecraft.potion.effect.diminish_ii": "Potion of Diminishing II",
   "item.regnum_lapideum.chrysocolla": "Chrysocolla",
   "item.regnum_lapideum.cinnabar_powder": "Cinnabar Powder",
   "item.regnum_lapideum.halite": "Halite",

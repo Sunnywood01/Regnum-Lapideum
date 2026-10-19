@@ -16,14 +16,27 @@ public class ModBlockItemsId {
     }
      // mismo q items ids, registras aqui los bloques, SIEMPRE RECUERDA AÑADIRLOS A LA TAB DE CREATIVO
     public static final BlockItemId CHRYSOCOLLAORE =
-            create("chrysocollaore");
+            create("chrysocolla_ore");
 
+    // OH
     public static final BlockItemId BAUXITE =
         create("bauxite");
 
+    //azufre
     public static final BlockItemId PYRITE_ORE =
             create("pyrite_ore");
+    public static final BlockItemId GALENA_ORE =
+            create("galena_ore");
+    public static final BlockItemId STIBNITE =
+            create("stibnite");
 
+    //sales
     public static final BlockItemId ROCK_SALT =
-            create("salt_ore");
+            create("halite_ore");
+
+    // silicatos
+    public static final BlockItemId CITRINE =
+            create("citrine");
+    public static final BlockItemId CITRINE_CLUSTER =
+            create("citrine_cluster");
 }

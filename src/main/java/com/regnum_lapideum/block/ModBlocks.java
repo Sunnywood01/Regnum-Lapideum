@@ -5,12 +5,16 @@ import net.fabricmc.api.ModInitializer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.BlockItemId;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 import java.util.function.Function;
 
@@ -54,7 +58,7 @@ public class ModBlocks {
                     requiresCorrectToolForDrops()
                     .destroyTime(2.8f) // Hrd = 1 a 3
     );
-
+    // eStos 2 ya tienen block model hecho a mano y chaqueta
 
     public static final Block PYRITE_ORE = register(
             ModBlockItemsId.PYRITE_ORE,
@@ -73,6 +77,54 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .destroyTime(3.4f) // Hrd = 6
     );
+
+    // ===================================== BATCH 2 =?=======================================
+
+    public static final Block GALENA_ORE = register(
+            ModBlockItemsId.GALENA_ORE,
+            Block::new,
+            BlockBehaviour.Properties.of().
+                    sound(SoundType.DRIPSTONE_BLOCK).
+                    requiresCorrectToolForDrops()
+                    .destroyTime(3.0f) // Hrd = 2 a 4
+    );
+
+    public static final Block STIBNITE = register(
+            ModBlockItemsId.STIBNITE,
+            p -> new AmethystClusterBlock(7.0F, 10.0F, p),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(2.0F)
+                    .lightLevel(statex -> 1)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+
+
+    // RECUERDA CREAR EL RESTO DE BUDDINGS Y EL GENERADOR
+    public static final Block CITRINE_CLUSTER = register(
+            ModBlockItemsId.CITRINE_CLUSTER,
+            p -> new AmethystClusterBlock(7.0F, 10.0F, p),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F)
+                    .lightLevel(statex -> 6)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block CITRINE = register(
+            ModBlockItemsId.CITRINE,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST)
+                    .requiresCorrectToolForDrops()
+                    .destroyTime(1.5f)
+    );
+
 
     public static void initialize() {
     }

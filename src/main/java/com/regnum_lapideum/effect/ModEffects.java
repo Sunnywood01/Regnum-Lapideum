@@ -16,12 +16,12 @@ import java.util.function.BiConsumer;
 // Aqui regstras los efectos q iré añadiendo, crea una public static class y el nombre y extiendes a mobeffect
 public class ModEffects {
 
-    public static final Holder<MobEffect> DIMINISH = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,RegnumLapideum.
-            id("diminishing"), new DiminishEffectII());
-
     public static final Holder<MobEffect> DIMINISH_II = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,RegnumLapideum.id
-            ("diminishing_II"), new DiminishEffect());
+            ("diminishing_ii"), new DiminishEffectII());
     // registro del efecto d reducir cantidad total de hp
+
+    public static final Holder<MobEffect> DIMINISH = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,RegnumLapideum.
+            id("diminishing"), new DiminishEffect());
 
     public static class DiminishEffect extends MobEffect { // el efecto rancio
 
@@ -42,7 +42,7 @@ public class ModEffects {
 
         public DiminishEffectII() {
             super(MobEffectCategory.HARMFUL, 0x7B8C8F);
-            addAttributeModifier(Attributes.MAX_HEALTH, RegnumLapideum.id("diminishing_health_II"),
+            addAttributeModifier(Attributes.MAX_HEALTH, RegnumLapideum.id("diminishing_health_ii"),
                     -6.0
                     , AttributeModifier.Operation.ADD_VALUE);
         }

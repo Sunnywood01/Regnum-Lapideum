@@ -14,13 +14,12 @@
                     Registry.registerForHolder(
                             BuiltInRegistries.POTION, ModPotionIds.DIMINISH_POTION, // potion id igual q item ids
                             new Potion("diminish", new MobEffectInstance( // el registro de la pocion
-                                    ModEffects.DIMINISH,1800, 0))); // la duracion del efecto, el efecto
-
+                                    ModEffects.DIMINISH,1800, 0)));
+                                                        // la duracion del efecto, el efecto
         public static final Holder<Potion> DIMINISH_POTION_II =
                 Registry.registerForHolder(
                         BuiltInRegistries.POTION, ModPotionIds.DIMINISH_POTION_II, // potion id igual q item ids
-                        new Potion("diminish", new MobEffectInstance( // el registro de la pocion
+                        new Potion("diminish_ii", new MobEffectInstance( // el registro de la pocion
                                 ModEffects.DIMINISH_II,1200, 0)));
-
         public static void initialize() {}
     }

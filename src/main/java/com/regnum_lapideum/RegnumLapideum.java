@@ -65,7 +65,6 @@ public class RegnumLapideum implements ModInitializer {
 			);
 		});
 		// Paste WAZAH
-
 		FabricPotionBrewingBuilder.BUILD.register(builder -> {
 			builder.addMix(
 					// Input potion.
@@ -91,7 +90,7 @@ public class RegnumLapideum implements ModInitializer {
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 
-		LOGGER.info("Hello Mineralia Kingdom!");
+		LOGGER.info("HERE I GO SAN FRANDISCO");
 	}
 
 	public static Identifier id(String path) {

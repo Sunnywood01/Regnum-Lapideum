@@ -11,7 +11,8 @@ public class ModItemsId {
         return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, name));
     }
     // aqui registras los items, intenta ordenarlos w pq si no se t pierden cuando sean muchos
-    public static final ResourceKey<Item> CHRYSOCOLLA = create("chrysocolla");
+    public static final ResourceKey<Item> CHRYSOCOLLA = create("chrysocolla"); //ya tiene model no hacerlo en datagen
+
 
     public static final ResourceKey<Item> PYRITE_CRYSTAL = create("pyrite_crystal");
     public static final ResourceKey<Item> SULPHUR_CRYSTAL = create("sulfur_crystal");
