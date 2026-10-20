@@ -19,12 +19,15 @@
     "water_color": "#3f76e4"
   },
   "features": [
-    [],
     [
+      "regnum_lapideum:citrine_formation",
+      "regnum_lapideum:rose_quartz_formation",
+      "regnum_lapideum:amethyst_formation"
     ],
     [
       "minecraft:amethyst_geode",
-      "regnum_lapideum:citrine_geode"
+      "regnum_lapideum:citrine_geode",
+      "regnum_lapideum:rose_quartz_geode"
     ],
     [
       "minecraft:monster_room",
@@ -57,6 +60,9 @@
       "minecraft:disk_sand",
       "minecraft:disk_clay",
       "minecraft:disk_gravel"
+    ],
+    [
+      "regnum_lapideum:growin_crystals"
     ],
     [
       "minecraft:glow_lichen",

@@ -1,7 +1,12 @@
 {
   "block.regnum_lapideum.bauxite": "Bauxite",
   "block.regnum_lapideum.chrysocolla_ore": "Chrysocolla Ore",
+  "block.regnum_lapideum.citrine": "Citrine",
+  "block.regnum_lapideum.citrine_cluster": "Citrine Cluster",
   "block.regnum_lapideum.pyrite_ore": "Pyrite Ore",
+  "block.regnum_lapideum.rose_quartz": "Rose Quartz",
+  "block.regnum_lapideum.rose_quartz_cluster": "Rose Quartz Cluster",
+  "block.regnum_lapideum.stibnite": "Stibnite",
   "effect.regnum_lapideum.diminishing": "Diminishing",
   "effect.regnum_lapideum.diminishing_ii": "Diminishing II",
   "item.minecraft.potion.effect.diminish": "Potion of Diminishing",

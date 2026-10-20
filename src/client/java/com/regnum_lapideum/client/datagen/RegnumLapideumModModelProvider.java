@@ -20,18 +20,47 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
 
-        // iNTENTOS DE METER CLUSTER DE CITRINE
-        blockStateModelGenerator.createAmethystCluster(
-                ModBlocks.CITRINE_CLUSTER
-        );
+
 
         blockStateModelGenerator.createTrivialCube(ModBlocks.PYRITE_ORE);
         blockStateModelGenerator.createTrivialCube(ModBlocks.ROCK_SALT);
-        blockStateModelGenerator.createTrivialCube(ModBlocks.CITRINE);
         blockStateModelGenerator.createTrivialCube(ModBlocks.GALENA_ORE);
 
         blockStateModelGenerator.createAmethystCluster(
                 ModBlocks.STIBNITE
+        );
+
+        // iNTENTOS DE METER CLUSTER DE CITRINE
+        blockStateModelGenerator.createTrivialCube(ModBlocks.CITRINE);
+        blockStateModelGenerator.createTrivialCube(ModBlocks.BUDDING_CITRINE);
+
+        blockStateModelGenerator.createTrivialCube(ModBlocks.ROSE_QUARTZ);
+        blockStateModelGenerator.createTrivialCube(ModBlocks.BUDDING_ROSE);
+
+        blockStateModelGenerator.createAmethystCluster(
+                ModBlocks.CITRINE_CLUSTER
+        );
+        blockStateModelGenerator.createAmethystCluster(
+                ModBlocks.SMALL_CITRINE_BUD
+        );
+        blockStateModelGenerator.createAmethystCluster(
+                ModBlocks.MEDIUM_CITRINE_BUD
+        );
+        blockStateModelGenerator.createAmethystCluster(
+                ModBlocks.LARGE_CITRINE_BUD
+        );
+
+        blockStateModelGenerator.createAmethystCluster(
+                ModBlocks.SMALL_ROSE_BUD
+        );
+        blockStateModelGenerator.createAmethystCluster(
+                ModBlocks.MEDIUM_ROSE_BUD
+        );
+        blockStateModelGenerator.createAmethystCluster(
+                ModBlocks.LARGE_ROSE_BUD
+        );
+        blockStateModelGenerator.createAmethystCluster(
+                ModBlocks.ROSE_QUARTZ_CLUSTER
         );
     }
 
@@ -50,6 +79,35 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
 
         itemModelGenerator.generateFlatItem(
                 ModBlocks.CITRINE_CLUSTER.asItem(),
+                ModelTemplates.FLAT_ITEM
+        );
+        itemModelGenerator.generateFlatItem(
+                ModBlocks.SMALL_CITRINE_BUD.asItem(),
+                ModelTemplates.FLAT_ITEM
+        );
+        itemModelGenerator.generateFlatItem(
+                ModBlocks.MEDIUM_CITRINE_BUD.asItem(),
+                ModelTemplates.FLAT_ITEM
+        );
+        itemModelGenerator.generateFlatItem(
+                ModBlocks.LARGE_CITRINE_BUD.asItem(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        itemModelGenerator.generateFlatItem(
+                ModBlocks.ROSE_QUARTZ_CLUSTER.asItem(),
+                ModelTemplates.FLAT_ITEM
+        );
+        itemModelGenerator.generateFlatItem(
+                ModBlocks.SMALL_ROSE_BUD.asItem(),
+                ModelTemplates.FLAT_ITEM
+        );
+        itemModelGenerator.generateFlatItem(
+                ModBlocks.MEDIUM_ROSE_BUD.asItem(),
+                ModelTemplates.FLAT_ITEM
+        );
+        itemModelGenerator.generateFlatItem(
+                ModBlocks.LARGE_ROSE_BUD.asItem(),
                 ModelTemplates.FLAT_ITEM
         );
 

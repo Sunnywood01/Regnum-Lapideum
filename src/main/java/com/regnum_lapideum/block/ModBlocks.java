@@ -96,7 +96,7 @@ public class ModBlocks {
                     .mapColor(MapColor.COLOR_BLACK)
                     .forceSolidOn()
                     .noOcclusion()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.GLASS)
                     .strength(2.0F)
                     .lightLevel(statex -> 1)
                     .pushReaction(PushReaction.DESTROY)
@@ -119,7 +119,121 @@ public class ModBlocks {
     public static final Block CITRINE = register(
             ModBlockItemsId.CITRINE,
             Block::new,
+            BlockBehaviour.Properties.of()                    .mapColor(MapColor.COLOR_ORANGE)
+
+                    .sound(SoundType.AMETHYST)
+                    .requiresCorrectToolForDrops()
+                    .destroyTime(1.5f)
+    );
+    public static final Block SMALL_CITRINE_BUD = register(
+            ModBlockItemsId.SMALL_CITRINE_BUD,
+            p -> new AmethystClusterBlock(3.0F, 4.0F, p),
             BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F)
+                    .lightLevel(statex -> 1)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block MEDIUM_CITRINE_BUD = register(
+            ModBlockItemsId.MEDIUM_CITRINE_BUD,
+            p -> new AmethystClusterBlock(4.0F, 6.0F, p),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F)
+                    .lightLevel(statex -> 3)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block LARGE_CITRINE_BUD = register(
+            ModBlockItemsId.LARGE_CITRINE_BUD,
+            p -> new AmethystClusterBlock(5.0F, 7.0F, p),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F)
+                    .lightLevel(statex -> 5)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block BUDDING_CITRINE = register(
+            ModBlockItemsId.BUDDING_CITRINE,
+            p -> new BuddingCitrineBlock(p),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .randomTicks()
+                    .sound(SoundType.AMETHYST)
+                    .requiresCorrectToolForDrops()
+                    .destroyTime(1.5f));
+    //=================================================================0
+    // MISMO PARA R.QUARTZ
+    public static final Block ROSE_QUARTZ_CLUSTER = register(
+            ModBlockItemsId.ROSE_QUARTZ_CLUSTER,
+            p -> new AmethystClusterBlock(7.0F, 10.0F, p),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PINK)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F)
+                    .lightLevel(statex -> 7)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block SMALL_ROSE_BUD = register(
+            ModBlockItemsId.SMALL_ROSE_BUD,
+            p -> new AmethystClusterBlock(3.0F, 4.0F, p),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PINK)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F)
+                    .lightLevel(statex -> 1)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block MEDIUM_ROSE_BUD = register(
+            ModBlockItemsId.MEDIUM_ROSE_BUD,
+            p -> new AmethystClusterBlock(4.0F, 6.0F, p),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PINK)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F)
+                    .lightLevel(statex -> 3)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block LARGE_ROSE_BUD = register(
+            ModBlockItemsId.LARGE_ROSE_BUD,
+            p -> new AmethystClusterBlock(5.0F, 7.0F, p),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PINK)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F)
+                    .lightLevel(statex -> 5)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block ROSE_QUARTZ = register(
+            ModBlockItemsId.ROSE_QUARTZ,
+            Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK)
+                    .sound(SoundType.AMETHYST)
+                    .requiresCorrectToolForDrops()
+                    .destroyTime(1.5f)
+    );
+    public static final Block BUDDING_ROSE = register(
+            ModBlockItemsId.BUDDING_ROSE,
+            p -> new BuddingRoseBlock(p),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PINK)
+                    .randomTicks()
                     .sound(SoundType.AMETHYST)
                     .requiresCorrectToolForDrops()
                     .destroyTime(1.5f)

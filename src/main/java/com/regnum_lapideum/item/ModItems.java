@@ -97,6 +97,20 @@ public class ModItems {
             output.accept(ModBlocks.ROCK_SALT);
             output.accept(ModBlocks.STIBNITE);
             output.accept(ModBlocks.GALENA_ORE);
+            output.accept(ModBlocks.ROSE_QUARTZ);
+            output.accept(ModBlocks.BUDDING_ROSE);
+            output.accept(ModBlocks.SMALL_ROSE_BUD);
+            output.accept(ModBlocks.MEDIUM_ROSE_BUD);
+            output.accept(ModBlocks.LARGE_ROSE_BUD);
+            output.accept(ModBlocks.ROSE_QUARTZ_CLUSTER);
+
+            output.accept(ModBlocks.CITRINE);
+            output.accept(ModBlocks.BUDDING_CITRINE);
+            output.accept(ModBlocks.SMALL_CITRINE_BUD);
+            output.accept(ModBlocks.MEDIUM_CITRINE_BUD);
+            output.accept(ModBlocks.LARGE_CITRINE_BUD);
+            output.accept(ModBlocks.CITRINE_CLUSTER);
+
             // output.accept(ModBlocks.);
 		})
             .build(); // contruir wazzaaaaaaa

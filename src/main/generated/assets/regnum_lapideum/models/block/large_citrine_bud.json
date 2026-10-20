@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "regnum_lapideum:block/large_citrine_bud"
+  }
+}

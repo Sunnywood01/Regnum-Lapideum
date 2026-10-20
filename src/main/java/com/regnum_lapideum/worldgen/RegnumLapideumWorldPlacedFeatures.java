@@ -1,6 +1,7 @@
 package com.regnum_lapideum.worldgen;
 
 import com.regnum_lapideum.RegnumLapideum;
+import com.regnum_lapideum.world.ModBiomes;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -21,7 +22,7 @@ public class RegnumLapideumWorldPlacedFeatures {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
 
         List<PlacementModifier> pyriteOreVeinModifiers = List.of(
-                CountPlacement.of(5),
+                CountPlacement.of(3),
                 BiomeFilter.biome(),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(
@@ -29,6 +30,47 @@ public class RegnumLapideumWorldPlacedFeatures {
                         VerticalAnchor.absolute(0))
                 )
         );
+
+        List<PlacementModifier> growinCrystalsModifiers = List.of(
+            CountPlacement.of(16), // Más grande numero = más intentos de generarlo
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56),VerticalAnchor.absolute(8))
+                        ),BiomeFilter.biome()
+        ); context.register(GROWIN_CRYSTALS_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.GROWIN_CRYSTALS_CONFIGURED_KEY),growinCrystalsModifiers)
+        );
+
+        List<PlacementModifier> citrineFormationModifiers = List.of
+                (CountPlacement.of(8) // placement x chunks
+                , InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(
+                                VerticalAnchor.absolute(-56),
+                                VerticalAnchor.absolute(8)
+                        )), BiomeFilter.biome()); context.register( CITRINE_FORMATION_PLACED_KEY,
+                new PlacedFeature(configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.
+                        CITRINE_FORMATION_CONFIGURED_KEY), citrineFormationModifiers)
+        );
+
+        List<PlacementModifier> roseQuartzFormationModifiers = List.of(
+                CountPlacement.of(8) // placements chunks
+                , InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(
+                                VerticalAnchor.absolute(-56),
+                                VerticalAnchor.absolute(8))), BiomeFilter.biome()); context.register
+                (ROSE_QUARTZ_FORMATION_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures
+                        .ROSE_QUARTZ_FORMATION_CONFIGURED_KEY), roseQuartzFormationModifiers)
+        );
+
+        List<PlacementModifier> amethystFormationModifiers = List.of(
+                CountPlacement.of(8) // placements chunks
+                , InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(
+                        VerticalAnchor.absolute(-56),
+                        VerticalAnchor.absolute(8))), BiomeFilter.biome()); context.register
+                (AMETHYST_FORMATION_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures
+                        .AMETHYST_FORMATION_CONFIGURED_KEY), amethystFormationModifiers)
+                );
+
+
         // BiasedToBottomHeight.of
         // (VerticalAnchor.BOTTOM, VerticalAnchor.absolute(0), 3))
         //
@@ -73,5 +115,18 @@ public class RegnumLapideumWorldPlacedFeatures {
                     Registries.PLACED_FEATURE,
                     Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "pyrite_ore_vein")
             ); // el tag de la feature
+    public static final ResourceKey<PlacedFeature> GROWIN_CRYSTALS_PLACED_KEY = ResourceKey.create(
+            Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID
+                    , "growin_crystals"));
+    public static final ResourceKey<PlacedFeature> CITRINE_FORMATION_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
+                    Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "citrine_formation")
+            );
+
+    public static final ResourceKey<PlacedFeature> ROSE_QUARTZ_FORMATION_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
+                    Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "rose_quartz_formation")
+            );
+    public static final ResourceKey<PlacedFeature> AMETHYST_FORMATION_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "amethyst_formation")
+    );
 
 }

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "regnum_lapideum:block/medium_rose_bud",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "regnum_lapideum:block/medium_rose_bud",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "regnum_lapideum:block/medium_rose_bud",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "regnum_lapideum:block/medium_rose_bud",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "regnum_lapideum:block/medium_rose_bud"
+    },
+    "facing=west": {
+      "model": "regnum_lapideum:block/medium_rose_bud",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

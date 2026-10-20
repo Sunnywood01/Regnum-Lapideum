@@ -3,6 +3,7 @@ package com.regnum_lapideum;
 import com.regnum_lapideum.block.ModBlocks;
 import com.regnum_lapideum.effect.ModEffects;
 import com.regnum_lapideum.entity.ModEntityTypes;
+import com.regnum_lapideum.feature.ModFeatures;
 import com.regnum_lapideum.hammer.HammerBreaking;
 import com.regnum_lapideum.item.IronBallsItem;
 import com.regnum_lapideum.item.ModItems;
@@ -42,6 +43,7 @@ public class RegnumLapideum implements ModInitializer {
 	@Override
 	public void onInitialize() {
 
+		ModFeatures.initialize();
 		ModItems.initialize();
 		ModBlocks.initialize();
 		ModEffects.initialize();

@@ -39,4 +39,27 @@ public class ModBlockItemsId {
             create("citrine");
     public static final BlockItemId CITRINE_CLUSTER =
             create("citrine_cluster");
+    public static final BlockItemId BUDDING_CITRINE =
+            create("budding_citrine");
+
+    public static final BlockItemId ROSE_QUARTZ_CLUSTER =
+            create("rose_quartz_cluster");
+    public static final BlockItemId ROSE_QUARTZ =
+            create("rose_quartz");
+    public static final BlockItemId BUDDING_ROSE =
+            create("budding_rose_quartz");
+
+    // Buds y variaciones
+    public static final BlockItemId SMALL_CITRINE_BUD =
+            create("small_citrine_bud");
+    public static final BlockItemId MEDIUM_CITRINE_BUD =
+            create("medium_citrine_bud");
+    public static final BlockItemId LARGE_CITRINE_BUD =
+            create("large_citrine_bud");
+    public static final BlockItemId SMALL_ROSE_BUD =
+            create("small_rose_bud");
+    public static final BlockItemId MEDIUM_ROSE_BUD =
+            create("medium_rose_bud");
+    public static final BlockItemId LARGE_ROSE_BUD =
+            create("large_rose_bud");
 }
