@@ -23,7 +23,24 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
         builder(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlockItemsId.CHRYSOCOLLAORE)
                 .add(ModBlockItemsId.PYRITE_ORE)
-                .add(ModBlockItemsId.BAUXITE);
+                .add(ModBlockItemsId.BAUXITE)
+                .add(ModBlockItemsId.GALENA_ORE)
+                .add(ModBlockItemsId.ROCK_SALT)
+                .add(ModBlockItemsId.STIBNITE)
+
+                // Todos los clusters, siligatos y etc.
+                .add(ModBlockItemsId.CITRINE)
+                .add(ModBlockItemsId.CITRINE_CLUSTER)
+                .add(ModBlockItemsId.BUDDING_CITRINE)
+                .add(ModBlockItemsId.SMALL_CITRINE_BUD) 
+                .add(ModBlockItemsId.MEDIUM_CITRINE_BUD)
+                .add(ModBlockItemsId.LARGE_CITRINE_BUD)
+                .add(ModBlockItemsId.ROSE_QUARTZ)
+                .add(ModBlockItemsId.ROSE_QUARTZ_CLUSTER)
+                .add(ModBlockItemsId.BUDDING_ROSE)
+                .add(ModBlockItemsId.SMALL_ROSE_BUD)
+                .add(ModBlockItemsId.MEDIUM_ROSE_BUD)
+                .add(ModBlockItemsId.LARGE_ROSE_BUD);
 
         // Usa escala de Mohs
         // Wood = 2 a 3
@@ -35,7 +52,10 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
 
         builder(BlockTags.NEEDS_STONE_TOOL) // Cualquier cosa mayor que 4 pero menor que 6
                 .add(ModBlockItemsId.CHRYSOCOLLAORE)
-                .add(ModBlockItemsId.BAUXITE);
+                .add(ModBlockItemsId.BAUXITE)
+                .add(ModBlockItemsId.ROCK_SALT)
+                .add(ModBlockItemsId.GALENA_ORE)
+                .add(ModBlockItemsId.STIBNITE);
 
         builder(BlockTags.NEEDS_IRON_TOOL) // Cualquier cosa mayor que 5 pero menor que 8
                 .add(ModBlockItemsId.PYRITE_ORE);

@@ -9,7 +9,7 @@
           "Name": "regnum_lapideum:citrine"
         },
         "target": {
-          "block": "minecraft:stone",
+          "block": "minecraft:deepslate",
           "predicate_type": "minecraft:block_match"
         }
       },

@@ -9,7 +9,7 @@
           "Name": "regnum_lapideum:rose_quartz"
         },
         "target": {
-          "block": "minecraft:stone",
+          "block": "minecraft:deepslate",
           "predicate_type": "minecraft:block_match"
         }
       },

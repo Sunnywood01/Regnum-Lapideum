@@ -41,6 +41,12 @@ public class ModItems {
     public static final Item SULPHUR_CRYSTAL = register(ModItemsId.SULPHUR_CRYSTAL,
             Item::new, new Item.Properties());
 
+    public static final Item CITRINE_SHARD = register(ModItemsId.CITRINE_SHARD,
+            Item::new, new Item.Properties());
+
+    public static final Item ROSE_SHARD = register(ModItemsId.ROSE_SHARD,
+            Item::new, new Item.Properties());
+
     public static final Item CINNABAR_POWDER = register(ModItemsId.CINNABAR_POWDER,
             Item::new, new Item.Properties());
 

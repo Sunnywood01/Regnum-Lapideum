@@ -20,7 +20,6 @@ public class RegnumLapideumWorldPlacedFeatures {
     public static void configure(BootstrapContext<PlacedFeature> context) {
 
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-
         List<PlacementModifier> pyriteOreVeinModifiers = List.of(
                 CountPlacement.of(3),
                 BiomeFilter.biome(),
@@ -37,6 +36,14 @@ public class RegnumLapideumWorldPlacedFeatures {
                 HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56),VerticalAnchor.absolute(8))
                         ),BiomeFilter.biome()
         ); context.register(GROWIN_CRYSTALS_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.GROWIN_CRYSTALS_CONFIGURED_KEY),growinCrystalsModifiers)
+        );
+        List<PlacementModifier> silicateSpikesModifiers = List.of(
+                CountPlacement.of(16), // Más grande numero = más intentos de generarlo
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56),VerticalAnchor.absolute(8))
+                ),BiomeFilter.biome());
+        context.register(SILICATE_SPIKES_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow
+                (RegnumLapideumWorldConfiguredFeatures.SILICATE_SPIKE_CONFIGURED_KEY),growinCrystalsModifiers)
         );
 
         List<PlacementModifier> citrineFormationModifiers = List.of
@@ -67,9 +74,38 @@ public class RegnumLapideumWorldPlacedFeatures {
                         VerticalAnchor.absolute(-56),
                         VerticalAnchor.absolute(8))), BiomeFilter.biome()); context.register
                 (AMETHYST_FORMATION_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures
-                        .AMETHYST_FORMATION_CONFIGURED_KEY), amethystFormationModifiers)
-                );
+                        .AMETHYST_FORMATION_CONFIGURED_KEY), amethystFormationModifiers));
 
+        List<PlacementModifier> buddingCitrineFormationModifiers = List.of
+                (CountPlacement.of(8) // placement x chunks
+                        , InSquarePlacement.spread(),
+                        HeightRangePlacement.of(UniformHeight.of(
+                                VerticalAnchor.absolute(-56),
+                                VerticalAnchor.absolute(8)
+                        )), BiomeFilter.biome()); context.register( BUDDING_CITRINE_PLACED_KEY,
+                new PlacedFeature(configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.
+                        BUDDING_CITRINE_CONFIGURED_KEY),buddingCitrineFormationModifiers)
+        );
+        List<PlacementModifier> buddingAmethystFormationModifiers = List.of
+                (CountPlacement.of(8) // placement x chunks
+                        , InSquarePlacement.spread(),
+                        HeightRangePlacement.of(UniformHeight.of(
+                                VerticalAnchor.absolute(-56),
+                                VerticalAnchor.absolute(8)
+                        )), BiomeFilter.biome()); context.register( BUDDING_AMETHYST_PLACED_KEY,
+                new PlacedFeature(configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.
+                        BUDDING_AMETHYST_CONFIGURED_KEY),buddingAmethystFormationModifiers)
+        );
+        List<PlacementModifier> buddingRoseFormationModifiers = List.of
+                (CountPlacement.of(8) // placement x chunks
+                        , InSquarePlacement.spread(),
+                        HeightRangePlacement.of(UniformHeight.of(
+                                VerticalAnchor.absolute(-56),
+                                VerticalAnchor.absolute(8)
+                        )), BiomeFilter.biome()); context.register( BUDDING_ROSE_PLACED_KEY,
+                new PlacedFeature(configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.
+                        BUDDING_ROSE_CONFIGURED_KEY),buddingRoseFormationModifiers)
+        );
 
         // BiasedToBottomHeight.of
         // (VerticalAnchor.BOTTOM, VerticalAnchor.absolute(0), 3))
@@ -118,6 +154,20 @@ public class RegnumLapideumWorldPlacedFeatures {
     public static final ResourceKey<PlacedFeature> GROWIN_CRYSTALS_PLACED_KEY = ResourceKey.create(
             Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID
                     , "growin_crystals"));
+    public static final ResourceKey<PlacedFeature> SILICATE_SPIKES_PLACED_KEY = ResourceKey.create(
+            Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID
+                    , "silicate_spikes"));
+    public static final ResourceKey<PlacedFeature> BUDDING_CITRINE_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "budding_citrine_formation")
+    );public static final ResourceKey<PlacedFeature> BUDDING_AMETHYST_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "budding_amethyst_formation")
+    );
+    public static final ResourceKey<PlacedFeature> BUDDING_ROSE_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "budding_rose_formation")
+    );
+
+
+
     public static final ResourceKey<PlacedFeature> CITRINE_FORMATION_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
                     Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "citrine_formation")
             );

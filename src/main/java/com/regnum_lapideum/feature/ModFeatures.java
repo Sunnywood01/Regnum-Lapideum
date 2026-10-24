@@ -13,5 +13,10 @@ public class ModFeatures {
             new GrowingCrystalsFeature()
             );
 
+    public static final Feature<NoneFeatureConfiguration> SILICATE_SPIKES = Registry.register(BuiltInRegistries.FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "silicate_spikes"),
+            new SilicateColumnFeature()
+    );
+
     public static void initialize() {} // lo de inicializar regustros y etc ennnn RegnumLapideum el initializer
 }

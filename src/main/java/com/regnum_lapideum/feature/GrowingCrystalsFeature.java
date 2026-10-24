@@ -19,6 +19,7 @@ import java.util.List;
 
 public class GrowingCrystalsFeature extends Feature<NoneFeatureConfiguration>
 {
+
     private static final List<Block> CRYSTALS = List.of(
             ModBlocks.SMALL_CITRINE_BUD,
             ModBlocks.MEDIUM_CITRINE_BUD,
@@ -37,7 +38,7 @@ public class GrowingCrystalsFeature extends Feature<NoneFeatureConfiguration>
     public GrowingCrystalsFeature() {
         super(NoneFeatureConfiguration.CODEC);
     }
-
+        // el rergistro de la config en codec etcetc
     @Override
     public boolean place(
             FeaturePlaceContext<NoneFeatureConfiguration> context

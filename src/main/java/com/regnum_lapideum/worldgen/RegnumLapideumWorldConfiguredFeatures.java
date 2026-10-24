@@ -31,7 +31,8 @@ public class RegnumLapideumWorldConfiguredFeatures {
 
     public static final ResourceKey<ConfiguredFeature<?,?>> GROWIN_CRYSTALS_CONFIGURED_KEY = ResourceKey.create(
             Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "growin_crystals")
-    ); // testea cristales en -8085584393507901471 coords: 1000, 50, -500
+        );
+    // testea cristales en -8085584393507901471 coords: 1000, 50, -500
 
     public static final ResourceKey<ConfiguredFeature<?,?>> CITRINE_FORMATION_CONFIGURED_KEY = ResourceKey.create
             (Registries.CONFIGURED_FEATURE,Identifier.fromNamespaceAndPath(RegnumLapideum.
@@ -42,6 +43,18 @@ public class RegnumLapideumWorldConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?,?>> AMETHYST_FORMATION_CONFIGURED_KEY = ResourceKey.create
             (Registries.CONFIGURED_FEATURE,Identifier.fromNamespaceAndPath(RegnumLapideum
                     .MOD_ID,"amethyst_formation"));
+    public static final ResourceKey<ConfiguredFeature<?,?>> BUDDING_AMETHYST_CONFIGURED_KEY = ResourceKey.create
+            (Registries.CONFIGURED_FEATURE,Identifier.fromNamespaceAndPath(RegnumLapideum
+                    .MOD_ID,"budding_amethyst_formation"));
+    public static final ResourceKey<ConfiguredFeature<?,?>> BUDDING_CITRINE_CONFIGURED_KEY = ResourceKey.create
+            (Registries.CONFIGURED_FEATURE,Identifier.fromNamespaceAndPath(RegnumLapideum
+                    .MOD_ID,"budding_citrine_formation"));
+    public static final ResourceKey<ConfiguredFeature<?,?>> BUDDING_ROSE_CONFIGURED_KEY = ResourceKey.create
+            (Registries.CONFIGURED_FEATURE,Identifier.fromNamespaceAndPath(RegnumLapideum
+                    .MOD_ID,"budding_rose_formation"));
+    public static final ResourceKey<ConfiguredFeature<?,?>> SILICATE_SPIKE_CONFIGURED_KEY = ResourceKey.create
+            (Registries.CONFIGURED_FEATURE,Identifier.fromNamespaceAndPath(RegnumLapideum
+                    .MOD_ID,"silicate_spikes"));
 
     public static void configure(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         List<OreConfiguration.TargetBlockState> pyriteOreConfig =
@@ -65,9 +78,11 @@ public class RegnumLapideumWorldConfiguredFeatures {
 
         context.register(GROWIN_CRYSTALS_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.GROWIN_CRYSTALS, NoneFeatureConfiguration.INSTANCE)
         );
+        context.register(SILICATE_SPIKE_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.SILICATE_SPIKES, NoneFeatureConfiguration.INSTANCE)
+        );
 
         List<OreConfiguration.TargetBlockState> citrineFormationConfig = List.of(OreConfiguration.target(new
-                BlockMatchTest(Blocks.STONE), ModBlocks.CITRINE.defaultBlockState()),
+                BlockMatchTest(Blocks.DEEPSLATE), ModBlocks.CITRINE.defaultBlockState()),
                 OreConfiguration.target(new BlockMatchTest(Blocks.SMOOTH_BASALT),
                         ModBlocks.CITRINE.defaultBlockState())
         ); context.register(CITRINE_FORMATION_CONFIGURED_KEY, new ConfiguredFeature<>(Feature
@@ -75,19 +90,35 @@ public class RegnumLapideumWorldConfiguredFeatures {
         );
 
         List<OreConfiguration.TargetBlockState> roseQuartzFormationConfig = List.of
-                (OreConfiguration.target(new BlockMatchTest(Blocks.STONE),
-                        ModBlocks.ROSE_QUARTZ.defaultBlockState()), OreConfiguration.target(new BlockMatchTest
+                (OreConfiguration.target(new BlockMatchTest(Blocks.DEEPSLATE),
+                        ModBlocks.ROSE_QUARTZ.defaultBlockState()),
+                        OreConfiguration.target(new BlockMatchTest
                         (Blocks.SMOOTH_BASALT), ModBlocks.ROSE_QUARTZ.defaultBlockState())
         ); context.register(ROSE_QUARTZ_FORMATION_CONFIGURED_KEY, new ConfiguredFeature<>(
                 Feature.ORE, new OreConfiguration(roseQuartzFormationConfig, 18))
         );
 
         List<OreConfiguration.TargetBlockState> amethystFormationConfig = List.of
-                (OreConfiguration.target(new BlockMatchTest(Blocks.STONE),
+                (OreConfiguration.target(new BlockMatchTest(Blocks.DEEPSLATE),
                         Blocks.AMETHYST_BLOCK.defaultBlockState()), OreConfiguration.target(new BlockMatchTest
                         (Blocks.SMOOTH_BASALT), Blocks.AMETHYST_BLOCK.defaultBlockState())
                 ); context.register(AMETHYST_FORMATION_CONFIGURED_KEY, new ConfiguredFeature<>(
                 Feature.ORE, new OreConfiguration(amethystFormationConfig, 18))
         );
+
+        List<OreConfiguration.TargetBlockState> buddingAmethystFormationConfig = List.of(OreConfiguration.target(new
+                BlockMatchTest(Blocks.AMETHYST_BLOCK), Blocks.BUDDING_AMETHYST.defaultBlockState()));context.register
+                (BUDDING_AMETHYST_CONFIGURED_KEY, new ConfiguredFeature<>
+                        (Feature.ORE, new OreConfiguration(buddingAmethystFormationConfig, 22)));
+
+        List<OreConfiguration.TargetBlockState> buddingCitrineFormationConfig = List.of(OreConfiguration.target(new
+                BlockMatchTest(ModBlocks.CITRINE), ModBlocks.BUDDING_CITRINE.defaultBlockState()));context.register
+                (BUDDING_CITRINE_CONFIGURED_KEY, new ConfiguredFeature<>
+                        (Feature.ORE, new OreConfiguration(buddingCitrineFormationConfig, 22)));
+
+        List<OreConfiguration.TargetBlockState> buddingRoseFormationConfig = List.of(OreConfiguration.target(new
+                BlockMatchTest(ModBlocks.ROSE_QUARTZ), ModBlocks.BUDDING_ROSE.defaultBlockState()));context.register
+                (BUDDING_ROSE_CONFIGURED_KEY, new ConfiguredFeature<>
+                        (Feature.ORE, new OreConfiguration(buddingRoseFormationConfig, 22)));
     }
 }

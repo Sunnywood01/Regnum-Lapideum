@@ -16,6 +16,9 @@ public class ModItemsId {
 
     public static final ResourceKey<Item> PYRITE_CRYSTAL = create("pyrite_crystal");
     public static final ResourceKey<Item> SULPHUR_CRYSTAL = create("sulfur_crystal");
+    public static final ResourceKey<Item> ROSE_SHARD = create("rose_quartz_shard");
+    public static final ResourceKey<Item> CITRINE_SHARD = create("citrine_shard");
+
 
     public static final ResourceKey<Item> CINNABAR_POWDER = create("cinnabar_powder");
 

@@ -17,7 +17,7 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
         super(output);
     }
 
-    @Override
+    @Override // AQUI LOS BLOQUES GUASAAAAAAAAA
     public void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
 
 
@@ -64,13 +64,16 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
         );
     }
 
-    @Override
+    @Override // AQUI LOS ITEMS WAZAAAAAAA
     public void generateItemModels(ItemModelGenerators itemModelGenerator) {
 
         itemModelGenerator.generateFlatItem(ModItems.PYRITE_CRYSTAL, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.CINNABAR_POWDER, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.SULPHUR_CRYSTAL, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.HALITE, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerator.generateFlatItem(ModItems.CITRINE_SHARD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.ROSE_SHARD, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(ModItems.IRON_BALL, ModelTemplates.FLAT_ITEM);
 

@@ -9,7 +9,7 @@
           "Name": "minecraft:amethyst_block"
         },
         "target": {
-          "block": "minecraft:stone",
+          "block": "minecraft:deepslate",
           "predicate_type": "minecraft:block_match"
         }
       },

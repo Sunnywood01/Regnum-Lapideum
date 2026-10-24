@@ -1,6 +1,9 @@
 {
   "values": [
     "regnum_lapideum:chrysocolla_ore",
-    "regnum_lapideum:bauxite"
+    "regnum_lapideum:bauxite",
+    "regnum_lapideum:halite_ore",
+    "regnum_lapideum:galena_ore",
+    "regnum_lapideum:stibnite"
   ]
 }
