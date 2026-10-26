@@ -31,20 +31,29 @@ public class RegnumLapideumWorldPlacedFeatures {
         );
 
         List<PlacementModifier> growinCrystalsModifiers = List.of(
-            CountPlacement.of(16), // Más grande numero = más intentos de generarlo
+            CountPlacement.of(36), // Más grande numero = más intentos de generarlo
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56),VerticalAnchor.absolute(8))
                         ),BiomeFilter.biome()
         ); context.register(GROWIN_CRYSTALS_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.GROWIN_CRYSTALS_CONFIGURED_KEY),growinCrystalsModifiers)
         );
         List<PlacementModifier> silicateSpikesModifiers = List.of(
-                CountPlacement.of(16), // Más grande numero = más intentos de generarlo
+                CountPlacement.of(36), // Más grande numero = más intentos de generarlo
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56),VerticalAnchor.absolute(8))
                 ),BiomeFilter.biome());
         context.register(SILICATE_SPIKES_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow
-                (RegnumLapideumWorldConfiguredFeatures.SILICATE_SPIKE_CONFIGURED_KEY),growinCrystalsModifiers)
+                (RegnumLapideumWorldConfiguredFeatures.SILICATE_SPIKE_CONFIGURED_KEY),silicateSpikesModifiers)
         );
+
+        List<PlacementModifier> exposedCrystalsModifiers = List.of(
+                CountPlacement.of(40), // mas grande = mas intentos de generarlo
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(8))),
+                BiomeFilter.biome());
+        context.register(EXPOSED_CRYSTALS_PLACED_KEY, new PlacedFeature(
+                configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.EXPOSED_CRYSTALS_CONFIGURED_KEY),
+                exposedCrystalsModifiers));
 
         List<PlacementModifier> citrineFormationModifiers = List.of
                 (CountPlacement.of(8) // placement x chunks
@@ -106,6 +115,33 @@ public class RegnumLapideumWorldPlacedFeatures {
                 new PlacedFeature(configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.
                         BUDDING_ROSE_CONFIGURED_KEY),buddingRoseFormationModifiers)
         );
+        List<PlacementModifier> halfGeodeModifiers = List.of(
+                CountPlacement.of(1), // mas grande = mas intentos
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(8))),
+                BiomeFilter.biome());
+        context.register(HALF_GEODE_PLACED_KEY, new PlacedFeature(
+                configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.HALF_GEODE_CONFIGURED_KEY),
+                halfGeodeModifiers)
+        );
+        List<PlacementModifier> halfCitrineGeodeModifiers = List.of(
+                CountPlacement.of(1), // mas grande = mas intentos
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(8))),
+                BiomeFilter.biome());
+        context.register(HALF_CITRINE_GEODE_PLACED_KEY, new PlacedFeature(
+                configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.HALF_CITRINE_GEODE_CONFIGURED_KEY),
+                halfCitrineGeodeModifiers)
+        )
+        ;List<PlacementModifier> halfRoseGeodeModifiers = List.of(
+                CountPlacement.of(1), // mas grande = mas intentos
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(8))),
+                BiomeFilter.biome());
+        context.register(HALF_ROSE_GEODE_PLACED_KEY, new PlacedFeature(
+                configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.HALF_ROSE_GEODE_CONFIGURED_KEY),
+                halfRoseGeodeModifiers)
+        );
 
         // BiasedToBottomHeight.of
         // (VerticalAnchor.BOTTOM, VerticalAnchor.absolute(0), 3))
@@ -157,6 +193,9 @@ public class RegnumLapideumWorldPlacedFeatures {
     public static final ResourceKey<PlacedFeature> SILICATE_SPIKES_PLACED_KEY = ResourceKey.create(
             Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID
                     , "silicate_spikes"));
+    public static final ResourceKey<PlacedFeature> EXPOSED_CRYSTALS_PLACED_KEY = ResourceKey.create(
+            Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID
+                    , "exposed_crystals"));
     public static final ResourceKey<PlacedFeature> BUDDING_CITRINE_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
             Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "budding_citrine_formation")
     );public static final ResourceKey<PlacedFeature> BUDDING_AMETHYST_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
@@ -165,6 +204,17 @@ public class RegnumLapideumWorldPlacedFeatures {
     public static final ResourceKey<PlacedFeature> BUDDING_ROSE_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
             Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "budding_rose_formation")
     );
+    public static final ResourceKey<PlacedFeature> HALF_GEODE_PLACED_KEY = ResourceKey.create(
+            Registries.PLACED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "half_geode"));
+
+    public static final ResourceKey<PlacedFeature> HALF_CITRINE_GEODE_PLACED_KEY = ResourceKey.create(
+            Registries.PLACED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "half_citrine_geode"));
+
+    public static final ResourceKey<PlacedFeature> HALF_ROSE_GEODE_PLACED_KEY = ResourceKey.create(
+            Registries.PLACED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "half_rose_geode"));
 
 
 

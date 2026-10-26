@@ -18,5 +18,20 @@ public class ModFeatures {
             new SilicateColumnFeature()
     );
 
+    public static final Feature<NoneFeatureConfiguration> EXPOSED_CRYSTALS = Registry.register(BuiltInRegistries.FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "exposed_crystals"),
+            new ExposedCrystalsFeature());
+
+    public static final Feature<NoneFeatureConfiguration> HALF_GEODE = Registry.register(BuiltInRegistries.FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "half_geode"),
+            new HalfGeodeFeature());
+    public static final Feature<NoneFeatureConfiguration> HALF_CITRINE_GEODE = Registry.register(BuiltInRegistries.FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "half_citrine_geode"),
+            new HalfGeodeCitrineFeature());
+    public static final Feature<NoneFeatureConfiguration> HALF_ROSE_GEODE = Registry.register(BuiltInRegistries.FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "half_rose_geode"),
+            new HalfGeodeRoseFeature());
+
+
     public static void initialize() {} // lo de inicializar regustros y etc ennnn RegnumLapideum el initializer
 }

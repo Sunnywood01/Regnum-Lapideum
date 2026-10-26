@@ -17,6 +17,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import java.util.Arrays;
 import java.util.List;
 
+// receurda usar este como copy paste par a otras features
 public class GrowingCrystalsFeature extends Feature<NoneFeatureConfiguration>
 {
 
