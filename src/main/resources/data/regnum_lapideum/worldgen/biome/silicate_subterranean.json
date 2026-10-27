@@ -9,8 +9,8 @@
     },
     "minecraft:visual/fog_color": "#d58fb5",
     "minecraft:visual/sky_color": "#5e3d63",
-    "minecraft:visual/fog_start_distance": 0.0,
-    "minecraft:visual/fog_end_distance": 48.0,
+    "minecraft:visual/fog_start_distance": 8.0,
+    "minecraft:visual/fog_end_distance": 56.0,
     "minecraft:visual/water_fog_color": "#d58fb5"
   },
   "carvers": [
@@ -24,21 +24,28 @@
   },
   "features": [
     [
+      "regnum_lapideum:half_geode",
+      "regnum_lapideum:half_citrine_geode",
+      "regnum_lapideum:half_rose_geode",
+      "regnum_lapideum:citrine_formation",
+      "regnum_lapideum:rose_quartz_formation",
+      "regnum_lapideum:amethyst_formation",
+      "regnum_lapideum:exposed_crystals",
+
       "regnum_lapideum:silicate_spikes",
       "regnum_lapideum:budding_citrine_formation",
       "regnum_lapideum:budding_rose_formation",
       "regnum_lapideum:budding_amethyst_formation",
-      "regnum_lapideum:growin_crystals"
-    ],
-    [
-      "regnum_lapideum:citrine_formation",
-      "regnum_lapideum:rose_quartz_formation",
-      "regnum_lapideum:amethyst_formation"
-    ],
-    [
+
+      "regnum_lapideum:growin_crystals",
       "minecraft:amethyst_geode",
       "regnum_lapideum:citrine_geode",
       "regnum_lapideum:rose_quartz_geode"
+    ],
+    [
+
+    ],
+    [
     ],
     [
       "minecraft:monster_room",
