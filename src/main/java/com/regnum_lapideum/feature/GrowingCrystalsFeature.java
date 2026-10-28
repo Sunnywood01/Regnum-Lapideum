@@ -21,20 +21,27 @@ import java.util.List;
 public class GrowingCrystalsFeature extends Feature<NoneFeatureConfiguration>
 {
 
-    private static final List<Block> CRYSTALS = List.of(
-            ModBlocks.SMALL_CITRINE_BUD,
-            ModBlocks.MEDIUM_CITRINE_BUD,
-            ModBlocks.LARGE_CITRINE_BUD,
-            ModBlocks.CITRINE_CLUSTER,
-            ModBlocks.SMALL_ROSE_BUD,
-            ModBlocks.MEDIUM_ROSE_BUD,
-            ModBlocks.LARGE_ROSE_BUD,
-            ModBlocks.ROSE_QUARTZ_CLUSTER,
-            Blocks.AMETHYST_CLUSTER,
-            Blocks.SMALL_AMETHYST_BUD,
-            Blocks.MEDIUM_AMETHYST_BUD,
-            Blocks.LARGE_AMETHYST_BUD
-    ); // registro de q vbloques son elegibles para ser generados como "cristales", recuerda SOLO SILICATOS PQ ES UNA CUEVAA DE SILICATOS WAEEE
+    private static final List<Block> CITRINE_CRYSTALS = List.of(
+            ModBlocks.SMALL_CITRINE_BUD, ModBlocks.MEDIUM_CITRINE_BUD,
+            ModBlocks.LARGE_CITRINE_BUD, ModBlocks.CITRINE_CLUSTER);
+
+    private static final List<Block> ROSE_CRYSTALS = List.of(
+            ModBlocks.SMALL_ROSE_BUD, ModBlocks.MEDIUM_ROSE_BUD,
+            ModBlocks.LARGE_ROSE_BUD, ModBlocks.ROSE_QUARTZ_CLUSTER);
+
+    private static final List<Block> AMETHYST_CRYSTALS = List.of(
+            Blocks.SMALL_AMETHYST_BUD, Blocks.MEDIUM_AMETHYST_BUD,
+            Blocks.LARGE_AMETHYST_BUD, Blocks.AMETHYST_CLUSTER);
+    // registro de q vbloques son elegibles para ser generados como "cristales",
+    // recuerda SOLO SILICATOS PQ ES UNA CUEVAA DE SILICATOS WAEEE
+
+    // devuelve los cristales que pueden crecer sobre este bloque, o null si no es de ningún mineral
+    private static List<Block> familyFor(BlockState support) {
+        if (support.is(ModBlocks.CITRINE)||support.is(ModBlocks.BUDDING_CITRINE)) return CITRINE_CRYSTALS;
+        if (support.is(ModBlocks.ROSE_QUARTZ)||support.is(ModBlocks.BUDDING_ROSE)) return ROSE_CRYSTALS;
+        if (support.is(Blocks.AMETHYST_BLOCK)||support.is(Blocks.BUDDING_AMETHYST)) return AMETHYST_CRYSTALS;
+        return null;
+    }
 
     public GrowingCrystalsFeature() {
         super(NoneFeatureConfiguration.CODEC);
@@ -58,11 +65,13 @@ public class GrowingCrystalsFeature extends Feature<NoneFeatureConfiguration>
             // aqui es para q solo intente en caras solidas
             for (Direction direction : Direction.values()) { if (placed>=3){break;}
             // aca otra vez evitar la generacion d cristales insaña
-                if (random.nextFloat()>0.40f){continue;} // esto si se aumenta puede buscar más caras
+                if (random.nextFloat()>0.50f){continue;} // esto si se aumenta puede buscar más caras
                 if (!supportState.isFaceSturdy(world,supportPos,direction)){continue;}
                 BlockPos crytalPos = supportPos.relative(direction);
                 if (!world.isEmptyBlock(crytalPos)){continue;}
-                Block crystal = CRYSTALS.get(random.nextInt(CRYSTALS.size()));
+                List<Block> family = familyFor(supportState);
+                if (family == null) continue;   // el soporte n es de ningun mineral
+                Block crystal = family.get(random.nextInt(family.size()));
                 BlockState crystalState = crystal.defaultBlockState();
                 // otra config para hacer q el cristal siempre vea hacia el "aire2 d la cueva
                 crystalState = crystalState.setValue(BlockStateProperties.FACING, direction);

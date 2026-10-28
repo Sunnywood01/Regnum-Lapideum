@@ -1,6 +1,7 @@
 package com.regnum_lapideum.feature;
 
 import com.regnum_lapideum.block.ModBlocks;
+import com.regnum_lapideum.entity.SiliCatoEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -63,13 +64,14 @@ public class HalfGeodeRoseFeature extends Feature<NoneFeatureConfiguration> {
                         BlockState crystal = random.nextFloat() < 0.15f
                                 ? BUDDING
                                 : CRYSTALS.get(random.nextInt(CRYSTALS.size()));
-                        level.setBlock(p, crystal, Block.UPDATE_CLIENTS);                // cristal
+                        level.setBlock(p, crystal, Block.UPDATE_CLIENTS);  // cristal
                     } else {
-                        level.setBlock(p, AIR, Block.UPDATE_CLIENTS);                    // interior hueco
+                        level.setBlock(p, AIR, Block.UPDATE_CLIENTS); // interior hueco
                     }
                 }
             }
-        }
+        }        if (random.nextFloat() < 0.3F) {SiliCatoEntity.spawnNear(level, origin, random);}
+
         return true;
     }
 }

@@ -87,28 +87,29 @@ public class ModItems {
 		.title(Component.translatable("mineralsTab.regnum_lapideum"))
 		.displayItems((params, output) -> { // RECUERDA ORDENAR LA LISTA
 
-            // Items
-			output.accept(ModItems.CHRYSOCOLLA);
-            output.accept(ModItems.PYRITE_CRYSTAL);
-            output.accept(ModItems.PYRITE_GUN);
-            output.accept(ModItems.SULPHUR_CRYSTAL);
-            output.accept(ModItems.CINNABAR_POWDER);
-            output.accept(ModItems.ROCK_HAMMER);
-            output.accept(ModItems.HALITE);
-            output.accept(ModItems.IRON_BALL);
-			// Blocks
-			output.accept(ModBlocks.CHRYSOCOLLAORE);
-            output.accept(ModBlocks.BAUXITE);
-            output.accept(ModBlocks.PYRITE_ORE);
-            output.accept(ModBlocks.ROCK_SALT);
+            output.accept(ModBlocks.CHRYSOCOLLAORE);
+            output.accept(ModItems.CHRYSOCOLLA);
+
             output.accept(ModBlocks.STIBNITE);
             output.accept(ModBlocks.GALENA_ORE);
+            output.accept(ModBlocks.PYRITE_ORE);
+            output.accept(ModItems.PYRITE_CRYSTAL);
+
+            output.accept(ModItems.PYRITE_GUN);
+            output.accept(ModItems.IRON_BALL);
+
+            output.accept(ModBlocks.BAUXITE);
+
+            output.accept(ModBlocks.ROCK_SALT);
+            output.accept(ModItems.HALITE);
+
             output.accept(ModBlocks.ROSE_QUARTZ);
             output.accept(ModBlocks.BUDDING_ROSE);
             output.accept(ModBlocks.SMALL_ROSE_BUD);
             output.accept(ModBlocks.MEDIUM_ROSE_BUD);
             output.accept(ModBlocks.LARGE_ROSE_BUD);
             output.accept(ModBlocks.ROSE_QUARTZ_CLUSTER);
+            output.accept(ModItems.ROSE_SHARD);
 
             output.accept(ModBlocks.CITRINE);
             output.accept(ModBlocks.BUDDING_CITRINE);
@@ -116,6 +117,11 @@ public class ModItems {
             output.accept(ModBlocks.MEDIUM_CITRINE_BUD);
             output.accept(ModBlocks.LARGE_CITRINE_BUD);
             output.accept(ModBlocks.CITRINE_CLUSTER);
+            output.accept(ModItems.CITRINE_SHARD);
+
+            output.accept(ModItems.ROCK_HAMMER);
+            output.accept(ModItems.SULPHUR_CRYSTAL);
+            output.accept(ModItems.CINNABAR_POWDER);
 
             // output.accept(ModBlocks.);
 		})

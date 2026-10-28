@@ -1,7 +1,12 @@
 package com.regnum_lapideum.client;
 
+import com.regnum_lapideum.client.entity.ModEntityModelLayers;
+import com.regnum_lapideum.client.entity.SiliCatoEntityRenderer;
 import com.regnum_lapideum.entity.ModEntityTypes;
+import com.regnum_lapideum.client.entity.SiliCatoEntityModel;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
@@ -13,5 +18,8 @@ public class RegnumLapideumClient implements ClientModInitializer {
 				ModEntityTypes.IRON_BALL,
 				context -> new ThrownItemRenderer<>(context, 0.5F, false)
 		);
+
+		ModelLayerRegistry.registerModelLayer(ModEntityModelLayers.SILI_CATO, SiliCatoEntityModel::createBodyLayer);
+		EntityRendererRegistry.register(ModEntityTypes.SILI_CATO, SiliCatoEntityRenderer::new);
 	}
 }

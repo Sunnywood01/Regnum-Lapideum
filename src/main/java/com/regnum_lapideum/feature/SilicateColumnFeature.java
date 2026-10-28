@@ -1,6 +1,7 @@
 package com.regnum_lapideum.feature;
 
 import com.regnum_lapideum.block.ModBlocks;
+import com.regnum_lapideum.entity.SiliCatoEntity;
 import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -56,7 +57,8 @@ public class SilicateColumnFeature extends Feature<NoneFeatureConfiguration> {
                         }
                     }
                 }
-            }
+            }if (random.nextFloat() < 0.3F) {
+                SiliCatoEntity.spawnNear(level, origin, random);}
             return true;
         }
     }

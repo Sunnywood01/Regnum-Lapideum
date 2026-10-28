@@ -111,7 +111,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()                    .mapColor(MapColor.COLOR_ORANGE)
 
                     .sound(SoundType.AMETHYST)
-                    .requiresCorrectToolForDrops()
+                    .requiresCorrectToolForDrops().lightLevel(statex -> 1)
                     .strength(1.5f)
     );
 
@@ -168,7 +168,7 @@ public class ModBlocks {
             p -> new BuddingCitrineBlock(p),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_ORANGE)
-                    .randomTicks()
+                    .randomTicks().lightLevel(statex -> 2)
                     .sound(SoundType.AMETHYST)
                     .requiresCorrectToolForDrops()
                     .strength(1.5f));
@@ -227,7 +227,7 @@ public class ModBlocks {
             Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK)
                     .sound(SoundType.AMETHYST)
-                    .requiresCorrectToolForDrops()
+                    .requiresCorrectToolForDrops().lightLevel(statex -> 3)
                     .strength(1.5f)
     );
     public static final Block BUDDING_ROSE = register(
@@ -236,7 +236,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PINK)
                     .randomTicks()
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.AMETHYST).lightLevel(statex -> 4)
                     .requiresCorrectToolForDrops()
                     .strength(1.5f)
     );

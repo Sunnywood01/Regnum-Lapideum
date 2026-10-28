@@ -31,14 +31,14 @@ public class RegnumLapideumWorldPlacedFeatures {
         );
 
         List<PlacementModifier> growinCrystalsModifiers = List.of(
-            CountPlacement.of(36), // Más grande numero = más intentos de generarlo
+            CountPlacement.of(167), // Más grande numero = más intentos de generarlo
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56),VerticalAnchor.absolute(8))
                         ),BiomeFilter.biome()
         ); context.register(GROWIN_CRYSTALS_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.GROWIN_CRYSTALS_CONFIGURED_KEY),growinCrystalsModifiers)
         );
         List<PlacementModifier> silicateSpikesModifiers = List.of(
-                CountPlacement.of(36), // Más grande numero = más intentos de generarlo
+                CountPlacement.of(67), // Más grande numero = más intentos de generarlo
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56),VerticalAnchor.absolute(8))
                 ),BiomeFilter.biome());
@@ -86,7 +86,7 @@ public class RegnumLapideumWorldPlacedFeatures {
                         .AMETHYST_FORMATION_CONFIGURED_KEY), amethystFormationModifiers));
 
         List<PlacementModifier> buddingCitrineFormationModifiers = List.of
-                (CountPlacement.of(8) // placement x chunks
+                (CountPlacement.of(10) // placement x chunks
                         , InSquarePlacement.spread(),
                         HeightRangePlacement.of(UniformHeight.of(
                                 VerticalAnchor.absolute(-56),
@@ -96,7 +96,7 @@ public class RegnumLapideumWorldPlacedFeatures {
                         BUDDING_CITRINE_CONFIGURED_KEY),buddingCitrineFormationModifiers)
         );
         List<PlacementModifier> buddingAmethystFormationModifiers = List.of
-                (CountPlacement.of(8) // placement x chunks
+                (CountPlacement.of(10) // placement x chunks
                         , InSquarePlacement.spread(),
                         HeightRangePlacement.of(UniformHeight.of(
                                 VerticalAnchor.absolute(-56),
@@ -106,7 +106,7 @@ public class RegnumLapideumWorldPlacedFeatures {
                         BUDDING_AMETHYST_CONFIGURED_KEY),buddingAmethystFormationModifiers)
         );
         List<PlacementModifier> buddingRoseFormationModifiers = List.of
-                (CountPlacement.of(8) // placement x chunks
+                (CountPlacement.of(10) // placement x chunks
                         , InSquarePlacement.spread(),
                         HeightRangePlacement.of(UniformHeight.of(
                                 VerticalAnchor.absolute(-56),

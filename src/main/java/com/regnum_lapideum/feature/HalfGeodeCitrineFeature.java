@@ -1,6 +1,7 @@
 package com.regnum_lapideum.feature;
 
 import com.regnum_lapideum.block.ModBlocks;
+import com.regnum_lapideum.entity.SiliCatoEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -70,6 +71,7 @@ public class HalfGeodeCitrineFeature extends Feature<NoneFeatureConfiguration> {
                 }
             }
         }
+        if (random.nextFloat() < 0.3F) {SiliCatoEntity.spawnNear(level, origin, random);}
         return true;
     }
 }

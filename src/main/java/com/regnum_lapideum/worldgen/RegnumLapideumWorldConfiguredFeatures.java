@@ -35,6 +35,7 @@ public class RegnumLapideumWorldConfiguredFeatures {
     // testea cristales en
     // 8977189649196111439      -1000, -50, -1000
     // -8085584393507901471 coords:
+    // EK MEJOR SEED 8954161508007040285 en 100 -15 -360
 
     public static final ResourceKey<ConfiguredFeature<?,?>> CITRINE_FORMATION_CONFIGURED_KEY = ResourceKey.create
             (Registries.CONFIGURED_FEATURE,Identifier.fromNamespaceAndPath(RegnumLapideum.

@@ -29,4 +29,8 @@ public class ModItemsId {
     public static final ResourceKey<Item> IRON_BALL = create("iron_ball");
 
     public static final ResourceKey<Item> ROCK_HAMMER = create("rock_hammer");
+
+    // YA RESIGTTRADOS A PARTIR DE ARRIBA HASTA AQUI
+
+
 }

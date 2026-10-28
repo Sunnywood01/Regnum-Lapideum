@@ -1,4 +1,4 @@
-package com.regnum_lapideum.client.datagen;
+package com.regnum_lapideum.client.datagen.loottable;
 
 import com.regnum_lapideum.block.ModBlocks;
 import com.regnum_lapideum.item.ModItems;
@@ -17,7 +17,7 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import java.util.concurrent.CompletableFuture;
 
 public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProvider {
-    protected RegnumLapideumBlockLootTableProvider(FabricPackOutput dataOutput,
+    public RegnumLapideumBlockLootTableProvider(FabricPackOutput dataOutput,
                                                    CompletableFuture<HolderLookup.Provider> registryLookup) {
 
         super(dataOutput, registryLookup);
@@ -83,8 +83,8 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
                         .add(LootItem.lootTableItem(ModItems.HALITE)
                                 .when(LootItemRandomChanceCondition.randomChance(1.0f))
                                 .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                        new ConstantValue(0),
-                                        new ConstantValue(1)))))))
+                                        new ConstantValue(1),
+                                        new ConstantValue(2)))))))
         );
 
         add(ModBlocks.CITRINE_CLUSTER, LootTable.lootTable().withPool
@@ -93,8 +93,8 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
                         .add(LootItem.lootTableItem(ModItems.CITRINE_SHARD)
                                 .when(LootItemRandomChanceCondition.randomChance(1.0f))
                                 .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                        new ConstantValue(1),
-                                        new ConstantValue(2)))))))
+                                        new ConstantValue(2),
+                                        new ConstantValue(4)))))))
         );
         add(ModBlocks.ROSE_QUARTZ_CLUSTER, LootTable.lootTable().withPool
                 (applyExplosionCondition(ModItems.ROSE_SHARD, LootPool.lootPool()
@@ -102,8 +102,8 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
                         .add(LootItem.lootTableItem(ModItems.ROSE_SHARD)
                                 .when(LootItemRandomChanceCondition.randomChance(1.0f))
                                 .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                        new ConstantValue(1),
-                                        new ConstantValue(2)))))))
+                                        new ConstantValue(4),
+                                        new ConstantValue(4)))))))
         );
     }
 

@@ -1,0 +1,17 @@
+{
+  "music.silicate.silicon": {
+    "sounds": [
+      {"name": "regnum_lapideum:ambient/silicate/silicon", "stream": true}
+    ]
+  },
+  "ambient.silicate.mood": {
+    "sounds": [
+      "regnum_lapideum:ambient/silicate/mood1"
+    ]
+  },
+  "ambient.silicate.additions": {
+    "sounds": [
+      "regnum_lapideum:ambient/silicate/addition1"
+    ]
+  }
+}

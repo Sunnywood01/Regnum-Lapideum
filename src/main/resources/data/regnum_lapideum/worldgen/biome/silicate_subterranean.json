@@ -2,17 +2,32 @@
   "attributes": {
     "minecraft:audio/background_music": {
       "default": {
-        "max_delay": 24000,
-        "min_delay": 12000,
-        "sound": "minecraft:music.overworld.lush_caves"
+        "max_delay": 2400,
+        "min_delay": 1200,
+        "sound": "regnum_lapideum:music.silicate.silicon"
       }
+    },
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "sound": "regnum_lapideum:ambient.silicate.mood",
+        "tick_delay": 6000,
+        "block_search_extent": 8,
+        "offset": 2.0
+      },
+      "additions": [
+        {
+          "sound": "regnum_lapideum:ambient.silicate.additions",
+          "tick_chance": 0.005
+        }
+      ]
     },
     "minecraft:visual/fog_color": "#d58fb5",
     "minecraft:visual/sky_color": "#5e3d63",
-    "minecraft:visual/fog_start_distance": 8.0,
-    "minecraft:visual/fog_end_distance": 56.0,
+    "minecraft:visual/fog_start_distance": 15.0,
+    "minecraft:visual/fog_end_distance": 80.0,
     "minecraft:visual/water_fog_color": "#d58fb5"
   },
+  "creature_spawn_probability": 0.9,
   "carvers": [
     "minecraft:cave",
     "minecraft:cave_extra_underground",
@@ -36,14 +51,13 @@
       "regnum_lapideum:budding_citrine_formation",
       "regnum_lapideum:budding_rose_formation",
       "regnum_lapideum:budding_amethyst_formation",
-
-      "regnum_lapideum:growin_crystals",
       "minecraft:amethyst_geode",
       "regnum_lapideum:citrine_geode",
-      "regnum_lapideum:rose_quartz_geode"
+      "regnum_lapideum:rose_quartz_geode",
+
+      "regnum_lapideum:growin_crystals"
     ],
     [
-
     ],
     [
     ],
@@ -96,10 +110,28 @@
   "has_precipitation": true,
   "spawn_costs": {},
   "spawners": {
-    "ambient": [],
-    "creature": [],
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "regnum_lapideum:sili_cato",
+        "weight": 10,
+        "minCount": 8,
+        "maxCount": 16
+      }
+    ],
+    "creature": [
+
+    ],
     "misc": [],
-    "monster": [],
+    "monster": [
+      { "type": "minecraft:zombie", "weight": 10, "minCount": 2, "maxCount": 4
+      }
+    ],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []

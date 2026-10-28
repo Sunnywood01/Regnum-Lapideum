@@ -38,6 +38,11 @@ public class RegnumLapideumItemTagProvider extends FabricTagsProvider.ItemTagsPr
 
                 .add(ModItemsId.CHRYSOCOLLA)
                 .add(ModItemsId.PYRITE_CRYSTAL)
+                .add(ModItemsId.CITRINE_SHARD)
+                .add(ModItemsId.ROSE_SHARD)
+                .add(ModItemsId.CINNABAR_POWDER)
+                .add(ModItemsId.HALITE)
+                .add(ModItemsId.SULPHUR_CRYSTAL)
 
                 .addOptionalTag(ItemTags.IRON_ORES)
 

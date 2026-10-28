@@ -14,6 +14,8 @@ public class ModBlockItemsId {
 
         return BlockItemId.create(id, id);
     }
+
+    // ROJO = ya regsitrado
      // mismo q items ids, registras aqui los bloques, SIEMPRE RECUERDA AÑADIRLOS A LA TAB DE CREATIVO
     public static final BlockItemId CHRYSOCOLLAORE =
             create("chrysocolla_ore");

@@ -3,6 +3,7 @@ package com.regnum_lapideum;
 import com.regnum_lapideum.block.ModBlocks;
 import com.regnum_lapideum.effect.ModEffects;
 import com.regnum_lapideum.entity.ModEntityTypes;
+import com.regnum_lapideum.entity.SiliCatoEntity;
 import com.regnum_lapideum.feature.ModFeatures;
 import com.regnum_lapideum.hammer.HammerBreaking;
 import com.regnum_lapideum.item.IronBallsItem;
@@ -10,19 +11,26 @@ import com.regnum_lapideum.item.ModItems;
 import com.regnum_lapideum.item.PyriteGunItem;
 import com.regnum_lapideum.item.RockHammerItem;
 import com.regnum_lapideum.potion.ModPotions;
+import com.regnum_lapideum.world.ModBiomes;
 import com.regnum_lapideum.worldgen.RegnumLapideumWorldPlacedFeatures;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.Heightmap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -43,12 +51,12 @@ public class RegnumLapideum implements ModInitializer {
 	@Override
 	public void onInitialize() {
 
+		ModSounds.register();
 		ModFeatures.initialize();
 		ModItems.initialize();
 		ModBlocks.initialize();
 		ModEffects.initialize();
 		ModEntityTypes.initialize();
-
 		HammerBreaking.initialize();
 		RockHammerItem.initialize();
 		PyriteGunItem.initialize();
@@ -83,6 +91,23 @@ public class RegnumLapideum implements ModInitializer {
 				BiomeSelectors.foundInOverworld(),
 				GenerationStep.Decoration.UNDERGROUND_ORES,
 				RegnumLapideumWorldPlacedFeatures.PYRITE_ORE_VEIN_PLACED_KEY
+		);
+
+		// todolo de silicatos: 1. el registro del SILI_CATO
+		// 2. el spawn en silicate cosa y
+		// 3. checar q pueda spawnear en el suelo
+		FabricDefaultAttributeRegistry.register(ModEntityTypes.SILI_CATO, SiliCatoEntity.createSiliCatoAttributes());
+		SpawnPlacements.register(ModEntityTypes.SILI_CATO,
+				SpawnPlacementTypes.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> true);
+		BiomeModifications.addSpawn(
+				BiomeSelectors.includeByKey(ModBiomes.SILICATE_SUBTERRANEAN),
+				MobCategory.AMBIENT,
+				ModEntityTypes.SILI_CATO,
+				100,
+				8,
+				16
 		);
 
 		// Register the group.

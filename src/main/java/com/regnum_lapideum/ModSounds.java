@@ -1,0 +1,22 @@
+package com.regnum_lapideum;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
+
+public class ModSounds {
+    // lo q sirve para añador los sonidos
+    public static final SoundEvent SILICATE_LOOP = register("music.silicate.silicon");
+    public static final SoundEvent SILICATE_MOOD = register("ambient.silicate.mood");
+    public static final SoundEvent SILICATE_ADDITIONS = register("ambient.silicate.additions");
+    // los ids de mod
+    private static SoundEvent register(String name) {
+        Identifier id = Identifier.fromNamespaceAndPath("regnum_lapideum", name);
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
+    }
+
+
+    public static void register() {} // lo q sirve para forzar la carga de la clase
+
+}

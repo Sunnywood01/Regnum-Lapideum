@@ -2,6 +2,8 @@ package com.regnum_lapideum.client.datagen;
 
 import com.regnum_lapideum.client.datagen.lang.RegnumLapideumEnglishLangProvider;
 import com.regnum_lapideum.client.datagen.lang.RegnumLapideumSpanishLangProvider;
+import com.regnum_lapideum.client.datagen.loottable.RegnumLapideumEntityLootTableProvider;
+import com.regnum_lapideum.client.datagen.loottable.RegnumLapideumBlockLootTableProvider;
 import com.regnum_lapideum.client.datagen.recipe.RegnumLapideumRecipeProvider;
 import com.regnum_lapideum.client.datagen.tags.RegnumLapideumBlockTagProvider;
 import com.regnum_lapideum.client.datagen.tags.RegnumLapideumItemTagProvider;
@@ -28,6 +30,7 @@ public class RegnumLapideumDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(RegnumLapideumBlockTagProvider::new);
 		pack.addProvider(RegnumLapideumWorldgenProvider::new);
 		pack.addProvider(RegnumLapideumRecipeProvider::new);
+		pack.addProvider(RegnumLapideumEntityLootTableProvider::new);
 
 
 	}
