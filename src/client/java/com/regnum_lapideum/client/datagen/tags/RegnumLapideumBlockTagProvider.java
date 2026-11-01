@@ -62,5 +62,12 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
 
         builder(ModBlockTags.gold_ore_replaceable)
                 .add(BlockItemIds.GOLD_ORE);
+
+
+        builder(ModBlockTags.buddings)
+                .add(BlockItemIds.BUDDING_AMETHYST)
+
+                .add(ModBlockItemsId.BUDDING_ROSE)
+                .add(ModBlockItemsId.BUDDING_CITRINE);
     }
 }

@@ -30,6 +30,8 @@ public class ModItemsId {
 
     public static final ResourceKey<Item> ROCK_HAMMER = create("rock_hammer");
 
+    public static final ResourceKey<Item> SILI_CATO_SPAWN_EGG = create("sili_cato_spawn_egg");
+
     // YA RESIGTTRADOS A PARTIR DE ARRIBA HASTA AQUI
 
 

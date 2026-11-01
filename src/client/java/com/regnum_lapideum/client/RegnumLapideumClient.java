@@ -15,8 +15,7 @@ public class RegnumLapideumClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		// This entrypoint is suitable for setting up client-specific logic, such as rendering.
 		EntityRenderers.register(
-				ModEntityTypes.IRON_BALL,
-				context -> new ThrownItemRenderer<>(context, 0.5F, false)
+				ModEntityTypes.IRON_BALL,context -> new ThrownItemRenderer<>(context, 0.5F, false)
 		);
 
 		ModelLayerRegistry.registerModelLayer(ModEntityModelLayers.SILI_CATO, SiliCatoEntityModel::createBodyLayer);

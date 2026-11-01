@@ -9,4 +9,6 @@ import net.minecraft.world.level.block.Block;
 public class ModBlockTags {
     public static final TagKey<Block> gold_ore_replaceable= TagKey.create(Registries.BLOCK,
             Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "gold_ore_replaceable"));
+    public static final TagKey<Block> buddings = TagKey.create(Registries.BLOCK,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "buddings"));
 }

@@ -2,6 +2,7 @@ package com.regnum_lapideum.item;
 
 import com.regnum_lapideum.RegnumLapideum;
 import com.regnum_lapideum.block.ModBlocks;
+import com.regnum_lapideum.entity.ModEntityTypes;
 import com.regnum_lapideum.tier.ModTiers;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -65,6 +66,12 @@ public class ModItems {
     public static final Item IRON_BALL = register(ModItemsId.IRON_BALL,
             IronBallsItem::new, new Item.Properties().stacksTo(16)
     );
+    public static final Item SILI_CATO_SPAWN_EGG = register(
+            ModItemsId.SILI_CATO_SPAWN_EGG,
+            SpawnEggItem::new,
+            new Item.Properties().spawnEgg(ModEntityTypes.SILI_CATO)
+    );
+
 
     // ================= TERMINA REGISTRO DE ITEMS ======================
 
@@ -73,6 +80,10 @@ public class ModItems {
         // Get the event for modifying entries in the ingredients group.
         // And register an event handler that adds our suspicious item to the ingredients group.
         // (lo cambié a natural blocks)
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(creativeTab -> {
+            creativeTab.accept(ModItems.SILI_CATO_SPAWN_EGG);
+        });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).
                 register((creativeTab)->creativeTab.accept(ModItems.CHRYSOCOLLA));
@@ -124,6 +135,8 @@ public class ModItems {
             output.accept(ModItems.CINNABAR_POWDER);
 
             // output.accept(ModBlocks.);
-		})
+		}
+
+        )
             .build(); // contruir wazzaaaaaaa
 }

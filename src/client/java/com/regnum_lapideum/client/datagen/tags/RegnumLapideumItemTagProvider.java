@@ -3,6 +3,7 @@ package com.regnum_lapideum.client.datagen.tags;
 import com.regnum_lapideum.RegnumLapideum;
 import com.regnum_lapideum.block.ModBlockItemsId;
 import com.regnum_lapideum.item.ModItemsId;
+import com.regnum_lapideum.tag.ModBlockTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -24,6 +25,8 @@ public class RegnumLapideumItemTagProvider extends FabricTagsProvider.ItemTagsPr
     public static final TagKey<Item>minerals= TagKey.create(Registries.ITEM, Identifier.
             fromNamespaceAndPath(RegnumLapideum.MOD_ID,"minerals"));
 
+    public static final TagKey<Item>buddings= TagKey.create(Registries.ITEM, Identifier.
+            fromNamespaceAndPath(RegnumLapideum.MOD_ID,"buddings"));
     @Override
     protected void addTags(HolderLookup.Provider wrapperLookup) {
         builder(minerals)
@@ -52,5 +55,11 @@ public class RegnumLapideumItemTagProvider extends FabricTagsProvider.ItemTagsPr
 
                 .forceAddTag(ItemTags.TRIM_MATERIALS)
                 .setReplace(true);
+
+        builder(    buddings)
+                .add(BlockItemIds.BUDDING_AMETHYST)
+
+                .add(ModBlockItemsId.BUDDING_ROSE)
+                .add(ModBlockItemsId.BUDDING_CITRINE);
     }
 }

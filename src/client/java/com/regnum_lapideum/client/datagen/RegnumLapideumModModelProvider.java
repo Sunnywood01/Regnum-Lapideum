@@ -118,6 +118,8 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
                 ModBlocks.STIBNITE.asItem(),
                 ModelTemplates.FLAT_ITEM
         );
+
+        itemModelGenerator.generateFlatItem(ModItems.SILI_CATO_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
     }
 
     @Override

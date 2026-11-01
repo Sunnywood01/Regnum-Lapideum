@@ -53,13 +53,13 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModBlocks.PYRITE_ORE, "Pyrite Ore");
         translationBuilder.add(ModBlocks.CHRYSOCOLLAORE, "Chrysocolla Ore");
         translationBuilder.add(ModBlocks.BAUXITE, "Bauxite");
-        translationBuilder.add(ModBlocks.CITRINE, "Citrine");
+        translationBuilder.add(ModBlocks.CITRINE, "Block of Citrine");
         translationBuilder.add(ModBlocks.CITRINE_CLUSTER, "Citrine Cluster");
         translationBuilder.add(ModBlocks.ROSE_QUARTZ_CLUSTER, "Rose Quartz Cluster");
-        translationBuilder.add(ModBlocks.ROSE_QUARTZ, "Rose Quartz");
+        translationBuilder.add(ModBlocks.ROSE_QUARTZ, "Block of Rose Quartz");
         translationBuilder.add(ModBlocks.STIBNITE, "Stibnite");
 
-        translationBuilder.add(ModItems.CUSTOM_CREATIVE_TAB_KEY, "Minerals");
+        translationBuilder.add(ModItems.CUSTOM_CREATIVE_TAB_KEY, "Kingdom of Minerals");
 
     }
 }
