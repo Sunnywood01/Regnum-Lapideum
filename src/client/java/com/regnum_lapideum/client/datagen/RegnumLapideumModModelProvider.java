@@ -24,18 +24,21 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
 
         blockStateModelGenerator.createTrivialCube(ModBlocks.PYRITE_ORE);
         blockStateModelGenerator.createTrivialCube(ModBlocks.ROCK_SALT);
+        blockStateModelGenerator.createTrivialCube(ModBlocks.SALT_BLOCK);
         blockStateModelGenerator.createTrivialCube(ModBlocks.GALENA_ORE);
+        blockStateModelGenerator.createTrivialCube(ModBlocks.BAUXITE);
+        blockStateModelGenerator.createTrivialCube(ModBlocks.CHRYSOCOLLAORE);
 
         blockStateModelGenerator.createAmethystCluster(
                 ModBlocks.STIBNITE
         );
 
-        // iNTENTOS DE METER CLUSTER DE CITRINE
         blockStateModelGenerator.createTrivialCube(ModBlocks.CITRINE);
         blockStateModelGenerator.createTrivialCube(ModBlocks.BUDDING_CITRINE);
 
         blockStateModelGenerator.createTrivialCube(ModBlocks.ROSE_QUARTZ);
         blockStateModelGenerator.createTrivialCube(ModBlocks.BUDDING_ROSE);
+
 
         blockStateModelGenerator.createAmethystCluster(
                 ModBlocks.CITRINE_CLUSTER
@@ -71,6 +74,7 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(ModItems.CINNABAR_POWDER, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.SULPHUR_CRYSTAL, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.HALITE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.ALUMINUM_INGOT, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(ModItems.CITRINE_SHARD, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.ROSE_SHARD, ModelTemplates.FLAT_ITEM);
@@ -78,6 +82,7 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(ModItems.IRON_BALL, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(ModItems.ROCK_HAMMER, ModelTemplates.FLAT_HANDHELD_MACE_ITEM);
+
         itemModelGenerator.generateFlatItem(ModItems.PYRITE_GUN, ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModelGenerator.generateFlatItem(
@@ -120,6 +125,7 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
         );
 
         itemModelGenerator.generateFlatItem(ModItems.SILI_CATO_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.MINERAL_ADDON_TEMPLATE, ModelTemplates.FLAT_ITEM);
     }
 
     @Override

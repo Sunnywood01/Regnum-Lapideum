@@ -1,16 +1,16 @@
 package com.regnum_lapideum;
 
 import com.regnum_lapideum.block.ModBlocks;
+import com.regnum_lapideum.effect.MineralEffects;
 import com.regnum_lapideum.effect.ModEffects;
 import com.regnum_lapideum.entity.ModEntityTypes;
 import com.regnum_lapideum.entity.SiliCatoEntity;
 import com.regnum_lapideum.feature.ModFeatures;
 import com.regnum_lapideum.hammer.HammerBreaking;
-import com.regnum_lapideum.item.IronBallsItem;
-import com.regnum_lapideum.item.ModItems;
-import com.regnum_lapideum.item.PyriteGunItem;
-import com.regnum_lapideum.item.RockHammerItem;
+import com.regnum_lapideum.item.*;
 import com.regnum_lapideum.potion.ModPotions;
+import com.regnum_lapideum.recipes.ModRecipes;
+import com.regnum_lapideum.sounds.ModSounds;
 import com.regnum_lapideum.world.ModBiomes;
 import com.regnum_lapideum.worldgen.RegnumLapideumWorldPlacedFeatures;
 import net.fabricmc.api.ModInitializer;
@@ -23,22 +23,23 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
-import net.minecraft.world.entity.Mob;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import static com.regnum_lapideum.effect.ModEffects.DIMINISH;
 import static com.regnum_lapideum.item.ModItems.CUSTOM_CREATIVE_TAB;
 import static com.regnum_lapideum.item.ModItems.CUSTOM_CREATIVE_TAB_KEY;
 import static com.regnum_lapideum.potion.ModPotions.DIMINISH_POTION;
 import static com.regnum_lapideum.potion.ModPotions.DIMINISH_POTION_II;
+import static net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey;
 
 public class RegnumLapideum implements ModInitializer {
 	public static final String MOD_ID = "regnum_lapideum";
@@ -61,6 +62,9 @@ public class RegnumLapideum implements ModInitializer {
 		RockHammerItem.initialize();
 		PyriteGunItem.initialize();
 		IronBallsItem.initialize();
+		ModRecipes.initialize();
+		ModComponents.initialize();
+		MineralEffects.register();
 
 		ModPotions.initialize();
 		// Copy
@@ -88,9 +92,24 @@ public class RegnumLapideum implements ModInitializer {
 
 		// Spawns everywhere in the overworld
 		BiomeModifications.addFeature(
-				BiomeSelectors.foundInOverworld(),
+				BiomeSelectors.tag(BiomeTags.IS_MOUNTAIN)
+						.or(BiomeSelectors.tag(BiomeTags.IS_BADLANDS)),
 				GenerationStep.Decoration.UNDERGROUND_ORES,
 				RegnumLapideumWorldPlacedFeatures.PYRITE_ORE_VEIN_PLACED_KEY
+		);
+		// Spawns en badlands y en desierto
+		BiomeModifications.addFeature(
+				BiomeSelectors.tag(BiomeTags.IS_BADLANDS).or(BiomeSelectors.includeByKey(Biomes.DESERT)),
+				GenerationStep.Decoration.UNDERGROUND_ORES,
+				RegnumLapideumWorldPlacedFeatures.ROCK_SALT_PLACED
+		);
+		// Spawns en junglas sabanas y mesetas pq vida real asi es
+		BiomeModifications.addFeature(
+				BiomeSelectors.tag(BiomeTags.IS_JUNGLE)
+						.or(BiomeSelectors.tag(BiomeTags.IS_SAVANNA))
+						.or(BiomeSelectors.tag(BiomeTags.IS_BADLANDS)),
+				GenerationStep.Decoration.UNDERGROUND_ORES,
+				RegnumLapideumWorldPlacedFeatures.BAUXITE_VEIN_PLACED_KEY
 		);
 
 		// todolo de silicatos: 1. el registro del SILI_CATO
@@ -102,7 +121,7 @@ public class RegnumLapideum implements ModInitializer {
 				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				(type, level, reason, pos, random) -> true);
 		BiomeModifications.addSpawn(
-				BiomeSelectors.includeByKey(ModBiomes.SILICATE_SUBTERRANEAN),
+				includeByKey(ModBiomes.SILICATE_SUBTERRANEAN),
 				MobCategory.AMBIENT,
 				ModEntityTypes.SILI_CATO,
 				100,

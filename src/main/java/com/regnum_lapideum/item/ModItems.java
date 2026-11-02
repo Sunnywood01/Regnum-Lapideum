@@ -46,13 +46,16 @@ public class ModItems {
             Item::new, new Item.Properties());
 
     public static final Item ROSE_SHARD = register(ModItemsId.ROSE_SHARD,
-            Item::new, new Item.Properties());
+            Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 
     public static final Item CINNABAR_POWDER = register(ModItemsId.CINNABAR_POWDER,
             Item::new, new Item.Properties());
 
     public static final Item HALITE = register(ModItemsId.HALITE,
             Item::new, new Item.Properties());
+
+    public static final Item MINERAL_ADDON_TEMPLATE = register(ModItemsId.MINERAL_ADDON_TEMPLATE,
+            Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 
     public static final Item ROCK_HAMMER = register(ModItemsId.ROCK_HAMMER,
             props -> new RockHammerItem(ModTiers.ROCK_HAMMER, props),
@@ -67,11 +70,10 @@ public class ModItems {
             IronBallsItem::new, new Item.Properties().stacksTo(16)
     );
     public static final Item SILI_CATO_SPAWN_EGG = register(
-            ModItemsId.SILI_CATO_SPAWN_EGG,
-            SpawnEggItem::new,
-            new Item.Properties().spawnEgg(ModEntityTypes.SILI_CATO)
+            ModItemsId.SILI_CATO_SPAWN_EGG, SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntityTypes.SILI_CATO)
     );
-
+    public static final Item ALUMINUM_INGOT = register(ModItemsId.ALUMINUM_INGOT,
+            Item::new, new Item.Properties());
 
     // ================= TERMINA REGISTRO DE ITEMS ======================
 
@@ -82,8 +84,7 @@ public class ModItems {
         // (lo cambié a natural blocks)
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(creativeTab -> {
-            creativeTab.accept(ModItems.SILI_CATO_SPAWN_EGG);
-        });
+            creativeTab.accept(ModItems.SILI_CATO_SPAWN_EGG);});
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).
                 register((creativeTab)->creativeTab.accept(ModItems.CHRYSOCOLLA));
@@ -98,21 +99,29 @@ public class ModItems {
 		.title(Component.translatable("mineralsTab.regnum_lapideum"))
 		.displayItems((params, output) -> { // RECUERDA ORDENAR LA LISTA
 
+            // ====== MENAS Y ROCAS ======
             output.accept(ModBlocks.CHRYSOCOLLAORE);
             output.accept(ModItems.CHRYSOCOLLA);
 
-            output.accept(ModBlocks.STIBNITE);
-            output.accept(ModBlocks.GALENA_ORE);
-            output.accept(ModBlocks.PYRITE_ORE);
-            output.accept(ModItems.PYRITE_CRYSTAL);
-
-            output.accept(ModItems.PYRITE_GUN);
-            output.accept(ModItems.IRON_BALL);
-
             output.accept(ModBlocks.BAUXITE);
 
+            output.accept(ModBlocks.PYRITE_ORE);
+            output.accept(ModBlocks.GALENA_ORE);
+            output.accept(ModBlocks.STIBNITE);
+
             output.accept(ModBlocks.ROCK_SALT);
+            output.accept(ModBlocks.SALT_BLOCK);
             output.accept(ModItems.HALITE);
+
+            // ====== SILICATOS Y CRISTALES ======
+            output.accept(ModBlocks.CITRINE);
+            output.accept(ModBlocks.BUDDING_CITRINE);
+            output.accept(ModBlocks.SMALL_CITRINE_BUD);
+            output.accept(ModBlocks.MEDIUM_CITRINE_BUD);
+            output.accept(ModBlocks.LARGE_CITRINE_BUD);
+            output.accept(ModBlocks.CITRINE_CLUSTER);
+
+            output.accept(ModItems.CITRINE_SHARD);
 
             output.accept(ModBlocks.ROSE_QUARTZ);
             output.accept(ModBlocks.BUDDING_ROSE);
@@ -120,19 +129,26 @@ public class ModItems {
             output.accept(ModBlocks.MEDIUM_ROSE_BUD);
             output.accept(ModBlocks.LARGE_ROSE_BUD);
             output.accept(ModBlocks.ROSE_QUARTZ_CLUSTER);
+
             output.accept(ModItems.ROSE_SHARD);
 
-            output.accept(ModBlocks.CITRINE);
-            output.accept(ModBlocks.BUDDING_CITRINE);
-            output.accept(ModBlocks.SMALL_CITRINE_BUD);
-            output.accept(ModBlocks.MEDIUM_CITRINE_BUD);
-            output.accept(ModBlocks.LARGE_CITRINE_BUD);
-            output.accept(ModBlocks.CITRINE_CLUSTER);
-            output.accept(ModItems.CITRINE_SHARD);
-
-            output.accept(ModItems.ROCK_HAMMER);
+            // ====== CRISTALES Y FRAGMENTOS ======
+            //
+            output.accept(ModItems.PYRITE_CRYSTAL);
             output.accept(ModItems.SULPHUR_CRYSTAL);
             output.accept(ModItems.CINNABAR_POWDER);
+
+            // ====== METALES Y MATERIALES ======
+            output.accept(ModItems.ALUMINUM_INGOT);
+            output.accept(ModItems.IRON_BALL);
+
+            // ====== HERRAMIENTAS Y ARMAS ======
+            output.accept(ModItems.PYRITE_GUN);
+            output.accept(ModItems.ROCK_HAMMER);
+
+            // ====== OBJETOS ps random xd ======
+            output.accept(ModItems.MINERAL_ADDON_TEMPLATE);
+            output.accept(ModItems.SILI_CATO_SPAWN_EGG);
 
             // output.accept(ModBlocks.);
 		}

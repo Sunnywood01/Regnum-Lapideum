@@ -3,6 +3,7 @@ package com.regnum_lapideum.client.datagen.tags;
 import java.util.concurrent.CompletableFuture;
 
 import com.regnum_lapideum.block.ModBlockItemsId;
+import com.regnum_lapideum.block.ModBlocks;
 import com.regnum_lapideum.tag.ModBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -27,6 +28,7 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
                 .add(ModBlockItemsId.GALENA_ORE)
                 .add(ModBlockItemsId.ROCK_SALT)
                 .add(ModBlockItemsId.STIBNITE)
+                .add(ModBlockItemsId.SALT_BLOCK)
 
                 // Todos los clusters, siligatos y etc.
                 .add(ModBlockItemsId.CITRINE)
@@ -55,7 +57,8 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
                 .add(ModBlockItemsId.BAUXITE)
                 .add(ModBlockItemsId.ROCK_SALT)
                 .add(ModBlockItemsId.GALENA_ORE)
-                .add(ModBlockItemsId.STIBNITE);
+                .add(ModBlockItemsId.STIBNITE)
+                .add(ModBlockItemsId.SALT_BLOCK);
 
         builder(BlockTags.NEEDS_IRON_TOOL) // Cualquier cosa mayor que 5 pero menor que 8
                 .add(ModBlockItemsId.PYRITE_ORE);

@@ -38,5 +38,6 @@ public class SiliCatoEntityRenderer extends MobRenderer<SiliCatoEntity, SiliCato
         super.extractRenderState(entity, state, partialTick);
         state.idleAnimationState.copyFrom(entity.idleAnimationState);
         state.variant = entity.getVariant();
+        state.sitAnimationState.copyFrom(entity.sitAnimationState);
     }
 }

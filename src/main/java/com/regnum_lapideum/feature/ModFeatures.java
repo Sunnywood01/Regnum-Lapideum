@@ -32,6 +32,10 @@ public class ModFeatures {
             Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "half_rose_geode"),
             new HalfGeodeRoseFeature());
 
+    public static final Feature<NoneFeatureConfiguration> HORIZONTAL_SPIKES = Registry.register(BuiltInRegistries.FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "horizontal_spike"),
+            new HorizontalSpikeFeature());
+
 
     public static void initialize() {} // lo de inicializar regustros y etc ennnn RegnumLapideum el initializer
 }

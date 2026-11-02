@@ -35,6 +35,8 @@ public class ModBlockItemsId {
     //sales
     public static final BlockItemId ROCK_SALT =
             create("halite_ore");
+    public static final BlockItemId SALT_BLOCK =
+            create("halite_block");
 
     // silicatos
     public static final BlockItemId CITRINE =

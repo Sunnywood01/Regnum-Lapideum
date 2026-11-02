@@ -1,0 +1,28 @@
+{
+  "parent": "regnum_lapideum:get_mineral",
+  "criteria": {
+    "got_refined_metal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#regnum_lapideum:refined_metal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Smelt metal from the earth",
+    "icon": {
+      "id": "regnum_lapideum:aluminum_ingot"
+    },
+    "title": "The Greatest Earthbender in the World!"
+  },
+  "requirements": [
+    [
+      "got_refined_metal"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

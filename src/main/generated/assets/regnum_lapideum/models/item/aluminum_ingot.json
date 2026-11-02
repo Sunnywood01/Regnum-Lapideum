@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "regnum_lapideum:item/bauxite"
+    "layer0": "regnum_lapideum:item/aluminum_ingot"
   }
 }

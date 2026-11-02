@@ -20,14 +20,25 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
     @Override
     public void generateTranslations(HolderLookup.Provider holderLookup, FabricLanguageProvider.
             TranslationBuilder translationBuilder) {
+        translationBuilder.add(ModItems.ALUMINUM_INGOT, "Aluminum Ingot");
+
+        translationBuilder.add(ModItems.CHRYSOCOLLA, "Chrysocolla");
+        translationBuilder.add(ModItems.CINNABAR_POWDER, "Cinnabar Powder");
+        translationBuilder.add(ModItems.CITRINE_SHARD, "Citrine Shard");
+
+        translationBuilder.add(ModItems.HALITE, "Halite");
+
+        translationBuilder.add(ModItems.IRON_BALL, "Iron balls");
+
+        translationBuilder.add(ModItems.MINERAL_ADDON_TEMPLATE, "Mineral Addition Template");
 
         translationBuilder.add(ModItems.PYRITE_CRYSTAL, "Pyrite Crystal");
         translationBuilder.add(ModItems.PYRITE_GUN, "Pyrite Wheel-Lock");
-        translationBuilder.add(ModItems.CHRYSOCOLLA, "Chrysocolla");
-        translationBuilder.add(ModItems.HALITE, "Halite");
-        translationBuilder.add(ModItems.IRON_BALL, "Iron balls");
+
         translationBuilder.add(ModItems.ROCK_HAMMER, "Rock Hammer");
-        translationBuilder.add(ModItems.CINNABAR_POWDER, "Cinnabar Powder");
+        translationBuilder.add(ModItems.ROSE_SHARD, "Rose Quartz Shard");
+
+        translationBuilder.add(ModItems.SILI_CATO_SPAWN_EGG, "Sili Cate Spawn Egg");
         translationBuilder.add(ModItems.SULPHUR_CRYSTAL, "Sulfur Crystal");
 
         translationBuilder.add(
@@ -50,14 +61,35 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
                 "Diminishing II"
         ); // Aqui los efectos
 
-        translationBuilder.add(ModBlocks.PYRITE_ORE, "Pyrite Ore");
-        translationBuilder.add(ModBlocks.CHRYSOCOLLAORE, "Chrysocolla Ore");
+
         translationBuilder.add(ModBlocks.BAUXITE, "Bauxite");
-        translationBuilder.add(ModBlocks.CITRINE, "Block of Citrine");
+        translationBuilder.add(ModBlocks.BUDDING_CITRINE, "Budding Citrine");
+        translationBuilder.add(ModBlocks.BUDDING_ROSE, "Budding Rose Quartz");
+
+        translationBuilder.add(ModBlocks.CHRYSOCOLLAORE, "Chrysocolla Ore");
         translationBuilder.add(ModBlocks.CITRINE_CLUSTER, "Citrine Cluster");
+        translationBuilder.add(ModBlocks.CITRINE, "Block of Citrine");
+
+        translationBuilder.add(ModBlocks.GALENA_ORE, "Galena Ore");
+
+        translationBuilder.add(ModBlocks.LARGE_CITRINE_BUD, "Large Citrine Bud");
+        translationBuilder.add(ModBlocks.LARGE_ROSE_BUD, "Large Rose Bud");
+
+        translationBuilder.add(ModBlocks.MEDIUM_CITRINE_BUD, "Medium Citrine Bud");
+        translationBuilder.add(ModBlocks.MEDIUM_ROSE_BUD, "Medium Rose Bud");
+
+        translationBuilder.add(ModBlocks.PYRITE_ORE, "Pyrite Ore");
+
+        translationBuilder.add(ModBlocks.ROCK_SALT, "Rock Salt");
         translationBuilder.add(ModBlocks.ROSE_QUARTZ_CLUSTER, "Rose Quartz Cluster");
         translationBuilder.add(ModBlocks.ROSE_QUARTZ, "Block of Rose Quartz");
+
+        translationBuilder.add(ModBlocks.SALT_BLOCK, "Salt Block");
+        translationBuilder.add(ModBlocks.SMALL_CITRINE_BUD, "Small Citrine Bud");
+        translationBuilder.add(ModBlocks.SMALL_ROSE_BUD, "Small Rose Bud");
         translationBuilder.add(ModBlocks.STIBNITE, "Stibnite");
+
+
 
         translationBuilder.add(ModItems.CUSTOM_CREATIVE_TAB_KEY, "Kingdom of Minerals");
 

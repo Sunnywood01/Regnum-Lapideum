@@ -3,6 +3,9 @@ package com.regnum_lapideum.client.datagen.recipe;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import com.regnum_lapideum.block.ModBlocks;
+import com.regnum_lapideum.recipes.ModRecipes;
+import com.regnum_lapideum.tag.ModItemTags;
 import net.minecraft.world.item.DyeColor;
 import com.regnum_lapideum.item.ModItems;
 import net.minecraft.core.HolderLookup;
@@ -77,6 +80,19 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                 doorBuilder(Items.OAK_DOOR, Ingredient.of(Items.OAK_BUTTON)) // Using a helper method!
                         .unlockedBy(getHasName(Items.OAK_BUTTON), has(Items.OAK_BUTTON))
                         .save(output);
+
+                nineBlockStorageRecipes(RecipeCategory.BUILDING_BLOCKS, ModItems.HALITE,
+                        RecipeCategory.BUILDING_BLOCKS, ModBlocks.SALT_BLOCK);
+
+                oreSmelting(
+                        List.of(ModBlocks.BAUXITE),
+                        RecipeCategory.TOOLS,
+                        CookingBookCategory.BLOCKS,
+                        ModItems.ALUMINUM_INGOT,
+                        0.5F,
+                        150,
+                        "bauxite_to_aluminum"
+                );
             }
         };
     }

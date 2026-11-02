@@ -4,7 +4,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#regnum_lapideum:minerals"
+            "items": "#regnum_lapideum:collected_minerals"
           }
         ]
       },

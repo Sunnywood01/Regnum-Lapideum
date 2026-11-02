@@ -29,6 +29,7 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
         dropSelf(ModBlocks.STIBNITE);
         dropSelf(ModBlocks.CITRINE);
         dropSelf(ModBlocks.ROSE_QUARTZ);
+        dropSelf(ModBlocks.SALT_BLOCK);
 
         // Make Chrysocolla Ore drop themselves with silk touch only
         dropWhenSilkTouch(ModBlocks.CHRYSOCOLLAORE);
@@ -43,6 +44,8 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
         dropWhenSilkTouch(ModBlocks.LARGE_ROSE_BUD);
         dropWhenSilkTouch(ModBlocks.CITRINE_CLUSTER);
         dropWhenSilkTouch(ModBlocks.ROSE_QUARTZ_CLUSTER);
+
+        add(ModBlocks.ROCK_SALT, createOreDrop(ModBlocks.ROCK_SALT, ModItems.HALITE));
 
         add(ModBlocks.PYRITE_ORE, LootTable.lootTable().withPool
                 (applyExplosionCondition(ModItems.PYRITE_CRYSTAL, LootPool.lootPool()

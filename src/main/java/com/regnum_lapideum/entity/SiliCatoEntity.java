@@ -84,9 +84,15 @@ public class SiliCatoEntity extends TamableAnimal {
                 .add(Attributes.MOVEMENT_SPEED, 0.3);}
 
     public final AnimationState idleAnimationState = new AnimationState();
+    public final AnimationState sitAnimationState = new AnimationState();
 
     @Override
-    public void tick() {super.tick();if (this.level().isClientSide()) {if (this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6) {this.idleAnimationState.stop();} else {this.idleAnimationState.startIfStopped(this.tickCount);}}}
+    public void tick() {
+        super.tick();if (this.level().isClientSide()) {if (this.isInSittingPose()) {
+                this.sitAnimationState.startIfStopped(this.tickCount);this.idleAnimationState.stop();}else {
+                this.sitAnimationState.stop();if (this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6) {
+                    this.idleAnimationState.stop();} else {this.idleAnimationState.startIfStopped(this.tickCount);}}}}
+
     // tdo esto es para lo de variantes como los cerdos o vacas y variantes, pero sin ehhh calor frio neutral
     // y eso
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(SiliCatoEntity.class, EntityDataSerializers.INT);

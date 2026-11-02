@@ -1,4 +1,4 @@
-package com.regnum_lapideum;
+package com.regnum_lapideum.sounds;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;

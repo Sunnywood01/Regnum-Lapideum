@@ -2,6 +2,7 @@ package com.regnum_lapideum.client.datagen;
 
 import com.regnum_lapideum.RegnumLapideum;
 import com.regnum_lapideum.block.ModBlocks;
+import com.regnum_lapideum.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
 import net.minecraft.advancements.Advancement;
@@ -19,7 +20,8 @@ import net.minecraft.world.item.Item;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
-import static com.regnum_lapideum.client.datagen.tags.RegnumLapideumItemTagProvider.minerals;
+import static com.regnum_lapideum.client.datagen.tags.RegnumLapideumItemTagProvider.collected_minerals;
+import static com.regnum_lapideum.client.datagen.tags.RegnumLapideumItemTagProvider.refined_metal;
 
 public class RegnumLapideumAdvancementProvider extends FabricAdvancementProvider {
     protected RegnumLapideumAdvancementProvider (FabricPackOutput output, CompletableFuture<HolderLookup.Provider>
@@ -33,7 +35,8 @@ public class RegnumLapideumAdvancementProvider extends FabricAdvancementProvider
         // Esto sirve para registrar tags y poder usarlo para logros y eso
         HolderGetter<Item> itemLookup = wrapperLookup.lookupOrThrow(Registries.ITEM);
         ItemPredicate.Builder.item()
-                .of(itemLookup, minerals)
+                .of(itemLookup, collected_minerals)
+                .of(itemLookup, refined_metal)
                 .build();
 
         // ====== Parent logro inicia ======
@@ -55,7 +58,7 @@ public class RegnumLapideumAdvancementProvider extends FabricAdvancementProvider
                         "got_mineral",
                         InventoryChangeTrigger.TriggerInstance.hasItems(
                                 ItemPredicate.Builder.item()
-                                        .of(itemLookup, minerals)
+                                        .of(itemLookup, collected_minerals)
                                         .build()
                         )
                 )
@@ -63,6 +66,31 @@ public class RegnumLapideumAdvancementProvider extends FabricAdvancementProvider
                 .save(consumer, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "get_mineral"));
         // ====== Parent logro termina ======
 
-
+        AdvancementHolder smeltMetal = Advancement.Builder.advancement()
+                .parent(getMineral)
+                .display(
+                        ModItems.ALUMINUM_INGOT,
+                        Component.literal("The Greatest Earthbender in the World!"), // Sí, es envidia de no poder
+                        //usar "That's rough buddy" para un logro </3
+                        Component.literal("Smelt metal from the earth"),
+                        null,
+                        AdvancementType.TASK,
+                        true, true, false
+                )
+                .addCriterion(
+                        "got_refined_metal",
+                        InventoryChangeTrigger.TriggerInstance.hasItems(
+                                ItemPredicate.Builder.item()
+                                        .of(itemLookup, refined_metal)
+                                        .build()
+                        )
+                )
+                .save(
+                        consumer,
+                        Identifier.fromNamespaceAndPath(
+                                RegnumLapideum.MOD_ID,
+                                "refine_metal"
+                        )
+                );
     }
 }

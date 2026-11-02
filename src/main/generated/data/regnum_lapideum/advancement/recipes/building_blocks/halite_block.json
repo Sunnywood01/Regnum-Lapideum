@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_halite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "regnum_lapideum:halite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "regnum_lapideum:halite_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_halite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "regnum_lapideum:halite_block"
+    ]
+  }
+}

@@ -10,11 +10,13 @@ import net.minecraft.util.Mth;
 public class SiliCatoEntityModel extends EntityModel<SiliCatoEntityRenderState> {
 	private final KeyframeAnimation idleAnimation;
 	private final KeyframeAnimation walkAnimation;
+	private final KeyframeAnimation sitAnimation;
 
 	public SiliCatoEntityModel(ModelPart root) {
 		super(root);
 		this.idleAnimation = SiliCatoAnimations.IDLE.bake(root);
 		this.walkAnimation = SiliCatoAnimations.WALKING.bake(root);
+		this.sitAnimation = SiliCatoAnimations.SIT.bake(root);
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -59,5 +61,6 @@ public class SiliCatoEntityModel extends EntityModel<SiliCatoEntityRenderState> 
 		super.setupAnim(state);
 		this.walkAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 2.0F, 2.5F);
 		this.idleAnimation.apply(state.idleAnimationState, state.ageInTicks);
+		this.sitAnimation.apply(state.sitAnimationState, state.ageInTicks);
 	}
 }

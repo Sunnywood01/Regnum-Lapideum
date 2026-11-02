@@ -17,7 +17,7 @@
       "additions": [
         {
           "sound": "regnum_lapideum:ambient.silicate.additions",
-          "tick_chance": 0.005
+          "tick_chance": 0.00250
         }
       ]
     },
@@ -46,8 +46,8 @@
       "regnum_lapideum:rose_quartz_formation",
       "regnum_lapideum:amethyst_formation",
       "regnum_lapideum:exposed_crystals",
-
       "regnum_lapideum:silicate_spikes",
+      "regnum_lapideum:silicate_spikes_horizontal",
       "regnum_lapideum:budding_citrine_formation",
       "regnum_lapideum:budding_rose_formation",
       "regnum_lapideum:budding_amethyst_formation",

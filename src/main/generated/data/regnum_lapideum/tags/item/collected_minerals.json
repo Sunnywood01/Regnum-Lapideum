@@ -1,0 +1,26 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:raw_copper",
+    "minecraft:raw_gold",
+    "minecraft:raw_iron",
+    "minecraft:ice",
+    "minecraft:packed_ice",
+    "minecraft:blue_ice",
+    "regnum_lapideum:chrysocolla",
+    "regnum_lapideum:pyrite_crystal",
+    "regnum_lapideum:citrine_shard",
+    "regnum_lapideum:rose_quartz_shard",
+    "regnum_lapideum:cinnabar_powder",
+    "regnum_lapideum:halite",
+    "regnum_lapideum:sulfur_crystal",
+    {
+      "id": "#minecraft:iron_ores",
+      "required": false
+    },
+    "regnum_lapideum:pyrite_ore",
+    "regnum_lapideum:chrysocolla_ore",
+    "regnum_lapideum:bauxite",
+    "#minecraft:trim_materials"
+  ]
+}

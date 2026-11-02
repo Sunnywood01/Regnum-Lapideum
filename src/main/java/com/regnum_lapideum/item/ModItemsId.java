@@ -32,7 +32,9 @@ public class ModItemsId {
 
     public static final ResourceKey<Item> SILI_CATO_SPAWN_EGG = create("sili_cato_spawn_egg");
 
-    // YA RESIGTTRADOS A PARTIR DE ARRIBA HASTA AQUI
+    public static final ResourceKey<Item> MINERAL_ADDON_TEMPLATE = create("mineral_addition_template");
+    public static final ResourceKey<Item> ALUMINUM_INGOT = create("aluminum_ingot");
 
+    // YA RESIGTTRADOS A PARTIR DE ARRIBA HASTA AQUI
 
 }

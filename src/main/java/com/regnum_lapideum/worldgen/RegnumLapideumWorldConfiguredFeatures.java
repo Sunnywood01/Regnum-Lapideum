@@ -26,15 +26,25 @@ public class RegnumLapideumWorldConfiguredFeatures {
             ResourceKey.create(
                     Registries.CONFIGURED_FEATURE,
                     Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "pyrite_ore_vein")
-            ); // Testea en 7801357209111031676
+            );  // Testea en 7801357209111031676
+
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BAUXITE_VEIN_CONFIGURED_KEY =
+            ResourceKey.create(
+                    Registries.CONFIGURED_FEATURE,
+                    Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "bauxite_ore_vein")
+            );
+
+
+
+
     // aqui arriba creas las congiguraciones y las tags que se les asignan
+
 
     public static final ResourceKey<ConfiguredFeature<?,?>> GROWIN_CRYSTALS_CONFIGURED_KEY = ResourceKey.create(
             Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "growin_crystals")
         );
     // testea cristales en
-    // 8977189649196111439      -1000, -50, -1000
-    // -8085584393507901471 coords:
     // EK MEJOR SEED 8954161508007040285 en 100 -15 -360
 
     public static final ResourceKey<ConfiguredFeature<?,?>> CITRINE_FORMATION_CONFIGURED_KEY = ResourceKey.create
@@ -58,6 +68,15 @@ public class RegnumLapideumWorldConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?,?>> SILICATE_SPIKE_CONFIGURED_KEY = ResourceKey.create
             (Registries.CONFIGURED_FEATURE,Identifier.fromNamespaceAndPath(RegnumLapideum
                     .MOD_ID,"silicate_spikes"));
+    public static final ResourceKey<ConfiguredFeature<?,?>> HORIZONTAL_SPIKES_CONFIGURED_KEY = ResourceKey.create(
+            Registries.CONFIGURED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "silicate_spikes_horizontal"));
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ROCK_SALT_CONFIGURED = ResourceKey.create(
+            Registries.CONFIGURED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "rock_salt_ore")
+    );
+
 
     public static final ResourceKey<ConfiguredFeature<?,?>> EXPOSED_CRYSTALS_CONFIGURED_KEY = ResourceKey.create(
             Registries.CONFIGURED_FEATURE,
@@ -93,13 +112,37 @@ public class RegnumLapideumWorldConfiguredFeatures {
                         new OreConfiguration(pyriteOreConfig, 6)) // x is the MAX blocks per vein
         );
 
+        List<OreConfiguration.TargetBlockState> rockSaltConfig = List.of(
+                OreConfiguration.target(new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES),
+                        ModBlocks.ROCK_SALT.defaultBlockState())
+        );
+        context.register(ROCK_SALT_CONFIGURED,
+                new ConfiguredFeature<>(
+                        Feature.ORE, new OreConfiguration(rockSaltConfig, 9))
+        );
+
+
+        List<OreConfiguration.TargetBlockState> bauxiteOreConfig =
+                List.of(
+                        OreConfiguration.target(
+                                new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES),
+                                ModBlocks.BAUXITE.defaultBlockState()
+                        )
+                );
+        context.register(
+                BAUXITE_VEIN_CONFIGURED_KEY,
+                new ConfiguredFeature<>(
+                        Feature.ORE,
+                        new OreConfiguration(bauxiteOreConfig, 6)) // x is the MAX blocks per vein
+        );
+
         context.register(GROWIN_CRYSTALS_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.GROWIN_CRYSTALS, NoneFeatureConfiguration.INSTANCE));
         context.register(SILICATE_SPIKE_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.SILICATE_SPIKES, NoneFeatureConfiguration.INSTANCE));
         context.register(EXPOSED_CRYSTALS_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.EXPOSED_CRYSTALS, NoneFeatureConfiguration.INSTANCE));
         context.register(HALF_GEODE_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.HALF_GEODE, NoneFeatureConfiguration.INSTANCE));
         context.register(HALF_CITRINE_GEODE_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.HALF_CITRINE_GEODE, NoneFeatureConfiguration.INSTANCE));
         context.register(HALF_ROSE_GEODE_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.HALF_ROSE_GEODE, NoneFeatureConfiguration.INSTANCE));
-
+        context.register(HORIZONTAL_SPIKES_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.HORIZONTAL_SPIKES, NoneFeatureConfiguration.INSTANCE));
         List<OreConfiguration.TargetBlockState> citrineFormationConfig = List.of(OreConfiguration.target(new
                 BlockMatchTest(Blocks.DEEPSLATE), ModBlocks.CITRINE.defaultBlockState()),
                 OreConfiguration.target(new BlockMatchTest(Blocks.SMOOTH_BASALT),

@@ -78,6 +78,13 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .strength(3.4f) // Hrd = 6
     );
+    public static final Block SALT_BLOCK = register(
+            ModBlockItemsId.SALT_BLOCK,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.SAND)
+                    .strength(1.0f)
+    );
 
     // ===================================== BATCH 2 =?=======================================
 

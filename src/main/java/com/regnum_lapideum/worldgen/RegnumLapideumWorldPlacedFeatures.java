@@ -18,10 +18,37 @@ import java.util.List;
 
 public class RegnumLapideumWorldPlacedFeatures {
     public static void configure(BootstrapContext<PlacedFeature> context) {
-
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+
         List<PlacementModifier> pyriteOreVeinModifiers = List.of(
                 CountPlacement.of(3),
+                BiomeFilter.biome(),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(
+                        VerticalAnchor.absolute(200),
+                        VerticalAnchor.absolute(0))
+                )
+        );
+        List<PlacementModifier> bauxiteVeinModifiers = List.of(
+                CountPlacement.of(4),
+                BiomeFilter.biome(),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(
+                        VerticalAnchor.absolute(100),
+                        VerticalAnchor.absolute(20))
+                )
+        );
+
+        context.register(
+                BAUXITE_VEIN_PLACED_KEY,
+                new PlacedFeature(
+                        configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.BAUXITE_VEIN_CONFIGURED_KEY),
+                        bauxiteVeinModifiers
+                )
+        );
+
+        List<PlacementModifier> rockSaltModifiers = List.of(
+                CountPlacement.of(5),
                 BiomeFilter.biome(),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(
@@ -29,9 +56,16 @@ public class RegnumLapideumWorldPlacedFeatures {
                         VerticalAnchor.absolute(0))
                 )
         );
+        context.register(
+                ROCK_SALT_PLACED,
+                new PlacedFeature(
+                        configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.ROCK_SALT_CONFIGURED),
+                        rockSaltModifiers
+                )
+        );
 
         List<PlacementModifier> growinCrystalsModifiers = List.of(
-            CountPlacement.of(167), // Más grande numero = más intentos de generarlo
+            CountPlacement.of(200), // Más grande numero = más intentos de generarlo
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56),VerticalAnchor.absolute(8))
                         ),BiomeFilter.biome()
@@ -142,6 +176,14 @@ public class RegnumLapideumWorldPlacedFeatures {
                 configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.HALF_ROSE_GEODE_CONFIGURED_KEY),
                 halfRoseGeodeModifiers)
         );
+        List<PlacementModifier> horizontalSpikesModifiers = List.of(
+                CountPlacement.of(50), // más grande yada yada  más intentos
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(8))),
+                BiomeFilter.biome());
+        context.register(HORIZONTAL_SPIKES_PLACED_KEY, new PlacedFeature(
+                configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.HORIZONTAL_SPIKES_CONFIGURED_KEY),
+                horizontalSpikesModifiers));
 
         // BiasedToBottomHeight.of
         // (VerticalAnchor.BOTTOM, VerticalAnchor.absolute(0), 3))
@@ -187,6 +229,16 @@ public class RegnumLapideumWorldPlacedFeatures {
                     Registries.PLACED_FEATURE,
                     Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "pyrite_ore_vein")
             ); // el tag de la feature
+    public static final ResourceKey<PlacedFeature> BAUXITE_VEIN_PLACED_KEY =
+            ResourceKey.create(
+                    Registries.PLACED_FEATURE,
+                    Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "bauxite_ore_vein")
+            );
+
+    public static final ResourceKey<PlacedFeature> ROCK_SALT_PLACED = ResourceKey.create(
+            Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "rock_salt_ore")
+    );
+
     public static final ResourceKey<PlacedFeature> GROWIN_CRYSTALS_PLACED_KEY = ResourceKey.create(
             Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID
                     , "growin_crystals"));
@@ -215,6 +267,9 @@ public class RegnumLapideumWorldPlacedFeatures {
     public static final ResourceKey<PlacedFeature> HALF_ROSE_GEODE_PLACED_KEY = ResourceKey.create(
             Registries.PLACED_FEATURE,
             Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "half_rose_geode"));
+    public static final ResourceKey<PlacedFeature> HORIZONTAL_SPIKES_PLACED_KEY = ResourceKey.create(
+            Registries.PLACED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "silicate_spikes_horizontal"));
 
 
 

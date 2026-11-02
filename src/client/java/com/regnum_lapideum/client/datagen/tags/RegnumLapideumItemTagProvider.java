@@ -14,6 +14,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -22,14 +23,22 @@ public class RegnumLapideumItemTagProvider extends FabricTagsProvider.ItemTagsPr
         super(output, registriesFuture);
     }
 
+    public static final TagKey<Item>collected_minerals= TagKey.create(Registries.ITEM, Identifier.
+            fromNamespaceAndPath(RegnumLapideum.MOD_ID,"collected_minerals"));
+
     public static final TagKey<Item>minerals= TagKey.create(Registries.ITEM, Identifier.
             fromNamespaceAndPath(RegnumLapideum.MOD_ID,"minerals"));
+    public static final TagKey<Item>mineral_equipment= TagKey.create(Registries.ITEM, Identifier.
+            fromNamespaceAndPath(RegnumLapideum.MOD_ID,"mineral_equipment"));
 
     public static final TagKey<Item>buddings= TagKey.create(Registries.ITEM, Identifier.
             fromNamespaceAndPath(RegnumLapideum.MOD_ID,"buddings"));
+
+    public static final TagKey<Item>refined_metal= TagKey.create(Registries.ITEM, Identifier.
+            fromNamespaceAndPath(RegnumLapideum.MOD_ID,"refined_metal"));
     @Override
     protected void addTags(HolderLookup.Provider wrapperLookup) {
-        builder(minerals)
+        builder(collected_minerals)
 
                 .add(ItemIds.RAW_COPPER)
                 .add(ItemIds.RAW_GOLD)
@@ -56,10 +65,27 @@ public class RegnumLapideumItemTagProvider extends FabricTagsProvider.ItemTagsPr
                 .forceAddTag(ItemTags.TRIM_MATERIALS)
                 .setReplace(true);
 
-        builder(    buddings)
+        builder(buddings)
                 .add(BlockItemIds.BUDDING_AMETHYST)
-
                 .add(ModBlockItemsId.BUDDING_ROSE)
                 .add(ModBlockItemsId.BUDDING_CITRINE);
+
+        builder(minerals)
+                .add(ModItemsId.CITRINE_SHARD)
+                .add(ModItemsId.ROSE_SHARD)
+                .add(ItemIds.AMETHYST_SHARD);
+
+        builder(mineral_equipment)
+                .forceAddTag(ItemTags.HEAD_ARMOR)
+                .forceAddTag(ItemTags.CHEST_ARMOR)
+                .forceAddTag(ItemTags.LEG_ARMOR)
+                .forceAddTag(ItemTags.FOOT_ARMOR);
+
+        builder(refined_metal)
+                .add(ItemIds.IRON_INGOT)
+                .add(ItemIds.GOLD_INGOT)
+                .add(ItemIds.COPPER_INGOT)
+                .add(ModItemsId.ALUMINUM_INGOT);
+
     }
 }
