@@ -21,6 +21,10 @@ public class SiliCatoEntityRenderer extends MobRenderer<SiliCatoEntity, SiliCato
     @Override
     protected void scale(SiliCatoEntityRenderState state, PoseStack poseStack) {
         poseStack.scale(1.5F, 1.5F, 1.5F);
+        super.scale(state, poseStack);
+        if (state.isBaby) {
+            poseStack.scale(1.0F, 1.0F, 1.0F);
+        }
     }
 
     @Override
@@ -32,6 +36,8 @@ public class SiliCatoEntityRenderer extends MobRenderer<SiliCatoEntity, SiliCato
     public Identifier getTextureLocation(SiliCatoEntityRenderState state) {
         return TEXTURES[state.variant];
     }
+
+
 
     @Override
     public void extractRenderState(SiliCatoEntity entity, SiliCatoEntityRenderState state, float partialTick) {

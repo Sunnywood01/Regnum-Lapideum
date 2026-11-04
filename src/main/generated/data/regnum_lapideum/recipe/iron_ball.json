@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "multi_bench",
+  "key": {
+    "g": "minecraft:gunpowder",
+    "i": "minecraft:iron_ingot",
+    "n": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "gn ",
+    "ni ",
+    "   "
+  ],
+  "result": {
+    "count": 4,
+    "id": "regnum_lapideum:iron_ball"
+  }
+}

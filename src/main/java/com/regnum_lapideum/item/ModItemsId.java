@@ -15,8 +15,12 @@ public class ModItemsId {
 
 
     public static final ResourceKey<Item> PYRITE_CRYSTAL = create("pyrite_crystal");
+
     public static final ResourceKey<Item> SULPHUR_CRYSTAL = create("sulfur_crystal");
+    public static final ResourceKey<Item> SULPHUR_POWDER = create("sulfur_powder");
+
     public static final ResourceKey<Item> ROSE_SHARD = create("rose_quartz_shard");
+
     public static final ResourceKey<Item> CITRINE_SHARD = create("citrine_shard");
 
 
@@ -33,6 +37,7 @@ public class ModItemsId {
     public static final ResourceKey<Item> SILI_CATO_SPAWN_EGG = create("sili_cato_spawn_egg");
 
     public static final ResourceKey<Item> MINERAL_ADDON_TEMPLATE = create("mineral_addition_template");
+
     public static final ResourceKey<Item> ALUMINUM_INGOT = create("aluminum_ingot");
 
     // YA RESIGTTRADOS A PARTIR DE ARRIBA HASTA AQUI

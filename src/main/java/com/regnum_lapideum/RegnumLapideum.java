@@ -97,9 +97,15 @@ public class RegnumLapideum implements ModInitializer {
 				GenerationStep.Decoration.UNDERGROUND_ORES,
 				RegnumLapideumWorldPlacedFeatures.PYRITE_ORE_VEIN_PLACED_KEY
 		);
+		BiomeModifications.addFeature(
+				BiomeSelectors.foundInOverworld(),
+				GenerationStep.Decoration.UNDERGROUND_ORES,
+				RegnumLapideumWorldPlacedFeatures.SULFUR_PYRITE_ORE_PLACED
+		);
 		// Spawns en badlands y en desierto
 		BiomeModifications.addFeature(
-				BiomeSelectors.tag(BiomeTags.IS_BADLANDS).or(BiomeSelectors.includeByKey(Biomes.DESERT)),
+				BiomeSelectors.tag(BiomeTags.IS_BADLANDS)
+						.or(BiomeSelectors.includeByKey(Biomes.DESERT)),
 				GenerationStep.Decoration.UNDERGROUND_ORES,
 				RegnumLapideumWorldPlacedFeatures.ROCK_SALT_PLACED
 		);
@@ -110,6 +116,11 @@ public class RegnumLapideum implements ModInitializer {
 						.or(BiomeSelectors.tag(BiomeTags.IS_BADLANDS)),
 				GenerationStep.Decoration.UNDERGROUND_ORES,
 				RegnumLapideumWorldPlacedFeatures.BAUXITE_VEIN_PLACED_KEY
+		);
+		BiomeModifications.addFeature(
+				BiomeSelectors.foundInOverworld(),
+				GenerationStep.Decoration.UNDERGROUND_DECORATION,
+				RegnumLapideumWorldPlacedFeatures.STIBNITE_PLACED
 		);
 
 		// todolo de silicatos: 1. el registro del SILI_CATO
@@ -125,8 +136,8 @@ public class RegnumLapideum implements ModInitializer {
 				MobCategory.AMBIENT,
 				ModEntityTypes.SILI_CATO,
 				100,
-				8,
-				16
+				20,
+				40
 		);
 
 		// Register the group.

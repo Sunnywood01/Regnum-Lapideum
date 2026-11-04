@@ -24,6 +24,8 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
         builder(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlockItemsId.CHRYSOCOLLAORE)
                 .add(ModBlockItemsId.PYRITE_ORE)
+                .add(ModBlockItemsId.SULFUR_PYRITE_ORE)
+
                 .add(ModBlockItemsId.BAUXITE)
                 .add(ModBlockItemsId.GALENA_ORE)
                 .add(ModBlockItemsId.ROCK_SALT)
@@ -51,17 +53,20 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
         // Stone = 4 a 5 (Como si fuera Slate)
         // Iron = 5 a 7 (Como si fuera Steel)
         // Diamond = 10
+        builder(BlockTags.NEEDS_STONE_TOOL) // cualquiero cosa mayor que 1 pero menor que 3
+                .add(ModBlockItemsId.ROCK_SALT);
 
         builder(BlockTags.NEEDS_STONE_TOOL) // Cualquier cosa mayor que 4 pero menor que 6
                 .add(ModBlockItemsId.CHRYSOCOLLAORE)
                 .add(ModBlockItemsId.BAUXITE)
-                .add(ModBlockItemsId.ROCK_SALT)
                 .add(ModBlockItemsId.GALENA_ORE)
                 .add(ModBlockItemsId.STIBNITE)
                 .add(ModBlockItemsId.SALT_BLOCK);
 
         builder(BlockTags.NEEDS_IRON_TOOL) // Cualquier cosa mayor que 5 pero menor que 8
-                .add(ModBlockItemsId.PYRITE_ORE);
+                .add(ModBlockItemsId.PYRITE_ORE)
+                .add(ModBlockItemsId.SULFUR_PYRITE_ORE);
+
 
         builder(ModBlockTags.gold_ore_replaceable)
                 .add(BlockItemIds.GOLD_ORE);

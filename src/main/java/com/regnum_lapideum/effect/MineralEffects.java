@@ -9,6 +9,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 
 public class MineralEffects { // recuerda registrar los ids aqui para q s tomen en cuenat
@@ -17,6 +18,7 @@ public class MineralEffects { // recuerda registrar los ids aqui para q s tomen 
     public static final String CITRINE = "regnum_lapideum:citrine_shard";
     public static final String AMETHYST = "minecraft:amethyst_shard";
     public static final String HALITE = "regnum_lapideum:halite";
+    public static final String SULFUR = "regnum_lapideum:sulfur_crystal";
 
 
     private static final int INTERVALO_HALITA = 1200; // esto solo es el tiempo del efecto de halita
@@ -24,7 +26,7 @@ public class MineralEffects { // recuerda registrar los ids aqui para q s tomen 
     // seguirñe usando español pq ya m canse d usar ingles
     private static final EquipmentSlot[] ARMADURA = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
-    // Cuenta cuántas piezas puestas tienen ese mineral (0 a 4)
+    // Cuenta cuántas piezas puestas tienen ese mineral 0 a 4
     private static int contar(LivingEntity entidad, String mineral) {int total = 0;
         for (EquipmentSlot slot : ARMADURA) {ItemStack pieza = entidad.getItemBySlot(slot);
             MineralSlots m = pieza.getOrDefault(ModComponents.MINERALS, MineralSlots.EMPTY);
@@ -37,6 +39,15 @@ public class MineralEffects { // recuerda registrar los ids aqui para q s tomen 
         ServerLivingEntityEvents.AFTER_DAMAGE.register((entidad, fuente, Base, Recibido, bloqueado) -> {
             if (!(fuente.getDirectEntity() instanceof LivingEntity atacante)) return;
 
+            // axufre, da nausea a jugadores y "ciega" a los mobs
+            int azufre = contar(entidad, SULFUR);
+            if (azufre > 0) {
+                atacante.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 60 * azufre, 0));
+                if (atacante instanceof Mob mob) {
+                    mob.setTarget(null);
+                }
+            }
+
             // Aturde aplicando lentitud fuerte por 2 segundos
             if (contar(entidad, CITRINE) > 0) {
                 atacante.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 5));}// receurda q se usan ticks, 40 son 2, pq
@@ -45,7 +56,6 @@ public class MineralEffects { // recuerda registrar los ids aqui para q s tomen 
             // Repeler y empuja al atacante lejos
             int piezas = contar(entidad, AMETHYST);
             if (piezas > 0) {double dx = atacante.getX() - entidad.getX();double dz = atacante.getZ() - entidad.getZ();double largo = Math.sqrt(dx * dx + dz * dz);
-
                 if (largo > 0) {double fuerza = 0.5 * piezas;atacante.push(dx / largo * fuerza, 0.3, dz / largo * fuerza);
                     atacante.hurtMarked = true;}}
         });

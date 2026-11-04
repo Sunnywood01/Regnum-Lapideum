@@ -40,6 +40,7 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ModItems.SILI_CATO_SPAWN_EGG, "Sili Cate Spawn Egg");
         translationBuilder.add(ModItems.SULPHUR_CRYSTAL, "Sulfur Crystal");
+        translationBuilder.add(ModItems.SULPHUR_POWDER, "Sulfur Powder");
 
         translationBuilder.add(
                 "effect.regnum_lapideum.diminishing",
@@ -88,6 +89,8 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModBlocks.SMALL_CITRINE_BUD, "Small Citrine Bud");
         translationBuilder.add(ModBlocks.SMALL_ROSE_BUD, "Small Rose Bud");
         translationBuilder.add(ModBlocks.STIBNITE, "Stibnite");
+        translationBuilder.add(ModBlocks.SULFUR_PYRITE_ORE, "Sulfur Pyrite Ore");
+
 
 
 

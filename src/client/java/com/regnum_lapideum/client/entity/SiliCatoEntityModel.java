@@ -62,5 +62,9 @@ public class SiliCatoEntityModel extends EntityModel<SiliCatoEntityRenderState> 
 		this.walkAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 2.0F, 2.5F);
 		this.idleAnimation.apply(state.idleAnimationState, state.ageInTicks);
 		this.sitAnimation.apply(state.sitAnimationState, state.ageInTicks);
+
+		float walkPos = state.isBaby ? state.walkAnimationPos : state.walkAnimationPos * 3.0F;
+		this.walkAnimation.applyWalk(walkPos, state.walkAnimationSpeed, 2.0F, 2.5F); // esto
+		// lo modifico yo a mano pa q caminen mas rapido d lo q animé
 	}
 }

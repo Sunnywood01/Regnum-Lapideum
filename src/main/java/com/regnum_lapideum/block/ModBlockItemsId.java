@@ -14,6 +14,9 @@ public class ModBlockItemsId {
 
         return BlockItemId.create(id, id);
     }
+    // FUEGO, NUEVO
+    public static final BlockItemId SULFUR_FIRE =
+            create("sulfur_fire");
 
     // ROJO = ya regsitrado
      // mismo q items ids, registras aqui los bloques, SIEMPRE RECUERDA AÑADIRLOS A LA TAB DE CREATIVO
@@ -27,6 +30,10 @@ public class ModBlockItemsId {
     //azufre
     public static final BlockItemId PYRITE_ORE =
             create("pyrite_ore");
+
+    public static final BlockItemId SULFUR_PYRITE_ORE =
+            create("sulfur_pyrite_ore");
+
     public static final BlockItemId GALENA_ORE =
             create("galena_ore");
     public static final BlockItemId STIBNITE =

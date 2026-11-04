@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "multi_bench",
+  "key": {
+    "b": "minecraft:smooth_basalt",
+    "m": "regnum_lapideum:mineral_addition_template",
+    "p": "regnum_lapideum:pyrite_crystal"
+  },
+  "pattern": [
+    "bmb",
+    "bpb",
+    "bbb"
+  ],
+  "result": {
+    "count": 2,
+    "id": "regnum_lapideum:mineral_addition_template"
+  }
+}

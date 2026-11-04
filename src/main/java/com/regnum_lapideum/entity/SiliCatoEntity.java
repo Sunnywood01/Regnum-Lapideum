@@ -3,6 +3,7 @@ package com.regnum_lapideum.entity;
 import com.regnum_lapideum.block.ModBlockItemsId;
 import com.regnum_lapideum.item.ModItems;
 import com.regnum_lapideum.item.ModItemsId;
+import com.regnum_lapideum.sounds.ModSounds;
 import com.regnum_lapideum.tag.ModBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,6 +12,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagFile;
@@ -19,6 +21,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -118,5 +121,21 @@ public class SiliCatoEntity extends TamableAnimal {
     // estoy cansado jefe, aqui es para hacer q puedan aparecer en half geodes y otra features
     public static void spawnNear(WorldGenLevel level, BlockPos center, RandomSource random) {
         int count = 1 + random.nextInt(3); for (int i = 0; i < count; i++) {BlockPos p = center.offset(random.nextInt(5) - 2, 0, random.nextInt(5) - 2);boolean airAbove = level.isEmptyBlock(p) && level.isEmptyBlock(p.above());boolean solidFloor = level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP);if (airAbove && solidFloor) {SiliCatoEntity cato = ModEntityTypes.SILI_CATO.create(level.getLevel(), EntitySpawnReason.CHUNK_GENERATION);if (cato == null) {continue;}cato.snapTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);cato.finalizeSpawn(level, level.getCurrentDifficultyAt(p), EntitySpawnReason.CHUNK_GENERATION, null);cato.setPersistenceRequired();level.addFreshEntity(cato);}}
+    }
+
+    // sonidos ayshi
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return ModSounds.SILICATO_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource damageSource) {
+        return ModSounds.SILICATO_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return ModSounds.SILICATO_DEATH;
     }
 }

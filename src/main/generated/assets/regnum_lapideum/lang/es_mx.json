@@ -18,6 +18,7 @@
   "block.regnum_lapideum.small_citrine_bud": "Brote pequeño de citrino",
   "block.regnum_lapideum.small_rose_bud": "Brote pequeño de cuarzo rosa",
   "block.regnum_lapideum.stibnite": "Estibina",
+  "block.regnum_lapideum.sulfur_pyrite_ore": "Mena de pirita sulfurada",
   "effect.regnum_lapideum.diminishing": "Disminución",
   "effect.regnum_lapideum.diminishing_ii": "Disminución II",
   "item.minecraft.potion.effect.diminish": "Poción de disminución",
@@ -35,5 +36,6 @@
   "item.regnum_lapideum.rose_quartz_shard": "Fragmento de cuarzo rosa",
   "item.regnum_lapideum.sili_cato_spawn_egg": "Generar Sili Cato",
   "item.regnum_lapideum.sulfur_crystal": "Cristal de azufre",
+  "item.regnum_lapideum.sulfur_powder": "Polvo de azufre",
   "mineralsTab.regnum_lapideum": "Reino de los Minerales"
 }

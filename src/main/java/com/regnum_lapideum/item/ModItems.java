@@ -39,8 +39,12 @@ public class ModItems {
     public static final Item PYRITE_CRYSTAL = register(ModItemsId.PYRITE_CRYSTAL,
             Item::new, new Item.Properties());
 
+
     public static final Item SULPHUR_CRYSTAL = register(ModItemsId.SULPHUR_CRYSTAL,
+            Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final Item SULPHUR_POWDER = register(ModItemsId.SULPHUR_POWDER,
             Item::new, new Item.Properties());
+
 
     public static final Item CITRINE_SHARD = register(ModItemsId.CITRINE_SHARD,
             Item::new, new Item.Properties());
@@ -106,6 +110,8 @@ public class ModItems {
             output.accept(ModBlocks.BAUXITE);
 
             output.accept(ModBlocks.PYRITE_ORE);
+            output.accept(ModBlocks.SULFUR_PYRITE_ORE);
+
             output.accept(ModBlocks.GALENA_ORE);
             output.accept(ModBlocks.STIBNITE);
 
@@ -136,6 +142,7 @@ public class ModItems {
             //
             output.accept(ModItems.PYRITE_CRYSTAL);
             output.accept(ModItems.SULPHUR_CRYSTAL);
+            output.accept(ModItems.SULPHUR_POWDER);
             output.accept(ModItems.CINNABAR_POWDER);
 
             // ====== METALES Y MATERIALES ======

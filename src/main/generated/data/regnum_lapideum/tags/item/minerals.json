@@ -2,6 +2,9 @@
   "values": [
     "regnum_lapideum:citrine_shard",
     "regnum_lapideum:rose_quartz_shard",
-    "minecraft:amethyst_shard"
+    "minecraft:amethyst_shard",
+    "regnum_lapideum:halite",
+    "regnum_lapideum:sulfur_crystal",
+    "regnum_lapideum:aluminum_ingot"
   ]
 }

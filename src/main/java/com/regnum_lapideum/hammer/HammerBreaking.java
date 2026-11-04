@@ -25,8 +25,13 @@ public class HammerBreaking {
                     if (blockState == null) {return;}
                     if (blockState.is(Blocks.SULFUR)) {
                         drops.clear();
-                        if (random.nextFloat() < 0.70F) {drops.add(new ItemStack(ModItems.SULPHUR_CRYSTAL,
-                                random.nextIntBetweenInclusive(1, 2)));} // Este es la cantidad random, el primer
+                        if (random.nextFloat() < 0.90F) {
+                            drops.add(new ItemStack(ModItems.SULPHUR_POWDER,
+                                    random.nextIntBetweenInclusive(1, 3)));
+                        }
+                        if (random.nextFloat() < 0.20F) {
+                            drops.add(new ItemStack(ModItems.SULPHUR_CRYSTAL, 1));
+                        } // Este es la cantidad random, el primer
                         //numero es el porcentaje y este segundo es cuánto suelta
                     // registro de sulfur, RECUERDA SIEMPRE LLAMARLO SULFUR PQ FOKIN MOJANG CREE Q ES MEJOR SULFUR
                     // QUE SULPHUR, MALDITOZ, pero aja luego busca meter GAMBLING AYSHI, probabilidades and such

@@ -69,6 +69,26 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
                                         // Make Pyrite Ore drop between 1 and2 Crystals
 
         );
+        add(ModBlocks.SULFUR_PYRITE_ORE, LootTable.lootTable().withPool
+                        (applyExplosionCondition(ModItems.PYRITE_CRYSTAL, LootPool.lootPool()
+                                .setRolls(new UniformGenerator(new ConstantValue(1), new ConstantValue(1))) // primer
+                                // chance de rolls, 1 de 1 para todos los items, si hay más tiene chances de droppear
+                                // muchas más veces
+                                // Es como -> Primero rolls de pool, cuantas veces va a droppear -> Luego chance de droppear
+                                // el item en el .add(LootItem... -> Cuántos items de este droppeará
+                                .add(LootItem.lootTableItem(Items.RAW_IRON)
+                                        .when(LootItemRandomChanceCondition.randomChance(0.1f))
+                                        .apply(SetItemCountFunction.setCount(new UniformGenerator(
+                                                new ConstantValue(0),
+                                                new ConstantValue(1))))))
+                                .add(LootItem.lootTableItem(ModItems.PYRITE_CRYSTAL)
+                                        .when(LootItemRandomChanceCondition.randomChance(0.9f))
+                                        // CHANCES DE DROP, o sea hay 90% de prob de soltar el item, y luego la cantidad
+                                        // aleatoria de drop de 1 a 2
+                                        .apply(SetItemCountFunction.setCount(new UniformGenerator(
+                                                new ConstantValue(1),
+                                                new ConstantValue(2))))))// Make Pyrite Ore drop between 1 and2 Crystals
+        );
 
         add(ModBlocks.CHRYSOCOLLAORE, LootTable.lootTable().withPool
                 (applyExplosionCondition(ModItems.CHRYSOCOLLA, LootPool.lootPool()

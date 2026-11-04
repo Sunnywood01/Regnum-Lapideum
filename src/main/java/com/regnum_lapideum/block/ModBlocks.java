@@ -42,6 +42,16 @@ public class ModBlocks {
         return Registry.register(BuiltInRegistries.BLOCK, id, block);
     }
 
+    public static final Block SULFUR_FIRE = register(
+            ModBlockItemsId.SULFUR_FIRE,
+            SulfurFireBlock::new,
+            BlockBehaviour.Properties.of()
+                    .noCollision()
+                    .instabreak()
+                    .lightLevel(state -> 10)
+                    .noOcclusion()
+    );
+
     public static final Block CHRYSOCOLLAORE = register(
             ModBlockItemsId.CHRYSOCOLLAORE,
             Block::new,
@@ -69,6 +79,14 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .strength(3.4f) // Hrd = 6
     );
+    public static final Block SULFUR_PYRITE_ORE = register(
+            ModBlockItemsId.SULFUR_PYRITE_ORE,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.CINNABAR)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.0f) // Hrd = 6 == 3.4 PERO azufre resta puntos
+    );
 
     public static final Block ROCK_SALT = register(
             ModBlockItemsId.ROCK_SALT,
@@ -76,7 +94,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()
                     .sound(SoundType.DRIPSTONE_BLOCK)
                     .requiresCorrectToolForDrops()
-                    .strength(3.4f) // Hrd = 6
+                    .strength(2.0f) // Hrd = 2 1/2
     );
     public static final Block SALT_BLOCK = register(
             ModBlockItemsId.SALT_BLOCK,
@@ -85,6 +103,14 @@ public class ModBlocks {
                     .sound(SoundType.SAND)
                     .strength(1.0f)
     );
+
+    // Usa escala de Mohs
+    // Wood = 2 a 3
+    // Gold = 2 a 3
+    // Copper = 3
+    // Stone = 4 a 5 (Como si fuera Slate)
+    // Iron = 5 a 7 (Como si fuera Steel)
+    // Diamond = 10
 
     // ===================================== BATCH 2 =?=======================================
 
@@ -104,7 +130,8 @@ public class ModBlocks {
                     .mapColor(MapColor.COLOR_BLACK)
                     .forceSolidOn()
                     .noOcclusion()
-                    .sound(SoundType.GLASS)
+                    .sound(SoundType.TUFF)
+                    .requiresCorrectToolForDrops()
                     .strength(2.0F)
                     .lightLevel(statex -> 1)
                     .pushReaction(PushReaction.DESTROY)
@@ -115,8 +142,8 @@ public class ModBlocks {
     public static final Block CITRINE = register(
             ModBlockItemsId.CITRINE,
             Block::new,
-            BlockBehaviour.Properties.of()                    .mapColor(MapColor.COLOR_ORANGE)
-
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
                     .sound(SoundType.AMETHYST)
                     .requiresCorrectToolForDrops().lightLevel(statex -> 1)
                     .strength(1.5f)
@@ -247,6 +274,7 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .strength(1.5f)
     );
+    // =============== parte de luego ======================
 
 
     public static void initialize() {

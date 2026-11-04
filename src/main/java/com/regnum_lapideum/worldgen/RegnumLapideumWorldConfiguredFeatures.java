@@ -15,6 +15,8 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 
@@ -22,19 +24,26 @@ import java.util.List;
 
 public class RegnumLapideumWorldConfiguredFeatures {
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PYRITE_ORE_VEIN_CONFIGURED_KEY =
-            ResourceKey.create(
-                    Registries.CONFIGURED_FEATURE,
-                    Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "pyrite_ore_vein")
-            );  // Testea en 7801357209111031676
-
-
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BAUXITE_VEIN_CONFIGURED_KEY =
-            ResourceKey.create(
-                    Registries.CONFIGURED_FEATURE,
-                    Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "bauxite_ore_vein")
-            );
-
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PYRITE_ORE_VEIN_CONFIGURED_KEY = ResourceKey.create(
+            Registries.CONFIGURED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "pyrite_ore_vein")
+    );  // Testea en 7801357209111031676
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SULFUR_PYRITE_VEIN_CONFIGURED = ResourceKey.create(
+            Registries.CONFIGURED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "sulfur_pyrite_vein")
+    );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BAUXITE_VEIN_CONFIGURED_KEY = ResourceKey.create(
+            Registries.CONFIGURED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "bauxite_ore_vein")
+    );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ROCK_SALT_CONFIGURED = ResourceKey.create(
+            Registries.CONFIGURED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "rock_salt_ore")
+    );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> STIBNITE_CONFIGURED = ResourceKey.create(
+            Registries.CONFIGURED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "stibnite_ore")
+    );
 
 
 
@@ -72,10 +81,7 @@ public class RegnumLapideumWorldConfiguredFeatures {
             Registries.CONFIGURED_FEATURE,
             Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "silicate_spikes_horizontal"));
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ROCK_SALT_CONFIGURED = ResourceKey.create(
-            Registries.CONFIGURED_FEATURE,
-            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "rock_salt_ore")
-    );
+
 
 
     public static final ResourceKey<ConfiguredFeature<?,?>> EXPOSED_CRYSTALS_CONFIGURED_KEY = ResourceKey.create(
@@ -92,6 +98,12 @@ public class RegnumLapideumWorldConfiguredFeatures {
             Registries.CONFIGURED_FEATURE,
             Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "half_rose_geode"));
 
+
+
+
+
+
+
     public static void configure(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         List<OreConfiguration.TargetBlockState> pyriteOreConfig =
                 List.of(
@@ -104,36 +116,50 @@ public class RegnumLapideumWorldConfiguredFeatures {
                                 ModBlocks.PYRITE_ORE.defaultBlockState()
                         )
                 ); // Aqui se añaden las tags a las configs hechas maás arriBA
-
         context.register(
                 PYRITE_ORE_VEIN_CONFIGURED_KEY,
                 new ConfiguredFeature<>(
                         Feature.ORE,
                         new OreConfiguration(pyriteOreConfig, 6)) // x is the MAX blocks per vein
         );
+        List<OreConfiguration.TargetBlockState> sulfurPyriteConfig =
+                List.of(
+                        OreConfiguration.target(
+                                new BlockMatchTest(Blocks.SULFUR),
+                                ModBlocks.SULFUR_PYRITE_ORE.defaultBlockState()
+                        )
+                ); // Aqui se añaden las tags a las configs hechas maás arriBA
+        context.register(
+                SULFUR_PYRITE_VEIN_CONFIGURED,
+                new ConfiguredFeature<>(
+                        Feature.ORE,
+                        new OreConfiguration(sulfurPyriteConfig, 6)) // x is the MAX blocks per vein
+        );
 
         List<OreConfiguration.TargetBlockState> rockSaltConfig = List.of(
                 OreConfiguration.target(new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES),
                         ModBlocks.ROCK_SALT.defaultBlockState())
-        );
-        context.register(ROCK_SALT_CONFIGURED,
+        ); context.register(ROCK_SALT_CONFIGURED,
                 new ConfiguredFeature<>(
                         Feature.ORE, new OreConfiguration(rockSaltConfig, 9))
         );
 
-
-        List<OreConfiguration.TargetBlockState> bauxiteOreConfig =
-                List.of(
-                        OreConfiguration.target(
-                                new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES),
-                                ModBlocks.BAUXITE.defaultBlockState()
-                        )
-                );
-        context.register(
-                BAUXITE_VEIN_CONFIGURED_KEY,
+        List<OreConfiguration.TargetBlockState> bauxiteOreConfig = List.of(
+                OreConfiguration.target(new BlockMatchTest
+                        (Blocks.RED_SAND), ModBlocks.BAUXITE.defaultBlockState()),
+                OreConfiguration.target(new TagMatchTest
+                        (BlockTags.TERRACOTTA), ModBlocks.BAUXITE.defaultBlockState())
+        );context.register(BAUXITE_VEIN_CONFIGURED_KEY,
                 new ConfiguredFeature<>(
-                        Feature.ORE,
-                        new OreConfiguration(bauxiteOreConfig, 6)) // x is the MAX blocks per vein
+                        Feature.ORE, new OreConfiguration(bauxiteOreConfig, 25)) // x is the MAX blocks per vein
+        );
+
+
+
+        context.register(STIBNITE_CONFIGURED,
+                new ConfiguredFeature<>(
+                        Feature.SIMPLE_BLOCK,
+                        new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.STIBNITE)))
         );
 
         context.register(GROWIN_CRYSTALS_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.GROWIN_CRYSTALS, NoneFeatureConfiguration.INSTANCE));

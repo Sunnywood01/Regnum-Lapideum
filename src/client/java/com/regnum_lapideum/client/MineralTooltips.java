@@ -20,6 +20,7 @@ public class MineralTooltips {
         if (mineral.equals(MineralEffects.CITRINE)) {return Component.literal("Stuns Attackers").withStyle(ChatFormatting.GOLD);}
         if (mineral.equals(MineralEffects.AMETHYST)) {return Component.literal("Repels Attackers").withStyle(ChatFormatting.DARK_PURPLE);}
         if (mineral.equals(MineralEffects.HALITE)) {return Component.literal("Restores Hunger").withStyle(ChatFormatting.RED);}
+        if (mineral.equals(MineralEffects.SULFUR)) {return Component.literal("Confuses Attackers").withStyle(ChatFormatting.DARK_GREEN);}
 
         return null;
     }

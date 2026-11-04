@@ -2,12 +2,16 @@ package com.regnum_lapideum.worldgen;
 
 import com.regnum_lapideum.RegnumLapideum;
 import com.regnum_lapideum.world.ModBiomes;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.heightproviders.BiasedToBottomHeight;
 import net.minecraft.world.level.levelgen.heightproviders.TrapezoidHeight;
@@ -21,26 +25,45 @@ public class RegnumLapideumWorldPlacedFeatures {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
 
         List<PlacementModifier> pyriteOreVeinModifiers = List.of(
-                CountPlacement.of(3),
+                CountPlacement.of(12),
                 BiomeFilter.biome(),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(
-                        VerticalAnchor.absolute(200),
-                        VerticalAnchor.absolute(0))
+                        VerticalAnchor.absolute(30), // RECUERDA QUE ESTE PRIMERO ES EL NIVEL MÁS BAJO
+                        VerticalAnchor.absolute(140)) // ESTE ES EL NIVEL MÁS ALT0
+                )
+        );context.register(
+                PYRITE_ORE_VEIN_PLACED_KEY,
+                new PlacedFeature(
+                        configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.PYRITE_ORE_VEIN_CONFIGURED_KEY),
+                        pyriteOreVeinModifiers
                 )
         );
-        List<PlacementModifier> bauxiteVeinModifiers = List.of(
-                CountPlacement.of(4),
+        List<PlacementModifier> sulfurPyriteOreModifiers = List.of(
+                CountPlacement.of(12),
                 BiomeFilter.biome(),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(
-                        VerticalAnchor.absolute(100),
-                        VerticalAnchor.absolute(20))
+                        VerticalAnchor.absolute(-20), // RECUERDA QUE ESTE PRIMERO ES EL NIVEL MÁS BAJO
+                        VerticalAnchor.absolute(140)) // ESTE ES EL NIVEL MÁS ALT0
+                )
+        );context.register(
+                SULFUR_PYRITE_ORE_PLACED,
+                new PlacedFeature(
+                        configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.SULFUR_PYRITE_VEIN_CONFIGURED),
+                        sulfurPyriteOreModifiers
                 )
         );
 
-        context.register(
-                BAUXITE_VEIN_PLACED_KEY,
+        List<PlacementModifier> bauxiteVeinModifiers = List.of( // BAUXITAAAAAAAAA
+                CountPlacement.of(6),
+                BiomeFilter.biome(),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(
+                        VerticalAnchor.absolute(20),
+                        VerticalAnchor.absolute(150))
+                )
+        );context.register(BAUXITE_VEIN_PLACED_KEY,
                 new PlacedFeature(
                         configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.BAUXITE_VEIN_CONFIGURED_KEY),
                         bauxiteVeinModifiers
@@ -52,15 +75,37 @@ public class RegnumLapideumWorldPlacedFeatures {
                 BiomeFilter.biome(),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(
-                        VerticalAnchor.absolute(50),
-                        VerticalAnchor.absolute(0))
+                        VerticalAnchor.absolute(0),
+                        VerticalAnchor.absolute(50))
                 )
-        );
-        context.register(
-                ROCK_SALT_PLACED,
+        );context.register(ROCK_SALT_PLACED,
                 new PlacedFeature(
                         configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.ROCK_SALT_CONFIGURED),
                         rockSaltModifiers
+                )
+        );
+
+        List<PlacementModifier> stibniteModifiers = List.of(
+                CountPlacement.of(20),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(
+                        VerticalAnchor.absolute(-16),
+                        VerticalAnchor.absolute(60))
+                ),
+                // esto busca hacia abajo atravesando solo aire hasta encontrar granito o cinabrio
+                EnvironmentScanPlacement.scanningFor(
+                        Direction.DOWN,
+                        BlockPredicate.matchesBlocks(Blocks.GRANITE, Blocks.CINNABAR),
+                        BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                        12
+                ),
+                RandomOffsetPlacement.vertical(ConstantInt.of(1)), // sube un bloque para donde el aire
+                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
+                BiomeFilter.biome()
+        );context.register(STIBNITE_PLACED,
+                new PlacedFeature(
+                        configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.STIBNITE_CONFIGURED),
+                        stibniteModifiers
                 )
         );
 
@@ -213,15 +258,6 @@ public class RegnumLapideumWorldPlacedFeatures {
         // It receives a starting Y coordinate, below which the feature never spawns.
         // The second argument is the maximum height where the feature can spawn.
         // The third argument defines a range in blocks over which the maximum probability is extended.
-
-        context.register(
-                PYRITE_ORE_VEIN_PLACED_KEY,
-                new PlacedFeature(
-                        configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.PYRITE_ORE_VEIN_CONFIGURED_KEY),
-                        pyriteOreVeinModifiers
-                )
-        ); // registrar la feature (feto creature)
-
     }
 
     public static final ResourceKey<PlacedFeature> PYRITE_ORE_VEIN_PLACED_KEY =
@@ -229,14 +265,21 @@ public class RegnumLapideumWorldPlacedFeatures {
                     Registries.PLACED_FEATURE,
                     Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "pyrite_ore_vein")
             ); // el tag de la feature
+    public static final ResourceKey<PlacedFeature> SULFUR_PYRITE_ORE_PLACED =
+            ResourceKey.create(
+                    Registries.PLACED_FEATURE,
+                    Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "sulfur_pyrite_vein")
+            );
     public static final ResourceKey<PlacedFeature> BAUXITE_VEIN_PLACED_KEY =
             ResourceKey.create(
                     Registries.PLACED_FEATURE,
                     Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "bauxite_ore_vein")
             );
-
     public static final ResourceKey<PlacedFeature> ROCK_SALT_PLACED = ResourceKey.create(
             Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "rock_salt_ore")
+    );
+    public static final ResourceKey<PlacedFeature> STIBNITE_PLACED = ResourceKey.create(
+            Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "stibnite_ore")
     );
 
     public static final ResourceKey<PlacedFeature> GROWIN_CRYSTALS_PLACED_KEY = ResourceKey.create(

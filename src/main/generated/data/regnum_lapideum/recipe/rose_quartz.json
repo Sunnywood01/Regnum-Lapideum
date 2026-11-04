@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "multi_bench",
+  "key": {
+    "r": "regnum_lapideum:rose_quartz_shard"
+  },
+  "pattern": [
+    "rr ",
+    "rr ",
+    "   "
+  ],
+  "result": {
+    "id": "regnum_lapideum:rose_quartz"
+  }
+}

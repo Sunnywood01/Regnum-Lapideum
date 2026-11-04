@@ -23,6 +23,7 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
 
 
         blockStateModelGenerator.createTrivialCube(ModBlocks.PYRITE_ORE);
+        blockStateModelGenerator.createTrivialCube(ModBlocks.SULFUR_PYRITE_ORE);
         blockStateModelGenerator.createTrivialCube(ModBlocks.ROCK_SALT);
         blockStateModelGenerator.createTrivialCube(ModBlocks.SALT_BLOCK);
         blockStateModelGenerator.createTrivialCube(ModBlocks.GALENA_ORE);
@@ -73,6 +74,8 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(ModItems.PYRITE_CRYSTAL, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.CINNABAR_POWDER, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.SULPHUR_CRYSTAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.SULPHUR_POWDER, ModelTemplates.FLAT_ITEM);
+
         itemModelGenerator.generateFlatItem(ModItems.HALITE, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.ALUMINUM_INGOT, ModelTemplates.FLAT_ITEM);
 

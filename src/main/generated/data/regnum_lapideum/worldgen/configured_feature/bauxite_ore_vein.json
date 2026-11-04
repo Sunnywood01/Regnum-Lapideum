@@ -2,15 +2,24 @@
   "type": "minecraft:ore",
   "config": {
     "discard_chance_on_air_exposure": 0.0,
-    "size": 6,
+    "size": 25,
     "targets": [
       {
         "state": {
           "Name": "regnum_lapideum:bauxite"
         },
         "target": {
+          "block": "minecraft:red_sand",
+          "predicate_type": "minecraft:block_match"
+        }
+      },
+      {
+        "state": {
+          "Name": "regnum_lapideum:bauxite"
+        },
+        "target": {
           "predicate_type": "minecraft:tag_match",
-          "tag": "minecraft:stone_ore_replaceables"
+          "tag": "minecraft:terracotta"
         }
       }
     ]

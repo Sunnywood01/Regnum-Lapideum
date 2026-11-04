@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "multi_bench",
+  "key": {
+    "c": "regnum_lapideum:citrine_shard"
+  },
+  "pattern": [
+    "cc ",
+    "cc ",
+    "   "
+  ],
+  "result": {
+    "id": "regnum_lapideum:citrine"
+  }
+}

@@ -27,6 +27,7 @@ import net.minecraft.world.item.crafting.ShieldDecorationRecipe;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import net.minecraft.world.level.block.Blocks;
 
 public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
     public RegnumLapideumRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
@@ -75,6 +76,84 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .group("multi_bench") // Put it in a group called "multi_bench"
                         // - groups are shown in one slot in the recipe book
                         .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                        .save(output);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CITRINE, 1)
+                        .pattern("cc ")
+                        .pattern("cc ")
+                        .pattern("   ")
+
+                        .define('c', ModItems.CITRINE_SHARD)
+
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
+                        .unlockedBy(getHasName(ModItems.CITRINE_SHARD), has(ModItems.CITRINE_SHARD))
+                        .save(output);
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROSE_QUARTZ, 1)
+                        .pattern("rr ")
+                        .pattern("rr ")
+                        .pattern("   ")
+
+                        .define('r', ModItems.ROSE_SHARD)
+
+                          .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
+                        .unlockedBy(getHasName(ModItems.ROSE_SHARD), has(ModItems.ROSE_SHARD))
+                        .save(output);
+                shaped(RecipeCategory.MISC, Items.GUNPOWDER, 2)
+                        .pattern("sc ")
+                        .pattern("bb ")
+                        .pattern("   ")
+
+                        .define('s', ModItems.SULPHUR_POWDER)
+                        .define('c', Items.CHARCOAL)
+                        .define('b', Items.BONE_MEAL)
+
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
+                        .unlockedBy(getHasName(ModItems.SULPHUR_POWDER), has(ModItems.SULPHUR_POWDER))
+                        .save(output);
+
+                shaped(RecipeCategory.TOOLS, ModItems.IRON_BALL, 4)
+                        .pattern("gn ")
+                        .pattern("ni ")
+                        .pattern("   ")
+
+                        .define('i', Items.IRON_INGOT)
+                        .define('n', Items.IRON_NUGGET)
+                        .define('g', Items.GUNPOWDER)
+
+
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
+                        .unlockedBy(getHasName(ModItems.PYRITE_GUN), has(Items.GUNPOWDER))
+                        .save(output);
+
+                shaped(RecipeCategory.TOOLS, ModItems.MINERAL_ADDON_TEMPLATE, 2)
+                        .pattern("bmb")
+                        .pattern("bpb")
+                        .pattern("bbb")
+
+                        .define('b', Blocks.SMOOTH_BASALT)
+                        .define('p', ModItems.PYRITE_CRYSTAL)
+                        .define('m', ModItems.MINERAL_ADDON_TEMPLATE)
+
+
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
+                        .unlockedBy(getHasName(ModItems.MINERAL_ADDON_TEMPLATE), has(ModItems.MINERAL_ADDON_TEMPLATE))
+                        .save(output);
+
+                shaped(RecipeCategory.TOOLS, Blocks.SULFUR, 4)
+                        .pattern("bbb")
+                        .pattern("bbb")
+                        .pattern("bbb")
+
+                        .define('b', ModItems.SULPHUR_POWDER)
+
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
+                        .unlockedBy(getHasName(ModItems.SULPHUR_POWDER), has(ModItems.SULPHUR_POWDER))
                         .save(output);
 
                 doorBuilder(Items.OAK_DOOR, Ingredient.of(Items.OAK_BUTTON)) // Using a helper method!
