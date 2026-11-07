@@ -42,7 +42,7 @@ public class MineralEffects { // recuerda registrar los ids aqui para q s tomen 
             // axufre, da nausea a jugadores y "ciega" a los mobs
             int azufre = contar(entidad, SULFUR);
             if (azufre > 0) {
-                atacante.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 60 * azufre, 0));
+                atacante.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 120 * azufre, 1));
                 if (atacante instanceof Mob mob) {
                     mob.setTarget(null);
                 }
@@ -50,13 +50,13 @@ public class MineralEffects { // recuerda registrar los ids aqui para q s tomen 
 
             // Aturde aplicando lentitud fuerte por 2 segundos
             if (contar(entidad, CITRINE) > 0) {
-                atacante.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 5));}// receurda q se usan ticks, 40 son 2, pq
+                atacante.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 25, 5));}// receurda q se usan ticks, 40 son 2, pq
             // 20 es 1
 
             // Repeler y empuja al atacante lejos
             int piezas = contar(entidad, AMETHYST);
             if (piezas > 0) {double dx = atacante.getX() - entidad.getX();double dz = atacante.getZ() - entidad.getZ();double largo = Math.sqrt(dx * dx + dz * dz);
-                if (largo > 0) {double fuerza = 0.5 * piezas;atacante.push(dx / largo * fuerza, 0.3, dz / largo * fuerza);
+                if (largo > 0) {double fuerza = 0.45 * piezas;atacante.push(dx / largo * fuerza, 0.3, dz / largo * fuerza);
                     atacante.hurtMarked = true;}}
         });
 
