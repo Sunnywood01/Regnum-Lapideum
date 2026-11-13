@@ -39,6 +39,7 @@ import static com.regnum_lapideum.item.ModItems.CUSTOM_CREATIVE_TAB;
 import static com.regnum_lapideum.item.ModItems.CUSTOM_CREATIVE_TAB_KEY;
 import static com.regnum_lapideum.potion.ModPotions.DIMINISH_POTION;
 import static com.regnum_lapideum.potion.ModPotions.DIMINISH_POTION_II;
+import static com.regnum_lapideum.potion.ModPotions.DENSITY_POTION;
 import static net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey;
 
 public class RegnumLapideum implements ModInitializer {
@@ -83,6 +84,17 @@ public class RegnumLapideum implements ModInitializer {
 			builder.addMix(
 					// Input potion.
 					DIMINISH_POTION,
+					// Ingredient
+					Items.GLOWSTONE_DUST,
+					// Output potion.
+					DIMINISH_POTION_II
+			);
+		});
+
+		FabricPotionBrewingBuilder.BUILD.register(builder -> {
+			builder.addMix(
+					// Input potion.
+					Potions.THICK,
 					// Ingredient
 					Items.GLOWSTONE_DUST,
 					// Output potion.

@@ -51,7 +51,7 @@ public class MineralEffects { // recuerda registrar los ids aqui para q s tomen 
             // Aturde aplicando lentitud fuerte por 2 segundos
             if (contar(entidad, CITRINE) > 0) {
                 atacante.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 25, 5));}// receurda q se usan ticks, 40 son 2, pq
-            // 20 es 1
+            // 20 es 1 segundo
 
             // Repeler y empuja al atacante lejos
             int piezas = contar(entidad, AMETHYST);

@@ -79,6 +79,9 @@ public class ModItems {
     public static final Item ALUMINUM_INGOT = register(ModItemsId.ALUMINUM_INGOT,
             Item::new, new Item.Properties());
 
+    public static final Item TUNGSTEN = register(ModItemsId.TUNGSTEN,
+            Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
+
     // ================= TERMINA REGISTRO DE ITEMS ======================
 
 

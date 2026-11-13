@@ -18,7 +18,7 @@ public class ModBlockItemsId {
     public static final BlockItemId SULFUR_FIRE =
             create("sulfur_fire");
 
-    // ROJO = ya regsitrado
+    // ROJO = ya regsitrado (huh)
      // mismo q items ids, registras aqui los bloques, SIEMPRE RECUERDA AÑADIRLOS A LA TAB DE CREATIVO
     public static final BlockItemId CHRYSOCOLLAORE =
             create("chrysocolla_ore");
@@ -45,6 +45,9 @@ public class ModBlockItemsId {
     public static final BlockItemId SALT_BLOCK =
             create("halite_block");
 
+    // metales q aun no sé donde clasificar
+    public static final BlockItemId  WOLFRAMITE = create("wolframite");
+
     // silicatos
     public static final BlockItemId CITRINE =
             create("citrine");
@@ -53,12 +56,21 @@ public class ModBlockItemsId {
     public static final BlockItemId BUDDING_CITRINE =
             create("budding_citrine");
 
+
     public static final BlockItemId ROSE_QUARTZ_CLUSTER =
             create("rose_quartz_cluster");
     public static final BlockItemId ROSE_QUARTZ =
             create("rose_quartz");
     public static final BlockItemId BUDDING_ROSE =
             create("budding_rose_quartz");
+
+
+    public static final BlockItemId MINI_GEODE =
+            create("mini_geode");
+    public static final BlockItemId MINI_GEODE_C =
+            create("mini_geode_citrine");
+    public static final BlockItemId MINI_GEODE_R =
+            create("mini_geode_rose");
 
     // Buds y variaciones
     public static final BlockItemId SMALL_CITRINE_BUD =

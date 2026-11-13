@@ -78,6 +78,9 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ModBlocks.MEDIUM_CITRINE_BUD, "Medium Citrine Bud");
         translationBuilder.add(ModBlocks.MEDIUM_ROSE_BUD, "Medium Rose Bud");
+        translationBuilder.add(ModBlocks.MINI_GEODE, "Small Amethyst Geode");
+        translationBuilder.add(ModBlocks.MINI_GEODE_C, "Small Citrine Geode");
+        translationBuilder.add(ModBlocks.MINI_GEODE_R, "Small Rose Quartz Geode");
 
         translationBuilder.add(ModBlocks.PYRITE_ORE, "Pyrite Ore");
 

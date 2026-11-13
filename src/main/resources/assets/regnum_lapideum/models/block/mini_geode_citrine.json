@@ -1,0 +1,7 @@
+{
+  "parent": "regnum_lapideum:block/mini_geode",
+  "textures": {
+    "0": "regnum_lapideum:block/mini_geode_citrine",
+    "particle": "regnum_lapideum:block/mini_geode_citrine"
+  }
+}

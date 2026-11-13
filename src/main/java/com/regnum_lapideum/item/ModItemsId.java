@@ -23,7 +23,6 @@ public class ModItemsId {
 
     public static final ResourceKey<Item> CITRINE_SHARD = create("citrine_shard");
 
-
     public static final ResourceKey<Item> CINNABAR_POWDER = create("cinnabar_powder");
 
     public static final ResourceKey<Item> HALITE = create("halite");
@@ -39,6 +38,7 @@ public class ModItemsId {
     public static final ResourceKey<Item> MINERAL_ADDON_TEMPLATE = create("mineral_addition_template");
 
     public static final ResourceKey<Item> ALUMINUM_INGOT = create("aluminum_ingot");
+    public static final ResourceKey<Item> TUNGSTEN = create("tungsten");
 
     // YA RESIGTTRADOS A PARTIR DE ARRIBA HASTA AQUI
 

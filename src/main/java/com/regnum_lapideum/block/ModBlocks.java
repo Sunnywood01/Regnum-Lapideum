@@ -199,7 +199,7 @@ public class ModBlocks {
     );
     public static final Block BUDDING_CITRINE = register(
             ModBlockItemsId.BUDDING_CITRINE,
-            p -> new BuddingCitrineBlock(p),
+            BuddingCitrineBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_ORANGE)
                     .randomTicks().lightLevel(statex -> 2)
@@ -253,7 +253,7 @@ public class ModBlocks {
                     .noOcclusion()
                     .sound(SoundType.AMETHYST_CLUSTER)
                     .strength(1.1F, 1.5F)
-                    .lightLevel(statex -> 5)
+                    .lightLevel(state -> 5)
                     .pushReaction(PushReaction.DESTROY)
     );
     public static final Block ROSE_QUARTZ = register(
@@ -261,21 +261,58 @@ public class ModBlocks {
             Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK)
                     .sound(SoundType.AMETHYST)
-                    .requiresCorrectToolForDrops().lightLevel(statex -> 3)
+                    .requiresCorrectToolForDrops().lightLevel(state -> 3)
                     .strength(1.5f)
     );
     public static final Block BUDDING_ROSE = register(
             ModBlockItemsId.BUDDING_ROSE,
-            p -> new BuddingRoseBlock(p),
+            BuddingRoseBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PINK)
                     .randomTicks()
-                    .sound(SoundType.AMETHYST).lightLevel(statex -> 4)
+                    .sound(SoundType.AMETHYST).lightLevel(state -> 4)
                     .requiresCorrectToolForDrops()
                     .strength(1.5f)
     );
     // =============== parte de luego ======================
 
+    public static final Block WOLFRAMITE = register(
+            ModBlockItemsId.WOLFRAMITE,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .sound(SoundType.LANTERN)
+                    .requiresCorrectToolForDrops()
+                    .strength(3f)
+    );
+
+    public static final Block MINI_GEODE = register(
+            ModBlockItemsId.MINI_GEODE,
+            Block:: new,
+            BlockBehaviour.Properties.of()
+                    .strength(1.5f)
+                    .sound(SoundType.AMETHYST)
+                    .noOcclusion()
+                    .lightLevel(state -> 5)
+    );
+    public static final Block MINI_GEODE_C = register(
+            ModBlockItemsId.MINI_GEODE_C,
+            Block:: new,
+            BlockBehaviour.Properties.of()
+                    .strength(1.5f)
+                    .sound(SoundType.AMETHYST)
+                    .noOcclusion()
+                    .lightLevel(state -> 5)
+    );
+    public static final Block MINI_GEODE_R = register(
+            ModBlockItemsId.MINI_GEODE_R,
+            Block:: new,
+            BlockBehaviour.Properties.of()
+                    .strength(1.5f)
+                    .sound(SoundType.AMETHYST)
+                    .noOcclusion()
+                    .lightLevel(state -> 6)
+    );
 
     public static void initialize() {
     }

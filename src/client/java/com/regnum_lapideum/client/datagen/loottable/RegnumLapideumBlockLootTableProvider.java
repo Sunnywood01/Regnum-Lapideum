@@ -30,6 +30,9 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
         dropSelf(ModBlocks.CITRINE);
         dropSelf(ModBlocks.ROSE_QUARTZ);
         dropSelf(ModBlocks.SALT_BLOCK);
+        dropSelf(ModBlocks.MINI_GEODE);
+        dropSelf(ModBlocks.MINI_GEODE_C);
+        dropSelf(ModBlocks.MINI_GEODE_R);
 
         // Make Chrysocolla Ore drop themselves with silk touch only
         dropWhenSilkTouch(ModBlocks.CHRYSOCOLLAORE);
@@ -128,6 +131,7 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
                                         new ConstantValue(4),
                                         new ConstantValue(4)))))))
         );
+
     }
 
     @Override
