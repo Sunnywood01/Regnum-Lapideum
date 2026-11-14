@@ -288,16 +288,16 @@ public class ModBlocks {
 
     public static final Block MINI_GEODE = register(
             ModBlockItemsId.MINI_GEODE,
-            Block:: new,
+            MiniGeodeBlock:: new,
             BlockBehaviour.Properties.of()
                     .strength(1.5f)
                     .sound(SoundType.AMETHYST)
                     .noOcclusion()
-                    .lightLevel(state -> 5)
+                    .lightLevel(state -> 4)
     );
     public static final Block MINI_GEODE_C = register(
             ModBlockItemsId.MINI_GEODE_C,
-            Block:: new,
+            MiniGeodeBlock:: new,
             BlockBehaviour.Properties.of()
                     .strength(1.5f)
                     .sound(SoundType.AMETHYST)
@@ -306,7 +306,7 @@ public class ModBlocks {
     );
     public static final Block MINI_GEODE_R = register(
             ModBlockItemsId.MINI_GEODE_R,
-            Block:: new,
+            MiniGeodeBlock:: new,
             BlockBehaviour.Properties.of()
                     .strength(1.5f)
                     .sound(SoundType.AMETHYST)

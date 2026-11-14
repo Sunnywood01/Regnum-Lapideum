@@ -1,1 +1,8 @@
-{ "variants": { "": { "model": "regnum_lapideum:block/mini_geode_citrine" } } }
+{
+  "variants": {
+    "facing=north": { "model": "regnum_lapideum:block/mini_geode_citrine" },
+    "facing=east":  { "model": "regnum_lapideum:block/mini_geode_citrine", "y": 90 },
+    "facing=south": { "model": "regnum_lapideum:block/mini_geode_citrine", "y": 180 },
+    "facing=west":  { "model": "regnum_lapideum:block/mini_geode_citrine", "y": 270 }
+  }
+}
