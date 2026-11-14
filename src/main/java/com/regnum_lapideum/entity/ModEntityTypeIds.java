@@ -14,4 +14,6 @@ public class ModEntityTypeIds {
     public static final ResourceKey<EntityType<?>> IRON_BALL = create("iron_ball"); // Aqui se registra el IRON_BALL, checa IronBallEntity
 
     public static ResourceKey<EntityType<?>> SILI_CATO = create("sili_cato");
+
+    public static ResourceKey<EntityType<?>> BORE = create("bore");
 }

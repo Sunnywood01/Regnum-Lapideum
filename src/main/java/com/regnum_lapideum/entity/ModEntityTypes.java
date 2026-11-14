@@ -31,6 +31,13 @@ public class ModEntityTypes {
                     .sized(0.45f, 0.8f),
             SiliCatoEntity.createSiliCatoAttributes()
     );
+    public static final EntityType<BoreEntity> BORE = register(
+            ModEntityTypeIds.BORE  ,
+            EntityType.Builder.<BoreEntity>of(BoreEntity::new, MobCategory.MONSTER)
+                    .sized(0.45f, 0.8f),
+            BoreEntity.createSiliCatoAttributes()
+    );
+
     private static <T extends Entity> EntityType<T> register(ResourceKey<EntityType<?>> key, EntityType.Builder<T> builder) {
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
     }
