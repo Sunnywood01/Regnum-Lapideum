@@ -1,6 +1,7 @@
 package com.regnum_lapideum.entity;
 
 import com.regnum_lapideum.RegnumLapideum;
+import com.regnum_lapideum.projectile.RockProjectile;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,7 +24,11 @@ public class ModEntityTypes {
 
     //Ariiba se hace la cosa de las carecteristicas de la entidad, de q e tamaño, la categoria,
     // el rango q trackea, los intervalos en los q se actualiza y si tiene loot tabe, pero no quier q tenga pq si no siento q se vuelve op
-
+    public static final EntityType<RockProjectile> ROCK = register(
+            ModEntityTypeIds.ROCK,
+            EntityType.Builder.<RockProjectile>of(RockProjectile::new, MobCategory.MISC)
+                    .sized(0.25f, 0.25f)
+    );
 
     public static final EntityType<SiliCatoEntity> SILI_CATO = register(
             ModEntityTypeIds.SILI_CATO,
@@ -35,7 +40,7 @@ public class ModEntityTypes {
             ModEntityTypeIds.BORE  ,
             EntityType.Builder.<BoreEntity>of(BoreEntity::new, MobCategory.MONSTER)
                     .sized(0.45f, 0.8f),
-            BoreEntity.createSiliCatoAttributes()
+            BoreEntity.createBoreAttributes()
     );
 
     private static <T extends Entity> EntityType<T> register(ResourceKey<EntityType<?>> key, EntityType.Builder<T> builder) {

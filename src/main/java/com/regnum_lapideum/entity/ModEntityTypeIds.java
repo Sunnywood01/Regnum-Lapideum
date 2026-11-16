@@ -11,9 +11,11 @@ public class ModEntityTypeIds {
         return ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, name));
 
     } // aqui se crean los tupos de entidades dependeindo del objeto q se registre, es igual q el ModItemsId, o bno funciona igual que esa clase
-    public static final ResourceKey<EntityType<?>> IRON_BALL = create("iron_ball"); // Aqui se registra el IRON_BALL, checa IronBallEntity
+    public static ResourceKey<EntityType<?>> IRON_BALL = create("iron_ball"); // Aqui se registra el IRON_BALL, checa IronBallEntity
 
     public static ResourceKey<EntityType<?>> SILI_CATO = create("sili_cato");
 
     public static ResourceKey<EntityType<?>> BORE = create("bore");
+
+    public static ResourceKey<EntityType<?>> ROCK = create("rock");
 }

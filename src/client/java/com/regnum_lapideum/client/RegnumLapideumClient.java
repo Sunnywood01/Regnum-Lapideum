@@ -19,9 +19,10 @@ public class RegnumLapideumClient implements ClientModInitializer {
 		EntityRenderers.register(
 				ModEntityTypes.IRON_BALL,context -> new ThrownItemRenderer<>(context, 0.5F, false)
 		);
+		EntityRenderers.register(ModEntityTypes.ROCK, ThrownItemRenderer::new);
 
 		ModelLayerRegistry.registerModelLayer(ModEntityModelLayers.SILI_CATO, SiliCatoEntityModel::createBodyLayer);
-		EntityRendererRegistry.register(ModEntityTypes.SILI_CATO, SiliCatoEntityRenderer::new);
+		EntityRenderers.register(ModEntityTypes.SILI_CATO, SiliCatoEntityRenderer::new);
 		MineralTooltips.register();
 	}
 }
