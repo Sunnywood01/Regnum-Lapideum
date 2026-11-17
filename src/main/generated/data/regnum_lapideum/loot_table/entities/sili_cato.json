@@ -2,15 +2,15 @@
   "type": "minecraft:entity",
   "pools": [
     {
+      "conditions": [
+        {
+          "chance": 0.7,
+          "condition": "minecraft:random_chance"
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "chance": 0.7,
-              "condition": "minecraft:random_chance"
-            }
-          ],
           "functions": [
             {
               "count": {
@@ -22,15 +22,20 @@
             }
           ],
           "name": "minecraft:amethyst_shard"
-        },
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "conditions": [
+        {
+          "chance": 0.7,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "chance": 0.7,
-              "condition": "minecraft:random_chance"
-            }
-          ],
           "functions": [
             {
               "count": {
@@ -42,15 +47,20 @@
             }
           ],
           "name": "regnum_lapideum:citrine_shard"
-        },
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "conditions": [
+        {
+          "chance": 0.5,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "chance": 0.5,
-              "condition": "minecraft:random_chance"
-            }
-          ],
           "functions": [
             {
               "count": {
