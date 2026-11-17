@@ -1,4 +1,4 @@
-package com.regnum_lapideum.client.entity;
+package com.regnum_lapideum.client.entity.silicato;
 
 import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;

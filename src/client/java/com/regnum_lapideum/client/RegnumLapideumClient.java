@@ -1,14 +1,14 @@
 package com.regnum_lapideum.client;
 
-import com.regnum_lapideum.block.ModBlocks;
 import com.regnum_lapideum.client.entity.ModEntityModelLayers;
-import com.regnum_lapideum.client.entity.SiliCatoEntityRenderer;
+import com.regnum_lapideum.client.entity.bore.BoreEntityModel;
+import com.regnum_lapideum.client.entity.bore.BoreEntityRenderer;
+import com.regnum_lapideum.client.entity.silicato.SiliCatoEntityRenderer;
 import com.regnum_lapideum.entity.ModEntityTypes;
-import com.regnum_lapideum.client.entity.SiliCatoEntityModel;
+import com.regnum_lapideum.client.entity.silicato.SiliCatoEntityModel;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
@@ -24,5 +24,8 @@ public class RegnumLapideumClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(ModEntityModelLayers.SILI_CATO, SiliCatoEntityModel::createBodyLayer);
 		EntityRenderers.register(ModEntityTypes.SILI_CATO, SiliCatoEntityRenderer::new);
 		MineralTooltips.register();
+
+		ModelLayerRegistry.registerModelLayer(ModEntityModelLayers.BORE, BoreEntityModel::createBodyLayer);
+		EntityRenderers.register(ModEntityTypes.BORE, BoreEntityRenderer::new);
 	}
 }

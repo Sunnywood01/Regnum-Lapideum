@@ -1,11 +1,10 @@
-package com.regnum_lapideum.client.entity;
+package com.regnum_lapideum.client.entity.silicato;
 
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.util.Mth;
 
 public class SiliCatoEntityModel extends EntityModel<SiliCatoEntityRenderState> {
 	private final KeyframeAnimation idleAnimation;

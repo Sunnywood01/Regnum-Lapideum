@@ -1,7 +1,8 @@
-package com.regnum_lapideum.client.entity;
+package com.regnum_lapideum.client.entity.silicato;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.regnum_lapideum.RegnumLapideum;
+import com.regnum_lapideum.client.entity.ModEntityModelLayers;
 import com.regnum_lapideum.entity.SiliCatoEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;

@@ -30,9 +30,17 @@ public class BoreBurrowGoal extends Goal {
         this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
     }
 
+    @Override
+    public void start() {
+        bore.level().broadcastEntityEvent(bore, (byte) 4); // avisa al cliente
+        phase = 0;
+        timer = 20;
+        bore.getNavigation().stop();
+    }
+
     @Override public boolean canUse() {
         LivingEntity target = bore.getTarget(); if (target == null || !target.isAlive() || !bore.onGround()) return false;
-        if (bore.tickCount < nextBurrowTick || bore.getRandom().nextInt(30) != 0) return false;
+        if (bore.tickCount < nextBurrowTick || bore.getRandom().nextInt(15) != 0) return false;
         emergePos = findEmergePos(target); return emergePos != null;
     }
 
@@ -52,16 +60,16 @@ public class BoreBurrowGoal extends Goal {
                 bore.setInvisible(true);
                 bore.setInvulnerable(true); // para q no reciba hits en mitad de AJSDAA
                 phase = 1;
-                timer = 40;
+                timer = 20;
             }
         } else if (phase == 1) {
             dust(level, emergePos, 3); // avisa dnde va a salir
             if (--timer <= 0) {
                 bore.snapTo(emergePos.getX() + 0.5, emergePos.getY(), emergePos.getZ() + 0.5, bore.getYRot(), 0.0F);
-                bore.setInvisible(false);
+                bore.setInvisible(false); bore.level().broadcastEntityEvent(bore, (byte) 5);
                 bore.setInvulnerable(false);
                 burst(level);
-                nextBurrowTick = bore.tickCount + 200;
+                nextBurrowTick = bore.tickCount + 100;
                 phase = 2;
             }
         }
@@ -70,16 +78,15 @@ public class BoreBurrowGoal extends Goal {
     @Override
     public void stop() {// x seguridad para q si la meta se interrumpe nunca quede invisible
         bore.setInvisible(false);bore.setInvulnerable(false);phase = 2;
+        bore.level().broadcastEntityEvent(bore, (byte) 5);
     }
 
     private void burst(ServerLevel level) { // aqui es lo de la explosion para cuando salga de el estado de burrowed
+        // ya vi como solo replicar la del creeper lol
         dust(level, emergePos, 30);
-        bore.playSound(SoundEvents.GENERIC_EXPLODE.value(), 0.6F, 1.4F);
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class,
-                new AABB(emergePos).inflate(2.0), e -> e != bore)) {
-            e.hurtServer(level, bore.damageSources().mobAttack(bore), 6.0F);
-            e.push(0.0, 0.6, 0.0);
-        }
+        level.explode(bore,
+                emergePos.getX() + 0.5, emergePos.getY() + 0.5, emergePos.getZ() + 0.5,
+                2.0F, Level.ExplosionInteraction.NONE);
     }
 
     private void dust(ServerLevel level, BlockPos pos, int count) { // el polvo solo seran particulas random
