@@ -2,6 +2,7 @@ package com.regnum_lapideum.client.datagen.lang;
 
 import com.regnum_lapideum.block.ModBlocks;
 import com.regnum_lapideum.effect.ModEffects;
+import com.regnum_lapideum.entity.ModEntityTypes;
 import com.regnum_lapideum.item.ModItems;
 import com.regnum_lapideum.potion.ModPotions;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -20,6 +21,7 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
     @Override
     public void generateTranslations(HolderLookup.Provider holderLookup, FabricLanguageProvider.
             TranslationBuilder translationBuilder) {
+
         translationBuilder.add(ModItems.ALUMINUM_INGOT, "Aluminum Ingot");
 
         translationBuilder.add(ModItems.CHRYSOCOLLA, "Chrysocolla");
@@ -41,6 +43,7 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.SILI_CATO_SPAWN_EGG, "Sili Cate Spawn Egg");
         translationBuilder.add(ModItems.SULPHUR_CRYSTAL, "Sulfur Crystal");
         translationBuilder.add(ModItems.SULPHUR_POWDER, "Sulfur Powder");
+
 
         translationBuilder.add(
                 "effect.regnum_lapideum.diminishing",
@@ -95,6 +98,13 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModBlocks.SULFUR_PYRITE_ORE, "Sulfur Pyrite Ore");
 
 
+        translationBuilder.add(ModEntityTypes.BORE, "Bore");
+
+        translationBuilder.add(ModEntityTypes.IRON_BALL, "Iron Ball");
+
+        translationBuilder.add(ModEntityTypes.ROCK, "Rock");
+
+        translationBuilder.add(ModEntityTypes.SILI_CATO, "Sili Cato");
 
 
         translationBuilder.add(ModItems.CUSTOM_CREATIVE_TAB_KEY, "Kingdom of Minerals");

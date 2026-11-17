@@ -82,6 +82,10 @@ public class ModItems {
     public static final Item TUNGSTEN = register(ModItemsId.TUNGSTEN,
             Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 
+    public static final Item BORE_ROD = register(ModItemsId.BORE_ROD,
+            Item::new, new Item.Properties());
+
+
     // ================= TERMINA REGISTRO DE ITEMS ======================
 
 

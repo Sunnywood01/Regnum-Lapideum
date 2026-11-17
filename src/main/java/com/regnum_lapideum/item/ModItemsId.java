@@ -40,6 +40,5 @@ public class ModItemsId {
     public static final ResourceKey<Item> ALUMINUM_INGOT = create("aluminum_ingot");
     public static final ResourceKey<Item> TUNGSTEN = create("tungsten");
 
-    // YA RESIGTTRADOS A PARTIR DE ARRIBA HASTA AQUI
-
+    public static final ResourceKey<Item> BORE_ROD = create("bore_rod");
 }

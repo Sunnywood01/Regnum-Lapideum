@@ -23,6 +23,10 @@ import java.util.function.BiConsumer;
 public class RegnumLapideumEntityLootTableProvider extends SimpleFabricLootTableSubProvider {
     public static final ResourceKey<LootTable> SILI_CATO_LOOT = ResourceKey.create
             (Registries.LOOT_TABLE, RegnumLapideum.id("entities/sili_cato"));
+
+    public static final ResourceKey<LootTable> BORE_LOOT = ResourceKey.create
+            (Registries.LOOT_TABLE, RegnumLapideum.id("entities/bore"));
+
     public RegnumLapideumEntityLootTableProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookup) {
         super(output,registryLookup, LootContextParamSets.ENTITY);
     }
@@ -30,24 +34,24 @@ public class RegnumLapideumEntityLootTableProvider extends SimpleFabricLootTable
     public void generate(BiConsumer<ResourceKey<LootTable>,LootTable.Builder> consumer) {
         consumer.accept(SILI_CATO_LOOT, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
-                        .add(LootItem.lootTableItem(Items.AMETHYST_SHARD)
-                                .when(LootItemRandomChanceCondition.randomChance(0.7f))
-                                .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                        new ConstantValue(2),
-                                        new ConstantValue(3)))))
-                        .add(LootItem.lootTableItem(ModItems.CITRINE_SHARD)
                         .when(LootItemRandomChanceCondition.randomChance(0.7f))
-                        // CHANCES DE DROP, o sea hay 90% de prob de soltar el item, y luego la cantidad
-                        // aleatoria de drop de 1 a 2
-                        .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                new ConstantValue(1),
-                                new ConstantValue(2)))))
-                        .add(LootItem.lootTableItem(ModItems.ROSE_SHARD)
+                        .add(LootItem.lootTableItem(Items.AMETHYST_SHARD)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .when(LootItemRandomChanceCondition.randomChance(0.7f))
+                        .add(LootItem.lootTableItem(ModItems.CITRINE_SHARD)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                         .when(LootItemRandomChanceCondition.randomChance(0.5f))
-                        // CHANCES DE DROP, o sea hay 90% de prob de soltar el item, y luego la cantidad
-                        // aleatoria de drop de 1 a 2
-                        .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                new ConstantValue(1),
-                                new ConstantValue(2)))))));
+                        .add(LootItem.lootTableItem(ModItems.ROSE_SHARD)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))));
+
+        consumer.accept(BORE_LOOT, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ModItems.BORE_ROD)
+                                .when(LootItemRandomChanceCondition.randomChance(1.0f))
+                                .apply(SetItemCountFunction.setCount(new UniformGenerator(
+                                        new ConstantValue(0),
+                                        new ConstantValue(1)))))));
     }
 }

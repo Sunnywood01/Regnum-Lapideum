@@ -27,7 +27,7 @@ public class BoreRockThrowGoal extends Goal {
         return dist > 36 && dist < 256 && bore.hasLineOfSight(target); // recuerda q POR ALGUN MOTIVO ñas distancias se dividen entre 6
     }
 
-    @Override public void start() {cooldown = 20;bore.getNavigation().stop();
+    @Override public void start() {cooldown = 10;bore.getNavigation().stop();
     }
 
     @Override public boolean requiresUpdateEveryTick() {return true;
@@ -48,8 +48,8 @@ public class BoreRockThrowGoal extends Goal {
 
             rock.shoot(dx, dy + horizontal * 0.2,dz,1.3F,4F);
             bore.level().addFreshEntity(rock);
-            bore.playSound(SoundEvents.DRIPSTONE_BLOCK_BREAK, 1.0F, .8F);
-            cooldown = 50;
+            bore.playSound(SoundEvents.DRIPSTONE_BLOCK_BREAK, 1.0F, 1.0F);
+            cooldown = 30;
         }
     }
 }

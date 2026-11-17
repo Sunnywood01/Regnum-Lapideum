@@ -39,7 +39,7 @@ public class ModEntityTypes {
     public static final EntityType<BoreEntity> BORE = register(
             ModEntityTypeIds.BORE  ,
             EntityType.Builder.<BoreEntity>of(BoreEntity::new, MobCategory.MONSTER)
-                    .sized(0.45f, 0.8f),
+                    .sized(1.0f, 2.0f),
             BoreEntity.createBoreAttributes()
     );
 

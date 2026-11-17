@@ -23,5 +23,8 @@
   },
   "entity.sili_cato.death": {
     "sounds": [ "regnum_lapideum:entity/sili_cato/death" ]
+  },
+  "entity.bore.hurt": {
+    "sounds": [ "regnum_lapideum:entity/bore/borehurt" ]
   }
 }
