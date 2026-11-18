@@ -100,7 +100,120 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         // - groups are shown in one slot in the recipe book
                         .unlockedBy(getHasName(ModItems.ROSE_SHARD), has(ModItems.ROSE_SHARD))
                         .save(output);
-                shaped(RecipeCategory.MISC, Items.GUNPOWDER, 2)
+
+
+                // ====== CONSTRUCCIÓN: AMATISTA ======
+
+                // Ladrillos de amatista
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMETHYST_BRICKS, 4)
+                        .pattern("aa")
+                        .pattern("aa")
+                        .define('a', Blocks.AMETHYST_BLOCK)
+                        .unlockedBy(getHasName(Blocks.AMETHYST_BLOCK), has(Blocks.AMETHYST_BLOCK))
+                        .save(output);
+
+                // Escaleras
+                stairBuilder(ModBlocks.AMETHYST_BRICKS_STAIRS, Ingredient.of(ModBlocks.AMETHYST_BRICKS))
+                        .unlockedBy(getHasName(ModBlocks.AMETHYST_BRICKS), has(ModBlocks.AMETHYST_BRICKS))
+                        .save(output);
+
+                // Losas
+                slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMETHYST_BRICKS_SLAB,
+                        Ingredient.of(ModBlocks.AMETHYST_BRICKS))
+                        .unlockedBy(getHasName(ModBlocks.AMETHYST_BRICKS), has(ModBlocks.AMETHYST_BRICKS))
+                        .save(output);
+
+                // Ladrillos cincelados
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_AMETHYST_BRICKS)
+                        .pattern("s")
+                        .pattern("s")
+                        .define('s', ModBlocks.AMETHYST_BRICKS_SLAB)
+                        .unlockedBy(getHasName(ModBlocks.AMETHYST_BRICKS_SLAB),
+                                has(ModBlocks.AMETHYST_BRICKS_SLAB))
+                        .save(output);
+
+                // Pilar
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMETHYST_PILLAR, 2)
+                        .pattern("a")
+                        .pattern("a")
+                        .define('a', Blocks.AMETHYST_BLOCK)
+                        .unlockedBy(getHasName(Blocks.AMETHYST_BLOCK), has(Blocks.AMETHYST_BLOCK))
+                        .save(output);
+
+
+                // ====== CONSTRUCCIÓN: CITRINA ======
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CITRINE_BRICKS, 4)
+                        .pattern("cc")
+                        .pattern("cc")
+                        .define('c', ModBlocks.CITRINE)
+                        .unlockedBy(getHasName(ModBlocks.CITRINE), has(ModBlocks.CITRINE))
+                        .save(output);
+
+                stairBuilder(ModBlocks.CITRINE_BRICKS_STAIRS, Ingredient.of(ModBlocks.CITRINE_BRICKS))
+                        .unlockedBy(getHasName(ModBlocks.CITRINE_BRICKS), has(ModBlocks.CITRINE_BRICKS))
+                        .save(output);
+
+                slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CITRINE_BRICKS_SLAB,
+                        Ingredient.of(ModBlocks.CITRINE_BRICKS))
+                        .unlockedBy(getHasName(ModBlocks.CITRINE_BRICKS), has(ModBlocks.CITRINE_BRICKS))
+                        .save(output);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_CITRINE_BRICKS)
+                        .pattern("s")
+                        .pattern("s")
+                        .define('s', ModBlocks.CITRINE_BRICKS_SLAB)
+                        .unlockedBy(getHasName(ModBlocks.CITRINE_BRICKS_SLAB),
+                                has(ModBlocks.CITRINE_BRICKS_SLAB))
+                        .save(output);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CITRINE_PILLAR, 2)
+                        .pattern("c")
+                        .pattern("c")
+                        .define('c', ModBlocks.CITRINE)
+                        .unlockedBy(getHasName(ModBlocks.CITRINE), has(ModBlocks.CITRINE))
+                        .save(output);
+
+
+                // ====== CONSTRUCCIÓN CUARZO ROSA ======
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROSE_QUARTZ_BRICKS, 4)
+                        .pattern("rr")
+                        .pattern("rr")
+                        .define('r', ModBlocks.ROSE_QUARTZ)
+                        .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ), has(ModBlocks.ROSE_QUARTZ))
+                        .save(output);
+
+                stairBuilder(ModBlocks.ROSE_QUARTZ_BRICKS_STAIRS,
+                        Ingredient.of(ModBlocks.ROSE_QUARTZ_BRICKS))
+                        .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ_BRICKS),
+                                has(ModBlocks.ROSE_QUARTZ_BRICKS))
+                        .save(output);
+
+                slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROSE_QUARTZ_BRICKS_SLAB,
+                        Ingredient.of(ModBlocks.ROSE_QUARTZ_BRICKS))
+                        .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ_BRICKS),
+                                has(ModBlocks.ROSE_QUARTZ_BRICKS))
+                        .save(output);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_ROSE_BRICKS)
+                        .pattern("s")
+                        .pattern("s")
+                        .define('s', ModBlocks.ROSE_QUARTZ_BRICKS_SLAB)
+                        .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ_BRICKS_SLAB),
+                                has(ModBlocks.ROSE_QUARTZ_BRICKS_SLAB))
+                        .save(output);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROSE_QUARTZ_PILLAR, 2)
+                        .pattern("r")
+                        .pattern("r")
+                        .define('r', ModBlocks.ROSE_QUARTZ)
+                        .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ), has(ModBlocks.ROSE_QUARTZ))
+                        .save(output);
+
+                // termina lo de silciatos
+
+                shaped(RecipeCategory.MISC, Items.GUNPOWDER, 4)
                         .pattern("sc ")
                         .pattern("bb ")
                         .pattern("   ")
@@ -144,7 +257,7 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.MINERAL_ADDON_TEMPLATE), has(ModItems.MINERAL_ADDON_TEMPLATE))
                         .save(output);
 
-                shaped(RecipeCategory.TOOLS, Blocks.SULFUR, 4)
+                shaped(RecipeCategory.TOOLS, Blocks.SULFUR, 1)
                         .pattern("bbb")
                         .pattern("bbb")
                         .pattern("bbb")

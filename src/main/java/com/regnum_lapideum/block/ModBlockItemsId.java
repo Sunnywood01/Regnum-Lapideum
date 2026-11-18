@@ -72,6 +72,43 @@ public class ModBlockItemsId {
     public static final BlockItemId MINI_GEODE_R =
             create("mini_geode_rose");
 
+    // construccion de silicatos:
+
+    public static final  BlockItemId AMETHYST_PILLAR =
+            create("amethyst_pillar");
+    public static final  BlockItemId CITRINE_PILLAR =
+            create("citrine_pillar");
+    public static final  BlockItemId ROSE_QUARTZ_PILLAR =
+            create("rose_pillar");
+
+    public static final  BlockItemId AMETHYST_BRICKS =
+            create("amethyst_bricks");
+    public static final  BlockItemId AMETHYST_BRICKS_SLAB =
+            create("amethyst_bricks_slab");
+    public static final  BlockItemId AMETHYST_BRICKS_STAIRS =
+            create("amethyst_bricks_stairs");
+
+    public static final  BlockItemId CITRINE_BRICKS =
+            create("citrine_bricks");
+    public static final BlockItemId CITRINE_BRICKS_STAIRS =
+            create("citrine_bricks_stairs");
+    public static final BlockItemId CITRINE_BRICKS_SLAB =
+            create("citrine_bricks_slab");
+
+    public static final  BlockItemId ROSE_QUARTZ_BRICKS =
+            create("rose_bricks");
+    public static final BlockItemId ROSE_QUARTZ_BRICKS_STAIRS =
+            create("rose_bricks_stairs");
+    public static final BlockItemId ROSE_QUARTZ_BRICKS_SLAB =
+            create("rose_bricks_slab");
+
+    public static final  BlockItemId CHISELED_AMETHYST_BRICKS =
+            create("chiseled_amethyst_bricks");
+    public static final  BlockItemId CHISELED_CITRINE_BRICKS =
+            create("chiseled_citrine_bricks");
+    public static final  BlockItemId CHISELED_ROSE_BRICKS =
+            create("chiseled_rose_bricks");
+
     // Buds y variaciones
     public static final BlockItemId SMALL_CITRINE_BUD =
             create("small_citrine_bud");

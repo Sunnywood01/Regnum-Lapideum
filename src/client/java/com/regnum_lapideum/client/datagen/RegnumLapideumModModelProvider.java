@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.*;
+import net.minecraft.data.BlockFamily;
 import net.minecraft.world.item.Item;
 
 public class RegnumLapideumModModelProvider extends FabricModelProvider {
@@ -17,6 +18,25 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
     @Override // AQUI LOS BLOQUES GUASAAAAAAAAA
     public void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
 
+        blockStateModelGenerator.createAxisAlignedPillarBlock(ModBlocks.AMETHYST_PILLAR, TexturedModel.COLUMN_ALT);
+        blockStateModelGenerator.createAxisAlignedPillarBlock(ModBlocks.CITRINE_PILLAR, TexturedModel.COLUMN_ALT);
+        blockStateModelGenerator.createAxisAlignedPillarBlock(ModBlocks.ROSE_QUARTZ_PILLAR, TexturedModel.COLUMN_ALT);
+
+        blockStateModelGenerator.family(ModBlocks.AMETHYST_BRICKS)
+                .stairs(ModBlocks.AMETHYST_BRICKS_STAIRS)
+                .slab(ModBlocks.AMETHYST_BRICKS_SLAB);
+
+        blockStateModelGenerator.family(ModBlocks.CITRINE_BRICKS)
+                .stairs(ModBlocks.CITRINE_BRICKS_STAIRS)
+                .slab(ModBlocks.CITRINE_BRICKS_SLAB);
+
+        blockStateModelGenerator.family(ModBlocks.ROSE_QUARTZ_BRICKS)
+                .stairs(ModBlocks.ROSE_QUARTZ_BRICKS_STAIRS)
+                .slab(ModBlocks.ROSE_QUARTZ_BRICKS_SLAB);
+
+        blockStateModelGenerator.createTrivialCube(ModBlocks.CHISELED_AMETHYST_BRICKS);
+        blockStateModelGenerator.createTrivialCube(ModBlocks.CHISELED_CITRINE_BRICKS);
+        blockStateModelGenerator.createTrivialCube(ModBlocks.CHISELED_ROSE_BRICKS);
 
 
         blockStateModelGenerator.createTrivialCube(ModBlocks.PYRITE_ORE);

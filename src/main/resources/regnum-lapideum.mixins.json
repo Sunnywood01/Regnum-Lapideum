@@ -3,7 +3,6 @@
 	"package": "com.regnum_lapideum.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ExampleMixin",
 		"BaseFireBlockMixin",
 		"LivingEntityMixin"
 	],

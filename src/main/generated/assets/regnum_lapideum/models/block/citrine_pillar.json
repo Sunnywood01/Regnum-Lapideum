@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "regnum_lapideum:block/citrine_pillar_top",
+    "side": "regnum_lapideum:block/citrine_pillar"
+  }
+}

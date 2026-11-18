@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "c": "regnum_lapideum:citrine"
+  },
+  "pattern": [
+    "c",
+    "c"
+  ],
+  "result": {
+    "count": 2,
+    "id": "regnum_lapideum:citrine_pillar"
+  }
+}

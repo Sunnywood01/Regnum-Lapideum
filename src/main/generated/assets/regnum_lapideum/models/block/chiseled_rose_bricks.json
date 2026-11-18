@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "regnum_lapideum:block/chiseled_rose_bricks"
+  }
+}

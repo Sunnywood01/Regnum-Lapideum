@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "regnum_lapideum:block/amethyst_bricks",
+    "side": "regnum_lapideum:block/amethyst_bricks",
+    "top": "regnum_lapideum:block/amethyst_bricks"
+  }
+}

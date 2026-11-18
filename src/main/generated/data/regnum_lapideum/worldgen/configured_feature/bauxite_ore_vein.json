@@ -21,6 +21,15 @@
           "predicate_type": "minecraft:tag_match",
           "tag": "minecraft:terracotta"
         }
+      },
+      {
+        "state": {
+          "Name": "regnum_lapideum:bauxite"
+        },
+        "target": {
+          "block": "minecraft:stone",
+          "predicate_type": "minecraft:block_match"
+        }
       }
     ]
   }

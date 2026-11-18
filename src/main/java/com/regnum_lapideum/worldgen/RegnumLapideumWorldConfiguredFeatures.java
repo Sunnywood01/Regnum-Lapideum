@@ -148,7 +148,9 @@ public class RegnumLapideumWorldConfiguredFeatures {
                 OreConfiguration.target(new BlockMatchTest
                         (Blocks.RED_SAND), ModBlocks.BAUXITE.defaultBlockState()),
                 OreConfiguration.target(new TagMatchTest
-                        (BlockTags.TERRACOTTA), ModBlocks.BAUXITE.defaultBlockState())
+                        (BlockTags.TERRACOTTA), ModBlocks.BAUXITE.defaultBlockState()),
+                OreConfiguration.target(new BlockMatchTest
+                        (Blocks.STONE), ModBlocks.BAUXITE.defaultBlockState())
         );context.register(BAUXITE_VEIN_CONFIGURED_KEY,
                 new ConfiguredFeature<>(
                         Feature.ORE, new OreConfiguration(bauxiteOreConfig, 25)) // x is the MAX blocks per vein

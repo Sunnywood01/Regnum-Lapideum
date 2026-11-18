@@ -122,19 +122,23 @@ public class ModItems {
             output.accept(ModBlocks.GALENA_ORE);
             output.accept(ModBlocks.STIBNITE);
 
+            output.accept(ModBlocks.WOLFRAMITE);
+
             output.accept(ModBlocks.ROCK_SALT);
             output.accept(ModBlocks.SALT_BLOCK);
-            output.accept(ModItems.HALITE);
 
             // ====== SILICATOS Y CRISTALES ======
+            // Citrino
+
             output.accept(ModBlocks.CITRINE);
             output.accept(ModBlocks.BUDDING_CITRINE);
             output.accept(ModBlocks.SMALL_CITRINE_BUD);
             output.accept(ModBlocks.MEDIUM_CITRINE_BUD);
             output.accept(ModBlocks.LARGE_CITRINE_BUD);
             output.accept(ModBlocks.CITRINE_CLUSTER);
-
             output.accept(ModItems.CITRINE_SHARD);
+
+            // Cuarzo rosa
 
             output.accept(ModBlocks.ROSE_QUARTZ);
             output.accept(ModBlocks.BUDDING_ROSE);
@@ -142,25 +146,64 @@ public class ModItems {
             output.accept(ModBlocks.MEDIUM_ROSE_BUD);
             output.accept(ModBlocks.LARGE_ROSE_BUD);
             output.accept(ModBlocks.ROSE_QUARTZ_CLUSTER);
-
             output.accept(ModItems.ROSE_SHARD);
 
+            // Geodas
+
+            output.accept(ModBlocks.MINI_GEODE);
+            output.accept(ModBlocks.MINI_GEODE_C);
+            output.accept(ModBlocks.MINI_GEODE_R);
+
+
+            // ====== CONSTRUCCIÓN: PILARES ======
+
+            output.accept(ModBlocks.AMETHYST_PILLAR);
+            output.accept(ModBlocks.CITRINE_PILLAR);
+            output.accept(ModBlocks.ROSE_QUARTZ_PILLAR);
+
+
+            // ====== CONSTRUCCIÓN LADRILLOS ======
+            // Amatista
+            output.accept(ModBlocks.AMETHYST_BRICKS);
+
+            output.accept(ModBlocks.CHISELED_AMETHYST_BRICKS);
+            output.accept(ModBlocks.AMETHYST_BRICKS_STAIRS);
+            output.accept(ModBlocks.AMETHYST_BRICKS_SLAB);
+
+            // Citrino
+            output.accept(ModBlocks.CITRINE_BRICKS);
+            output.accept(ModBlocks.CHISELED_CITRINE_BRICKS);
+            output.accept(ModBlocks.CITRINE_BRICKS_STAIRS);
+            output.accept(ModBlocks.CITRINE_BRICKS_SLAB);
+
+            // Cuarzo rosa
+            output.accept(ModBlocks.ROSE_QUARTZ_BRICKS);
+            output.accept(ModBlocks.CHISELED_ROSE_BRICKS);
+            output.accept(ModBlocks.ROSE_QUARTZ_BRICKS_STAIRS);
+            output.accept(ModBlocks.ROSE_QUARTZ_BRICKS_SLAB);
+
+
             // ====== CRISTALES Y FRAGMENTOS ======
-            //
+
             output.accept(ModItems.PYRITE_CRYSTAL);
             output.accept(ModItems.SULPHUR_CRYSTAL);
             output.accept(ModItems.SULPHUR_POWDER);
             output.accept(ModItems.CINNABAR_POWDER);
+            output.accept(ModItems.HALITE);
 
-            // ====== METALES Y MATERIALES ======
+            // ====== METALES Y ya lol xd ======
+
             output.accept(ModItems.ALUMINUM_INGOT);
-            output.accept(ModItems.IRON_BALL);
 
             // ====== HERRAMIENTAS Y ARMAS ======
+
             output.accept(ModItems.PYRITE_GUN);
+            output.accept(ModItems.IRON_BALL);
             output.accept(ModItems.ROCK_HAMMER);
 
-            // ====== OBJETOS ps random xd ======
+
+            // ====== OBJETOS ESPECIALES o random, waza ======
+
             output.accept(ModItems.MINERAL_ADDON_TEMPLATE);
             output.accept(ModItems.SILI_CATO_SPAWN_EGG);
 

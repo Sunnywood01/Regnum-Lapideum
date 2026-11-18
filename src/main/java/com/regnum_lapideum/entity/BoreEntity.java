@@ -17,13 +17,24 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.behavior.RandomStroll;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-public class BoreEntity extends PathfinderMob {
+public class BoreEntity extends Monster {
     public BoreEntity(Level world) {
         this(ModEntityTypes.BORE, world);
     }
+
+    public static AttributeSupplier.Builder createBoreAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 40)
+                .add(Attributes.ATTACK_KNOCKBACK, 1.2)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1)
+                .add(Attributes.ATTACK_DAMAGE, 8)
+                .add(Attributes.MOVEMENT_SPEED, 0.25);
+    }
+
     public final AnimationState idleAnimationState = new AnimationState();
     public final AnimationState burrowAnimationState = new AnimationState();
 
@@ -37,12 +48,13 @@ public class BoreEntity extends PathfinderMob {
         else if (id == 5) {this.burrowAnimationState.stop(); } // y aqui termina waza
         else {super.handleEntityEvent(id);}
     }
+
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new BoreBurrowGoal(this));
         this.goalSelector.addGoal(2, new BoreRockThrowGoal(this));
-        this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.0D, false));
+        this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2D, true));
         this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
@@ -54,20 +66,6 @@ public class BoreEntity extends PathfinderMob {
     @Override
     public boolean isPickable() {
         return !this.isInvisible() && super.isPickable(); // no golpeable bajo tierra
-    }
-
-    @Override
-    public Brain<? extends LivingEntity> getBrain() {
-        return super.getBrain();
-    }
-
-    public static AttributeSupplier.Builder createBoreAttributes() {
-        return PathfinderMob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 40)
-                .add(Attributes.ATTACK_KNOCKBACK, 1.2)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 1)
-                .add(Attributes.ATTACK_DAMAGE, 8)
-                .add(Attributes.MOVEMENT_SPEED, 0.25);
     }
 
    @Override protected SoundEvent getHurtSound(DamageSource damageSource) {

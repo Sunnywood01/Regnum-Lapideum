@@ -4,15 +4,13 @@ import com.regnum_lapideum.item.ModItems;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.BlockFamily;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.AmethystClusterBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -313,6 +311,158 @@ public class ModBlocks {
                     .noOcclusion()
                     .lightLevel(state -> 6)
     );
+    // =============== bloques de construccion de silicatos ======================
+
+    public static final Block AMETHYST_PILLAR = register(
+            ModBlockItemsId.AMETHYST_PILLAR,
+            RotatedPillarBlock::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+    public static final Block CITRINE_PILLAR = register(
+            ModBlockItemsId.CITRINE_PILLAR,
+            RotatedPillarBlock::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+    public static final Block ROSE_QUARTZ_PILLAR = register(
+            ModBlockItemsId.ROSE_QUARTZ_PILLAR,
+            RotatedPillarBlock::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+
+    public static final Block AMETHYST_BRICKS = register(
+            ModBlockItemsId.AMETHYST_BRICKS,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+    public static final Block AMETHYST_BRICKS_STAIRS = register(
+            ModBlockItemsId.AMETHYST_BRICKS_STAIRS,
+            settings -> new StairBlock(AMETHYST_BRICKS.defaultBlockState(), settings), BlockBehaviour.Properties.of()
+    .sound(SoundType.AMETHYST_CLUSTER
+    ));
+
+    public static final Block AMETHYST_BRICKS_SLAB = register(
+            ModBlockItemsId.AMETHYST_BRICKS_SLAB,
+            SlabBlock::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+
+    public static final BlockFamily AMETHYST_BRICKS_FAMILY =
+            new BlockFamily.Builder(ModBlocks.AMETHYST_BRICKS)
+                    .stairs(ModBlocks.AMETHYST_BRICKS_STAIRS)
+                    .slab(ModBlocks.AMETHYST_BRICKS_SLAB)
+                    .getFamily();
+
+    public static final Block CITRINE_BRICKS = register(
+            ModBlockItemsId.CITRINE_BRICKS,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+    public static final Block CITRINE_BRICKS_STAIRS = register(
+            ModBlockItemsId.CITRINE_BRICKS_STAIRS,
+            settings -> new StairBlock(
+                    CITRINE_BRICKS.defaultBlockState(),
+                    settings
+            ),
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+
+    public static final Block CITRINE_BRICKS_SLAB = register(
+            ModBlockItemsId.CITRINE_BRICKS_SLAB,
+            SlabBlock::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+
+    public static final BlockFamily CITRINE_BRICKS_FAMILY =
+            new BlockFamily.Builder(ModBlocks.CITRINE_BRICKS)
+                    .stairs(ModBlocks.CITRINE_BRICKS_STAIRS)
+                    .slab(ModBlocks.CITRINE_BRICKS_SLAB)
+                    .getFamily();
+
+    public static final Block ROSE_QUARTZ_BRICKS = register(
+            ModBlockItemsId.ROSE_QUARTZ_BRICKS,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+
+    public static final Block ROSE_QUARTZ_BRICKS_STAIRS = register(
+            ModBlockItemsId.ROSE_QUARTZ_BRICKS_STAIRS,
+            settings -> new StairBlock(
+                    ROSE_QUARTZ_BRICKS.defaultBlockState(),
+                    settings
+            ),
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+
+    public static final Block ROSE_QUARTZ_BRICKS_SLAB = register(
+            ModBlockItemsId.ROSE_QUARTZ_BRICKS_SLAB,
+            SlabBlock::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+
+    public static final BlockFamily ROSE_QUARTZ_BRICKS_FAMILY =
+            new BlockFamily.Builder(ModBlocks.ROSE_QUARTZ_BRICKS)
+                    .stairs(ModBlocks.ROSE_QUARTZ_BRICKS_STAIRS)
+                    .slab(ModBlocks.ROSE_QUARTZ_BRICKS_SLAB)
+                    .getFamily();
+
+    public static final Block CHISELED_AMETHYST_BRICKS = register(
+            ModBlockItemsId.CHISELED_AMETHYST_BRICKS,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+    public static final Block CHISELED_CITRINE_BRICKS = register(
+            ModBlockItemsId.CHISELED_CITRINE_BRICKS,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+    public static final Block CHISELED_ROSE_BRICKS = register(
+            ModBlockItemsId.CHISELED_ROSE_BRICKS,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+
 
     public static void initialize() {
     }

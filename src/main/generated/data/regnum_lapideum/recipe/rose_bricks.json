@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "r": "regnum_lapideum:rose_quartz"
+  },
+  "pattern": [
+    "rr",
+    "rr"
+  ],
+  "result": {
+    "count": 4,
+    "id": "regnum_lapideum:rose_bricks"
+  }
+}
