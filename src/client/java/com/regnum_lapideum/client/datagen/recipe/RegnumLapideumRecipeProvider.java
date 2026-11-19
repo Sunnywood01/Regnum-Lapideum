@@ -102,7 +102,7 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .save(output);
 
 
-                // ====== CONSTRUCCIÓN: AMATISTA ======
+                // ====== CONSTRUCCIÓN AMATISTA ======
 
                 // Ladrillos de amatista
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMETHYST_BRICKS, 4)
@@ -141,7 +141,7 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .save(output);
 
 
-                // ====== CONSTRUCCIÓN: CITRINA ======
+                // ====== CONSTRUCCIÓN CITRINA ======
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CITRINE_BRICKS, 4)
                         .pattern("cc")
@@ -191,7 +191,7 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .save(output);
 
                 slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROSE_QUARTZ_BRICKS_SLAB,
-                        Ingredient.of(ModBlocks.ROSE_QUARTZ_BRICKS))
+                         Ingredient.of(ModBlocks.ROSE_QUARTZ_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ_BRICKS),
                                 has(ModBlocks.ROSE_QUARTZ_BRICKS))
                         .save(output);
