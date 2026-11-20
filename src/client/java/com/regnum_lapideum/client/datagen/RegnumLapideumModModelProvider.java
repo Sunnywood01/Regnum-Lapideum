@@ -18,6 +18,7 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
     @Override // AQUI LOS BLOQUES GUASAAAAAAAAA
     public void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
 
+
         blockStateModelGenerator.createAxisAlignedPillarBlock(ModBlocks.AMETHYST_PILLAR, TexturedModel.COLUMN_ALT);
         blockStateModelGenerator.createAxisAlignedPillarBlock(ModBlocks.CITRINE_PILLAR, TexturedModel.COLUMN_ALT);
         blockStateModelGenerator.createAxisAlignedPillarBlock(ModBlocks.ROSE_QUARTZ_PILLAR, TexturedModel.COLUMN_ALT);
@@ -37,6 +38,21 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
         blockStateModelGenerator.createTrivialCube(ModBlocks.CHISELED_AMETHYST_BRICKS);
         blockStateModelGenerator.createTrivialCube(ModBlocks.CHISELED_CITRINE_BRICKS);
         blockStateModelGenerator.createTrivialCube(ModBlocks.CHISELED_ROSE_BRICKS);
+
+        // ROSE QUARTZ: el normalito o sea como quartz aja
+        blockStateModelGenerator.family(ModBlocks.ROSE_QUARTZ_BLOCK)
+                .stairs(ModBlocks.ROSE_QUARTZ_BLOCK_STAIRS)
+                .slab(ModBlocks.ROSE_QUARTZ_BLOCK_SLAB);
+        blockStateModelGenerator.family(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK)
+                .stairs(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS)
+                .slab(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB);
+
+        blockStateModelGenerator.createTrivialCube(ModBlocks.R_QUARTZ_BRICKS);
+        blockStateModelGenerator.createTrivialBlock(
+                ModBlocks.CHISELED_ROSE_QUARTZ_BLOCK, TexturedModel.COLUMN_ALT
+        );
+        blockStateModelGenerator.createAxisAlignedPillarBlock(ModBlocks.R_QUARTZ_PILLAR, TexturedModel.COLUMN_ALT);
+// aqui termina waawewe
 
 
         blockStateModelGenerator.createTrivialCube(ModBlocks.PYRITE_ORE);
@@ -83,6 +99,8 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
         blockStateModelGenerator.createAmethystCluster(
                 ModBlocks.ROSE_QUARTZ_CLUSTER
         );
+
+        blockStateModelGenerator.createTrivialCube(ModBlocks.OPAL_BLOCK);
     }
 
     @Override // AQUI LOS ITEMS WAZAAAAAAA
@@ -98,6 +116,11 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
 
         itemModelGenerator.generateFlatItem(ModItems.CITRINE_SHARD, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.ROSE_SHARD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.ROSE_QUARTZ, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerator.generateFlatItem(ModItems.OPAL, ModelTemplates.FLAT_ITEM);
+
+
         itemModelGenerator.generateFlatItem(Item.byBlock(ModBlocks.MINI_GEODE), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(Item.byBlock(ModBlocks.MINI_GEODE_R), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(Item.byBlock(ModBlocks.MINI_GEODE_C), ModelTemplates.FLAT_ITEM);

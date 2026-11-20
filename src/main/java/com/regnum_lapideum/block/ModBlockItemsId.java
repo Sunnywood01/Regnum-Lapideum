@@ -109,6 +109,29 @@ public class ModBlockItemsId {
     public static final  BlockItemId CHISELED_ROSE_BRICKS =
             create("chiseled_rose_bricks");
 
+    // mas quartz
+
+    public static final BlockItemId ROSE_QUARTZ_BLOCK =
+            create("rose_quartz/rose_quartz_block");
+    public static final BlockItemId ROSE_QUARTZ_BLOCK_STAIRS =
+            create("rose_quartz/rose_quartz_bricks_stairs");
+    public static final BlockItemId ROSE_QUARTZ_BLOCK_SLAB =
+            create("rose_quartz/rose_quartz_bricks_slab");
+
+    public static final BlockItemId SMOOTH_ROSE_QUARTZ_BLOCK =
+            create("rose_quartz/smooth_rose_quartz_block");
+    public static final BlockItemId SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS =
+            create("rose_quartz/smooth_rose_quartz_bricks_stairs");
+    public static final BlockItemId SMOOTH_ROSE_QUARTZ_BLOCK_SLAB =
+            create("rose_quartz/smooth_rose_quartz_bricks_slab");
+
+    public static final  BlockItemId R_QUARTZ_PILLAR =
+            create("rose_quartz/rose_quartz_pillar");
+    public static final  BlockItemId R_QUARTZ_BRICKS =
+            create("rose_quartz/rose_quartz_bricks");
+    public static final  BlockItemId CHISELED_ROSE_QUARTZ_BLOCK =
+            create("rose_quartz/chiseled_rose_quartz_block");
+
     // Buds y variaciones
     public static final BlockItemId SMALL_CITRINE_BUD =
             create("small_citrine_bud");
@@ -122,4 +145,10 @@ public class ModBlockItemsId {
             create("medium_rose_bud");
     public static final BlockItemId LARGE_ROSE_BUD =
             create("large_rose_bud");
+
+    // ahora si puro nuevo batch
+
+    public static final BlockItemId OPAL_BLOCK =
+            create("opal_block");
+
 }

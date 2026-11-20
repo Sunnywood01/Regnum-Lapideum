@@ -90,7 +90,7 @@ public class ModBlocks {
             ModBlockItemsId.ROCK_SALT,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.DRIPSTONE_BLOCK)
+                    .sound(SoundType.STONE)
                     .requiresCorrectToolForDrops()
                     .strength(2.0f) // Hrd = 2 1/2
     );
@@ -128,7 +128,7 @@ public class ModBlocks {
                     .mapColor(MapColor.COLOR_BLACK)
                     .forceSolidOn()
                     .noOcclusion()
-                    .sound(SoundType.TUFF)
+                    .sound(SoundType.SMALL_AMETHYST_BUD)
                     .requiresCorrectToolForDrops()
                     .strength(2.0F)
                     .lightLevel(statex -> 1)
@@ -166,7 +166,7 @@ public class ModBlocks {
                     .mapColor(MapColor.COLOR_ORANGE)
                     .forceSolidOn()
                     .noOcclusion()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.SMALL_AMETHYST_BUD)
                     .	strength(0.5F, 1.5F)
                     .lightLevel(statex -> 1)
                     .pushReaction(PushReaction.DESTROY)
@@ -178,7 +178,7 @@ public class ModBlocks {
                     .mapColor(MapColor.COLOR_ORANGE)
                     .forceSolidOn()
                     .noOcclusion()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.MEDIUM_AMETHYST_BUD)
                     .strength(0.8F, 1.5F)
                     .lightLevel(statex -> 3)
                     .pushReaction(PushReaction.DESTROY)
@@ -190,7 +190,7 @@ public class ModBlocks {
                     .mapColor(MapColor.COLOR_ORANGE)
                     .forceSolidOn()
                     .noOcclusion()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.LARGE_AMETHYST_BUD)
                     .strength(1.1F, 1.5F)
                     .lightLevel(statex -> 5)
                     .pushReaction(PushReaction.DESTROY)
@@ -225,7 +225,7 @@ public class ModBlocks {
                     .mapColor(MapColor.COLOR_PINK)
                     .forceSolidOn()
                     .noOcclusion()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.SMALL_AMETHYST_BUD)
                     .	strength(0.5F, 1.5F)
                     .lightLevel(statex -> 1)
                     .pushReaction(PushReaction.DESTROY)
@@ -237,7 +237,7 @@ public class ModBlocks {
                     .mapColor(MapColor.COLOR_PINK)
                     .forceSolidOn()
                     .noOcclusion()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.MEDIUM_AMETHYST_BUD)
                     .strength(0.8F, 1.5F)
                     .lightLevel(statex -> 3)
                     .pushReaction(PushReaction.DESTROY)
@@ -249,7 +249,7 @@ public class ModBlocks {
                     .mapColor(MapColor.COLOR_PINK)
                     .forceSolidOn()
                     .noOcclusion()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.LARGE_AMETHYST_BUD)
                     .strength(1.1F, 1.5F)
                     .lightLevel(state -> 5)
                     .pushReaction(PushReaction.DESTROY)
@@ -289,7 +289,7 @@ public class ModBlocks {
             MiniGeodeBlock:: new,
             BlockBehaviour.Properties.of()
                     .strength(1.5f)
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.SMALL_AMETHYST_BUD)
                     .noOcclusion()
                     .lightLevel(state -> 4)
     );
@@ -298,7 +298,7 @@ public class ModBlocks {
             MiniGeodeBlock:: new,
             BlockBehaviour.Properties.of()
                     .strength(1.5f)
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.SMALL_AMETHYST_BUD)
                     .noOcclusion()
                     .lightLevel(state -> 5)
     );
@@ -307,7 +307,7 @@ public class ModBlocks {
             MiniGeodeBlock:: new,
             BlockBehaviour.Properties.of()
                     .strength(1.5f)
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.SMALL_AMETHYST_BUD)
                     .noOcclusion()
                     .lightLevel(state -> 6)
     );
@@ -317,7 +317,7 @@ public class ModBlocks {
             ModBlockItemsId.AMETHYST_PILLAR,
             RotatedPillarBlock::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -325,7 +325,7 @@ public class ModBlocks {
             ModBlockItemsId.CITRINE_PILLAR,
             RotatedPillarBlock::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -333,7 +333,7 @@ public class ModBlocks {
             ModBlockItemsId.ROSE_QUARTZ_PILLAR,
             RotatedPillarBlock::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -342,21 +342,21 @@ public class ModBlocks {
             ModBlockItemsId.AMETHYST_BRICKS,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
     public static final Block AMETHYST_BRICKS_STAIRS = register(
             ModBlockItemsId.AMETHYST_BRICKS_STAIRS,
             settings -> new StairBlock(AMETHYST_BRICKS.defaultBlockState(), settings), BlockBehaviour.Properties.of()
-    .sound(SoundType.AMETHYST_CLUSTER
+    .sound(SoundType.AMETHYST
     ));
 
     public static final Block AMETHYST_BRICKS_SLAB = register(
             ModBlockItemsId.AMETHYST_BRICKS_SLAB,
             SlabBlock::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -371,7 +371,7 @@ public class ModBlocks {
             ModBlockItemsId.CITRINE_BRICKS,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -382,7 +382,7 @@ public class ModBlocks {
                     settings
             ),
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -391,7 +391,7 @@ public class ModBlocks {
             ModBlockItemsId.CITRINE_BRICKS_SLAB,
             SlabBlock::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -406,7 +406,7 @@ public class ModBlocks {
             ModBlockItemsId.ROSE_QUARTZ_BRICKS,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -418,7 +418,7 @@ public class ModBlocks {
                     settings
             ),
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -427,7 +427,7 @@ public class ModBlocks {
             ModBlockItemsId.ROSE_QUARTZ_BRICKS_SLAB,
             SlabBlock::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -442,7 +442,7 @@ public class ModBlocks {
             ModBlockItemsId.CHISELED_AMETHYST_BRICKS,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -450,7 +450,7 @@ public class ModBlocks {
             ModBlockItemsId.CHISELED_CITRINE_BRICKS,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -458,8 +458,99 @@ public class ModBlocks {
             ModBlockItemsId.CHISELED_ROSE_BRICKS,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
+                    .lightLevel(state -> 1)
+    );
+
+
+    // xd mas quartz pero rosadito
+
+    public static final Block ROSE_QUARTZ_BLOCK = register(
+            ModBlockItemsId.ROSE_QUARTZ_BLOCK,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.STONE)
+                    .strength(.8F, 1.5F)
+    );
+
+    public static final Block ROSE_QUARTZ_BLOCK_STAIRS = register(
+            ModBlockItemsId.ROSE_QUARTZ_BLOCK_STAIRS,
+            settings -> new StairBlock(
+                    ROSE_QUARTZ_BRICKS.defaultBlockState(),
+                    settings
+            ),
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.STONE)
+                    .strength(.8F, 1.5F)
+    );
+
+    public static final Block ROSE_QUARTZ_BLOCK_SLAB = register(
+            ModBlockItemsId.ROSE_QUARTZ_BLOCK_SLAB,
+            SlabBlock::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.STONE)
+                    .strength(.8F, 1.5F)
+    );
+
+    public static final Block SMOOTH_ROSE_QUARTZ_BLOCK = register(
+            ModBlockItemsId.SMOOTH_ROSE_QUARTZ_BLOCK,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.STONE)
+                    .strength(2F, 1.5F)
+    );
+
+    public static final Block SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS = register(
+            ModBlockItemsId.SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS,
+            settings -> new StairBlock(
+                    ROSE_QUARTZ_BRICKS.defaultBlockState(),
+                    settings
+            ),
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.STONE)
+                    .strength(2F, 1.5F)
+    );
+
+    public static final Block SMOOTH_ROSE_QUARTZ_BLOCK_SLAB = register(
+            ModBlockItemsId.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB,
+            SlabBlock::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.STONE)
+                    .strength(2F, 1.5F)
+    );
+
+    public static final Block R_QUARTZ_BRICKS = register(
+            ModBlockItemsId.R_QUARTZ_BRICKS,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.STONE)
+                    .strength(.8F, 1.5F)
+    );
+
+
+    public static final Block R_QUARTZ_PILLAR = register(
+            ModBlockItemsId.R_QUARTZ_PILLAR,
+            RotatedPillarBlock::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.STONE)
+                    .strength(.8F, 1.5F)
+    );
+
+    public static final Block CHISELED_ROSE_QUARTZ_BLOCK = register(
+            ModBlockItemsId.CHISELED_ROSE_QUARTZ_BLOCK,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.STONE)
+                    .strength(.8F, 1.5F)
+    );
+
+    public static final Block OPAL_BLOCK = register(
+            ModBlockItemsId.OPAL_BLOCK,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.AMETHYST)
+                    .strength(1.2F, 1.5F)
                     .lightLevel(state -> 1)
     );
 

@@ -211,6 +211,11 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ), has(ModBlocks.ROSE_QUARTZ))
                         .save(output);
 
+                // ahora en stone cutting:
+                
+
+
+
                 // termina lo de silciatos
 
                 shaped(RecipeCategory.MISC, Items.GUNPOWDER, 4)

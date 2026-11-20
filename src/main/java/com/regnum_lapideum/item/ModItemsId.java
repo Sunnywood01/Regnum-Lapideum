@@ -20,6 +20,7 @@ public class ModItemsId {
     public static final ResourceKey<Item> SULPHUR_POWDER = create("sulfur_powder");
 
     public static final ResourceKey<Item> ROSE_SHARD = create("rose_quartz_shard");
+    public static final ResourceKey<Item> ROSE_QUARTZ = create("rose_quartz_crystal");
 
     public static final ResourceKey<Item> CITRINE_SHARD = create("citrine_shard");
 
@@ -41,4 +42,6 @@ public class ModItemsId {
     public static final ResourceKey<Item> TUNGSTEN = create("tungsten");
 
     public static final ResourceKey<Item> BORE_ROD = create("bore_rod");
+
+    public static final ResourceKey<Item> OPAL = create("opal");
 }

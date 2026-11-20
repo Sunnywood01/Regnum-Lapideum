@@ -1,8 +1,10 @@
 package com.regnum_lapideum.hammer;
 
+import com.regnum_lapideum.block.ModBlocks;
 import com.regnum_lapideum.item.ModItems;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
@@ -42,6 +44,31 @@ public class HammerBreaking {
                                 random.nextIntBetweenInclusive(1, 3)));}
                     // Misma wea con el cinabrio
                     }
+
+                    if (blockState.is(ModBlocks.OPAL_BLOCK)) {
+                        drops.clear();
+                        if (random.nextFloat() < 1F) {drops.add(new ItemStack(ModItems.OPAL,
+                                random.nextIntBetweenInclusive(1, 3)));}
+                    }
+
+                    if (blockState.is(Blocks.AMETHYST_BLOCK)) {
+                        drops.clear();
+                        if (random.nextFloat() < 1F) {drops.add(new ItemStack(Items.AMETHYST_SHARD,
+                                random.nextIntBetweenInclusive(1, 4)));}
+                    }
+
+                    if (blockState.is(ModBlocks.CITRINE)) {
+                        drops.clear();
+                        if (random.nextFloat() < 1F) {drops.add(new ItemStack(ModItems.CITRINE_SHARD,
+                                random.nextIntBetweenInclusive(1, 4)));}
+                    }
+
+                    if (blockState.is(ModBlocks.ROSE_QUARTZ)) {
+                        drops.clear();
+                        if (random.nextFloat() < 1F) {drops.add(new ItemStack(ModItems.ROSE_SHARD,
+                                random.nextIntBetweenInclusive(1, 4)));}
+                    }
+
                 }
         );
     }
