@@ -177,7 +177,7 @@ public class ModItems {
 
             // ====== CRISTALES, FRAGMENTOS Y POLVOS ======
 
-            output.accept(Items.AMETHYST_BLOCK);
+            output.accept(Items.AMETHYST_SHARD);
             output.accept(ModItems.CITRINE_SHARD);
             output.accept(ModItems.ROSE_SHARD);
             output.accept(ModItems.ROSE_QUARTZ);
