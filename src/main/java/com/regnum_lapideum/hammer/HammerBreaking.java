@@ -5,6 +5,7 @@ import com.regnum_lapideum.item.ModItems;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
@@ -69,6 +70,16 @@ public class HammerBreaking {
                                 random.nextIntBetweenInclusive(1, 4)));}
                     }
 
+                    if (blockState.is(Blocks.SMOOTH_BASALT)) {
+                        drops.clear();
+                        if (random.nextFloat() < 0.1F) {
+                            int pick = random.nextInt(3);
+                            Block geode = pick == 0 ? ModBlocks.MINI_GEODE
+                                    : pick == 1 ? ModBlocks.MINI_GEODE_C
+                                    : ModBlocks.MINI_GEODE_R;
+                            drops.add(new ItemStack(geode));
+                        }
+                    }
                 }
         );
     }

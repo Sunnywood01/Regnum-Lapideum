@@ -93,6 +93,10 @@ public class ModItems {
     public static final Item OPAL = register(ModItemsId.OPAL,
             Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 
+    public static final Item RAW_LEAD = register(ModItemsId.RAW_LEAD,
+            Item::new, new Item.Properties());
+
+
 
 
     // ================= TERMINA REGISTRO DE ITEMS ======================

@@ -44,4 +44,6 @@ public class ModItemsId {
     public static final ResourceKey<Item> BORE_ROD = create("bore_rod");
 
     public static final ResourceKey<Item> OPAL = create("opal");
+
+    public static final ResourceKey<Item> RAW_LEAD = create("raw_lead");
 }
