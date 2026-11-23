@@ -15,24 +15,25 @@
                     Registry.registerForHolder(
                             BuiltInRegistries.POTION, ModPotionIds.DIMINISH_POTION, // potion id igual q item ids
                             new Potion("diminish", new MobEffectInstance( // el registro de la pocion
-                                    ModEffects.DIMINISH,1800, 0)));// la duracion del efecto (ticks)
-        public static final Holder<Potion> DIMINISH_POTION_II =
-                Registry.registerForHolder(
-                        BuiltInRegistries.POTION, ModPotionIds.DIMINISH_POTION_II, // potion id igual q item ids
-                        new Potion("diminish_ii", new MobEffectInstance( // el registro de la pocion
-                                ModEffects.DIMINISH_II,1200, 0)));
+                                    ModEffects.DIMINISH,1200, 0)));// la duracion del efecto (ticks)
 
         public static final Holder<Potion> DENSITY_POTION =
                 Registry.registerForHolder(
                         BuiltInRegistries.POTION, ModPotionIds.DENSITY_POTION, // potion id igual q item ids
                         new Potion("density", new MobEffectInstance( // el registro de la pocion
-                                ModEffects.DENSITY,1800, 0)));
+                                ModEffects.DENSITY,1500, 0)));
 
         public static final Holder<Potion> CONSERVATION_POTION =
                 Registry.registerForHolder(
                         BuiltInRegistries.POTION, ModPotionIds.CONSERVATION_POTION, // potion id igual q item ids
                         new Potion("conservation", new MobEffectInstance( // el registro de la pocion
                                 ModEffects.CONSERVATION,1200, 0)));
+
+        public static final Holder<Potion> BURROWING_POTION =
+                Registry.registerForHolder(
+                        BuiltInRegistries.POTION, ModPotionIds.BURROWING_POTION, // potion id igual q item ids
+                        new Potion("burrowing", new MobEffectInstance( // el registro de la pocion
+                                ModEffects.BURROWING,1800, 0)));// la duracion del efecto (ticks)
 
             public static void initialize() {}
     }

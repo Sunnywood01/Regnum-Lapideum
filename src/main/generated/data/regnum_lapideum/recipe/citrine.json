@@ -6,9 +6,8 @@
     "c": "regnum_lapideum:citrine_shard"
   },
   "pattern": [
-    "cc ",
-    "cc ",
-    "   "
+    "cc",
+    "cc"
   ],
   "result": {
     "id": "regnum_lapideum:citrine"

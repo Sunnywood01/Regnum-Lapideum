@@ -36,6 +36,10 @@ public class ModFeatures {
             Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "horizontal_spike"),
             new HorizontalSpikeFeature());
 
+    public static final Feature<NoneFeatureConfiguration> OPAL_GEODE = Registry.register(BuiltInRegistries.FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "opal_geode"),
+            new OpalGeodeFeature());
+
 
     public static void initialize() {} // lo de inicializar regustros y etc ennnn RegnumLapideum el initializer
 }

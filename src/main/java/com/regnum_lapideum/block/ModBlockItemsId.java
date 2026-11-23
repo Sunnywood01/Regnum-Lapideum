@@ -36,6 +36,9 @@ public class ModBlockItemsId {
 
     public static final BlockItemId GALENA_ORE =
             create("galena_ore");
+    public static final BlockItemId DEEPSLATE_GALENA =
+            create("deepslate_galena_ore");
+
     public static final BlockItemId STIBNITE =
             create("stibnite");
 
@@ -150,5 +153,6 @@ public class ModBlockItemsId {
 
     public static final BlockItemId OPAL_BLOCK =
             create("opal_block");
+
 
 }

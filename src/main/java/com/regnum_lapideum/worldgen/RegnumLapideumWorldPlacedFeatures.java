@@ -44,7 +44,7 @@ public class RegnumLapideumWorldPlacedFeatures {
                 BiomeFilter.biome(),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(
-                        VerticalAnchor.absolute(-20), // RECUERDA QUE ESTE PRIMERO ES EL NIVEL MÁS BAJO
+                        VerticalAnchor.absolute(-50), // RECUERDA QUE ESTE PRIMERO ES EL NIVEL MÁS BAJO
                         VerticalAnchor.absolute(140)) // ESTE ES EL NIVEL MÁS ALT0
                 )
         );context.register(
@@ -60,7 +60,7 @@ public class RegnumLapideumWorldPlacedFeatures {
                 BiomeFilter.biome(),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(
-                        VerticalAnchor.absolute(20),
+                        VerticalAnchor.absolute(50),
                         VerticalAnchor.absolute(150))
                 )
         );context.register(BAUXITE_VEIN_PLACED_KEY,
@@ -85,6 +85,36 @@ public class RegnumLapideumWorldPlacedFeatures {
                 )
         );
 
+        List<PlacementModifier> galenaModifiers = List.of(
+                CountPlacement.of(3),
+                BiomeFilter.biome(),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(
+                        VerticalAnchor.absolute(0),
+                        VerticalAnchor.absolute(40))
+                )
+        );context.register(GALENA_PLACED,
+                new PlacedFeature(
+                        configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.GALENA_CONFIGURED),
+                        galenaModifiers
+                )
+        );
+        List<PlacementModifier> galenaDeepslateModifiers = List.of(
+                CountPlacement.of(5),
+                BiomeFilter.biome(),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(
+                        VerticalAnchor.absolute(-60),
+                        VerticalAnchor.absolute(4))
+                )
+        );context.register(DEEPSLATE_GALENA,
+                new PlacedFeature(
+                        configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.DEEPSLATE_GALENA_CONFIGURED),
+                        galenaDeepslateModifiers
+                )
+        );
+
+
         List<PlacementModifier> stibniteModifiers = List.of(
                 CountPlacement.of(20),
                 InSquarePlacement.spread(),
@@ -108,6 +138,16 @@ public class RegnumLapideumWorldPlacedFeatures {
                         stibniteModifiers
                 )
         );
+
+
+        List<PlacementModifier> opalGeodeModifiers = List.of(
+                CountPlacement.of(3), // más grande = más intentos
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(8))),
+                BiomeFilter.biome());
+        context.register(OPAL_GEODE, new PlacedFeature(
+                configuredFeatures.getOrThrow(RegnumLapideumWorldConfiguredFeatures.OPAL_GEODE_CONFIGURED_KEY),
+                opalGeodeModifiers));
 
         List<PlacementModifier> growinCrystalsModifiers = List.of(
             CountPlacement.of(200), // Más grande numero = más intentos de generarlo
@@ -281,6 +321,20 @@ public class RegnumLapideumWorldPlacedFeatures {
     public static final ResourceKey<PlacedFeature> STIBNITE_PLACED = ResourceKey.create(
             Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "stibnite_ore")
     );
+
+    public static final ResourceKey<PlacedFeature> GALENA_PLACED = ResourceKey.create(
+            Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "galena_ore_vein")
+    );
+    public static final ResourceKey<PlacedFeature> DEEPSLATE_GALENA = ResourceKey.create(
+            Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "deepslate_galena_ore_vein")
+    );
+
+    // =============================== ores arriba ===============================
+
+
+    public static final ResourceKey<PlacedFeature> OPAL_GEODE = ResourceKey.create(
+            Registries.PLACED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "opal_geode"));
 
     public static final ResourceKey<PlacedFeature> GROWIN_CRYSTALS_PLACED_KEY = ResourceKey.create(
             Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID

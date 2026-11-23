@@ -60,6 +60,7 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
         blockStateModelGenerator.createTrivialCube(ModBlocks.ROCK_SALT);
         blockStateModelGenerator.createTrivialCube(ModBlocks.SALT_BLOCK);
         blockStateModelGenerator.createTrivialCube(ModBlocks.GALENA_ORE);
+        blockStateModelGenerator.createTrivialCube(ModBlocks.DEEPSLATE_GALENA);
         blockStateModelGenerator.createTrivialCube(ModBlocks.BAUXITE);
         blockStateModelGenerator.createTrivialCube(ModBlocks.CHRYSOCOLLAORE);
 

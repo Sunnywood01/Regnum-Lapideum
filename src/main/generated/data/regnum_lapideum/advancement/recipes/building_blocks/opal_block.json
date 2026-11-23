@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_oak_button": {
+    "has_opal": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:oak_button"
+            "items": "regnum_lapideum:opal"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "regnum_lapideum:oak_door"
+        "recipe": "regnum_lapideum:opal_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_oak_button"
+      "has_opal"
     ]
   ],
   "rewards": {
     "recipes": [
-      "regnum_lapideum:oak_door"
+      "regnum_lapideum:opal_block"
     ]
   }
 }

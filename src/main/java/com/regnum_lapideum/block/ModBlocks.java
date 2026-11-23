@@ -116,10 +116,20 @@ public class ModBlocks {
             ModBlockItemsId.GALENA_ORE,
             Block::new,
             BlockBehaviour.Properties.of().
-                    sound(SoundType.DRIPSTONE_BLOCK).
+                    sound(SoundType.STONE).
                     requiresCorrectToolForDrops()
                     .strength(3.0f) // Hrd = 2 a 4
     );
+
+    public static final Block DEEPSLATE_GALENA = register(
+            ModBlockItemsId.DEEPSLATE_GALENA,
+            Block::new,
+            BlockBehaviour.Properties.of().
+                    sound(SoundType.DEEPSLATE).
+                    requiresCorrectToolForDrops()
+                    .strength(4.5f) // Hrd = 2 a 4
+    );
+
 
     public static final Block STIBNITE = register(
             ModBlockItemsId.STIBNITE,

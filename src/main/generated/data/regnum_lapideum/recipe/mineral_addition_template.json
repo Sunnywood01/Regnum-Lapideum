@@ -5,7 +5,7 @@
   "key": {
     "b": "minecraft:smooth_basalt",
     "m": "regnum_lapideum:mineral_addition_template",
-    "p": "regnum_lapideum:pyrite_crystal"
+    "p": "regnum_lapideum:mineral_shard"
   },
   "pattern": [
     "bmb",

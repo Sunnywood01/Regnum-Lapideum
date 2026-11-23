@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "regnum_lapideum:bore_rod"
+  ],
+  "result": {
+    "id": "regnum_lapideum:mineral_shard"
+  }
+}

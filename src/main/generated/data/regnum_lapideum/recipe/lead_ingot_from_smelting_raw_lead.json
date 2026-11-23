@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 240,
+  "experience": 0.8,
+  "group": "raw_lead_smelting",
+  "ingredient": "regnum_lapideum:raw_lead",
+  "result": {
+    "id": "regnum_lapideum:lead_ingot"
+  }
+}

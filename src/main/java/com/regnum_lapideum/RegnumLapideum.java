@@ -37,9 +37,7 @@ import org.slf4j.LoggerFactory;
 
 import static com.regnum_lapideum.item.ModItems.CUSTOM_CREATIVE_TAB;
 import static com.regnum_lapideum.item.ModItems.CUSTOM_CREATIVE_TAB_KEY;
-import static com.regnum_lapideum.potion.ModPotions.DIMINISH_POTION;
-import static com.regnum_lapideum.potion.ModPotions.DIMINISH_POTION_II;
-import static com.regnum_lapideum.potion.ModPotions.DENSITY_POTION;
+import static com.regnum_lapideum.potion.ModPotions.*;
 import static net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey;
 
 public class RegnumLapideum implements ModInitializer {
@@ -83,22 +81,22 @@ public class RegnumLapideum implements ModInitializer {
 		FabricPotionBrewingBuilder.BUILD.register(builder -> {
 			builder.addMix(
 					// Input potion.
-					DIMINISH_POTION,
+					Potions.THICK,
 					// Ingredient
-					Items.GLOWSTONE_DUST,
+					ModItems.TUNGSTEN,
 					// Output potion.
-					DIMINISH_POTION_II
+					DENSITY_POTION
 			);
 		});
 
 		FabricPotionBrewingBuilder.BUILD.register(builder -> {
 			builder.addMix(
 					// Input potion.
-					Potions.THICK,
+					Potions.AWKWARD,
 					// Ingredient
-					Items.GLOWSTONE_DUST,
+					ModItems.HALITE,
 					// Output potion.
-					DIMINISH_POTION_II
+					CONSERVATION_POTION
 			);
 		});
 
@@ -134,6 +132,18 @@ public class RegnumLapideum implements ModInitializer {
 				GenerationStep.Decoration.UNDERGROUND_DECORATION,
 				RegnumLapideumWorldPlacedFeatures.STIBNITE_PLACED
 		);
+		BiomeModifications.addFeature(
+				BiomeSelectors.foundInOverworld(),
+				GenerationStep.Decoration.UNDERGROUND_ORES,
+				RegnumLapideumWorldPlacedFeatures.GALENA_PLACED
+		);
+		BiomeModifications.addFeature(
+				BiomeSelectors.foundInOverworld(),
+				GenerationStep.Decoration.UNDERGROUND_ORES,
+				RegnumLapideumWorldPlacedFeatures.DEEPSLATE_GALENA
+		);
+
+
 
 		// todolo de silicatos: 1. el registro del SILI_CATO
 		// 2. el spawn en silicate cosa y

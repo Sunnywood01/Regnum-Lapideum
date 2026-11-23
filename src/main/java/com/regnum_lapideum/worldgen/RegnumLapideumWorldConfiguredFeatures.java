@@ -44,6 +44,16 @@ public class RegnumLapideumWorldConfiguredFeatures {
             Registries.CONFIGURED_FEATURE,
             Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "stibnite_ore")
     );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GALENA_CONFIGURED = ResourceKey.create(
+            Registries.CONFIGURED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "galena_ore")
+    );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> DEEPSLATE_GALENA_CONFIGURED = ResourceKey.create(
+            Registries.CONFIGURED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "deepslate_galena_ore")
+    );
+
+
 
 
 
@@ -98,6 +108,10 @@ public class RegnumLapideumWorldConfiguredFeatures {
             Registries.CONFIGURED_FEATURE,
             Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "half_rose_geode"));
 
+    public static final ResourceKey<ConfiguredFeature<?,?>> OPAL_GEODE_CONFIGURED_KEY = ResourceKey.create(
+            Registries.CONFIGURED_FEATURE,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "opal_geode"));
+
 
 
 
@@ -147,14 +161,31 @@ public class RegnumLapideumWorldConfiguredFeatures {
         List<OreConfiguration.TargetBlockState> bauxiteOreConfig = List.of(
                 OreConfiguration.target(new BlockMatchTest
                         (Blocks.RED_SAND), ModBlocks.BAUXITE.defaultBlockState()),
-                OreConfiguration.target(new TagMatchTest
-                        (BlockTags.TERRACOTTA), ModBlocks.BAUXITE.defaultBlockState()),
+                OreConfiguration.target(new BlockMatchTest
+                        (Blocks.DYED_TERRACOTTA.orange()), ModBlocks.BAUXITE.defaultBlockState()),
                 OreConfiguration.target(new BlockMatchTest
                         (Blocks.STONE), ModBlocks.BAUXITE.defaultBlockState())
         );context.register(BAUXITE_VEIN_CONFIGURED_KEY,
                 new ConfiguredFeature<>(
-                        Feature.ORE, new OreConfiguration(bauxiteOreConfig, 25)) // x is the MAX blocks per vein
+                        Feature.ORE, new OreConfiguration(bauxiteOreConfig, 20)) // x is the MAX blocks per vein
         );
+
+        List<OreConfiguration.TargetBlockState> galenaConfig = List.of(
+                OreConfiguration.target(new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES),
+                        ModBlocks.GALENA_ORE.defaultBlockState())
+        ); context.register(GALENA_CONFIGURED,
+                new ConfiguredFeature<>(
+                        Feature.ORE, new OreConfiguration(galenaConfig, 3))
+        );
+        List<OreConfiguration.TargetBlockState> galenaDeepslateConfig = List.of(
+                OreConfiguration.target(new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES),
+                        ModBlocks.DEEPSLATE_GALENA.defaultBlockState())
+        ); context.register(DEEPSLATE_GALENA_CONFIGURED,
+                new ConfiguredFeature<>(
+                        Feature.ORE, new OreConfiguration(galenaDeepslateConfig, 5))
+        );
+
+
 
 
 
@@ -171,6 +202,8 @@ public class RegnumLapideumWorldConfiguredFeatures {
         context.register(HALF_CITRINE_GEODE_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.HALF_CITRINE_GEODE, NoneFeatureConfiguration.INSTANCE));
         context.register(HALF_ROSE_GEODE_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.HALF_ROSE_GEODE, NoneFeatureConfiguration.INSTANCE));
         context.register(HORIZONTAL_SPIKES_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.HORIZONTAL_SPIKES, NoneFeatureConfiguration.INSTANCE));
+        context.register(OPAL_GEODE_CONFIGURED_KEY, new ConfiguredFeature<>(ModFeatures.OPAL_GEODE, NoneFeatureConfiguration.INSTANCE));
+
         List<OreConfiguration.TargetBlockState> citrineFormationConfig = List.of(OreConfiguration.target(new
                 BlockMatchTest(Blocks.DEEPSLATE), ModBlocks.CITRINE.defaultBlockState()),
                 OreConfiguration.target(new BlockMatchTest(Blocks.SMOOTH_BASALT),

@@ -47,6 +47,11 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.CINNABAR_POWDER), has(ModItems.CINNABAR_POWDER))
                         .save(output);
 
+                shapeless(RecipeCategory.MISC, ModItems.MINERAL_SHARD)
+                        .requires(ModItems.BORE_ROD)
+                        .unlockedBy(getHasName(ModItems.BORE_ROD), has(ModItems.BORE_ROD))
+                        .save(output);
+
                 // los patrones de Shaped de ahuevo ocupan los espacios de 3x3, si dejas una linea sin 3 espacios s rompe la madre
                 shaped(RecipeCategory.TOOLS, ModItems.PYRITE_GUN, 1)
                         .pattern("n  ")
@@ -79,9 +84,8 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .save(output);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CITRINE, 1)
-                        .pattern("cc ")
-                        .pattern("cc ")
-                        .pattern("   ")
+                        .pattern("cc")
+                        .pattern("cc")
 
                         .define('c', ModItems.CITRINE_SHARD)
 
@@ -90,9 +94,8 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.CITRINE_SHARD), has(ModItems.CITRINE_SHARD))
                         .save(output);
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROSE_QUARTZ, 1)
-                        .pattern("rr ")
-                        .pattern("rr ")
-                        .pattern("   ")
+                        .pattern("rr")
+                        .pattern("rr")
 
                         .define('r', ModItems.ROSE_SHARD)
 
@@ -100,6 +103,19 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         // - groups are shown in one slot in the recipe book
                         .unlockedBy(getHasName(ModItems.ROSE_SHARD), has(ModItems.ROSE_SHARD))
                         .save(output);
+
+                shaped(RecipeCategory.MISC, ModItems.ROSE_QUARTZ, 4)
+                        .pattern("rq")
+                        .pattern("qr")
+
+                        .define('r', ModItems.ROSE_SHARD)
+                        .define('q', Items.QUARTZ)
+
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
+                        .unlockedBy(getHasName(ModItems.ROSE_SHARD), has(Items.QUARTZ))
+                        .save(output);
+
 
 
                 // ====== CONSTRUCCIÓN AMATISTA ======
@@ -219,9 +235,8 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                 // termina lo de silciatos
 
                 shaped(RecipeCategory.MISC, Items.GUNPOWDER, 4)
-                        .pattern("sc ")
-                        .pattern("bb ")
-                        .pattern("   ")
+                        .pattern("sc")
+                        .pattern("bb")
 
                         .define('s', ModItems.SULPHUR_POWDER)
                         .define('c', Items.CHARCOAL)
@@ -233,9 +248,8 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .save(output);
 
                 shaped(RecipeCategory.TOOLS, ModItems.IRON_BALL, 4)
-                        .pattern("gn ")
-                        .pattern("ni ")
-                        .pattern("   ")
+                        .pattern("gn")
+                        .pattern("ni")
 
                         .define('i', Items.IRON_INGOT)
                         .define('n', Items.IRON_NUGGET)
@@ -253,7 +267,7 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .pattern("bbb")
 
                         .define('b', Blocks.SMOOTH_BASALT)
-                        .define('p', ModItems.PYRITE_CRYSTAL)
+                        .define('p', ModItems.MINERAL_SHARD)
                         .define('m', ModItems.MINERAL_ADDON_TEMPLATE)
 
 
@@ -262,7 +276,7 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.MINERAL_ADDON_TEMPLATE), has(ModItems.MINERAL_ADDON_TEMPLATE))
                         .save(output);
 
-                shaped(RecipeCategory.TOOLS, Blocks.SULFUR, 1)
+                shaped(RecipeCategory.BUILDING_BLOCKS, Blocks.SULFUR, 1)
                         .pattern("bbb")
                         .pattern("bbb")
                         .pattern("bbb")
@@ -274,9 +288,18 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.SULPHUR_POWDER), has(ModItems.SULPHUR_POWDER))
                         .save(output);
 
-                doorBuilder(Items.OAK_DOOR, Ingredient.of(Items.OAK_BUTTON)) // Using a helper method!
-                        .unlockedBy(getHasName(Items.OAK_BUTTON), has(Items.OAK_BUTTON))
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.OPAL_BLOCK, 4)
+                        .pattern("oo")
+                        .pattern("oo")
+
+                        .define('o', ModItems.OPAL)
+
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
+                        .unlockedBy(getHasName(ModItems.OPAL), has(ModItems.OPAL))
                         .save(output);
+
 
                 nineBlockStorageRecipes(RecipeCategory.BUILDING_BLOCKS, ModItems.HALITE,
                         RecipeCategory.BUILDING_BLOCKS, ModBlocks.SALT_BLOCK);
@@ -289,6 +312,15 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         0.5F,
                         150,
                         "bauxite_to_aluminum"
+                );
+                oreSmelting(
+                        List.of(ModItems.RAW_LEAD),
+                        RecipeCategory.TOOLS,
+                        CookingBookCategory.BLOCKS,
+                        ModItems.LEAD_INGOT,
+                        0.8F,
+                        240,
+                        "raw_lead_smelting"
                 );
             }
         };

@@ -11,4 +11,7 @@ public class ModBlockTags {
             Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "gold_ore_replaceable"));
     public static final TagKey<Block> buddings = TagKey.create(Registries.BLOCK,
             Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "buddings"));
+    public static final TagKey<Block> hammer_breakable = TagKey.create(Registries.BLOCK,
+            Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "hammer_breakable"));
+
 }

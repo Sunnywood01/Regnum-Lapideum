@@ -95,6 +95,12 @@ public class ModItems {
 
     public static final Item RAW_LEAD = register(ModItemsId.RAW_LEAD,
             Item::new, new Item.Properties());
+    public static final Item LEAD_INGOT = register(ModItemsId.LEAD_INGOT,
+            Item::new, new Item.Properties());
+
+    public static final Item MINERAL_SHARD = register(ModItemsId.MINERAL_SHARD,
+            Item::new, new Item.Properties());
+
 
 
 

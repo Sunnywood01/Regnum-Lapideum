@@ -6,9 +6,8 @@
     "r": "regnum_lapideum:rose_quartz_shard"
   },
   "pattern": [
-    "rr ",
-    "rr ",
-    "   "
+    "rr",
+    "rr"
   ],
   "result": {
     "id": "regnum_lapideum:rose_quartz"

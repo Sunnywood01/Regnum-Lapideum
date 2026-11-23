@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
 
 public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
     public RegnumLapideumBlockTagProvider(
@@ -60,6 +61,8 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
                 .add(ModBlockItemsId.CHRYSOCOLLAORE)
                 .add(ModBlockItemsId.BAUXITE)
                 .add(ModBlockItemsId.GALENA_ORE)
+                .add(ModBlockItemsId.DEEPSLATE_GALENA)
+
                 .add(ModBlockItemsId.STIBNITE)
                 .add(ModBlockItemsId.SALT_BLOCK);
 
@@ -77,5 +80,16 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
 
                 .add(ModBlockItemsId.BUDDING_ROSE)
                 .add(ModBlockItemsId.BUDDING_CITRINE);
+
+        builder(ModBlockTags.hammer_breakable)
+                .add(BlockItemIds.SULFUR)
+                .add(BlockItemIds.CINNABAR)
+                .add(BlockItemIds.AMETHYST_BLOCK)
+                .add(BlockItemIds.SMOOTH_BASALT)
+
+                .add(ModBlockItemsId.OPAL_BLOCK)
+                .add(ModBlockItemsId.CITRINE)
+                .add(ModBlockItemsId.ROSE_QUARTZ);
+
     }
 }

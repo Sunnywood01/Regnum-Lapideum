@@ -5,6 +5,8 @@ import com.regnum_lapideum.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -24,6 +26,7 @@ public class RegnumLapideumSpanishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.CITRINE_SHARD, "Fragmento de citrino");
 
         translationBuilder.add(ModItems.IRON_BALL, "Bola de hierro");
+        translationBuilder.add(Items.RAW_IRON, "Hematita bruta");
 
         translationBuilder.add(ModItems.HALITE, "Halita");
 
@@ -70,7 +73,11 @@ public class RegnumLapideumSpanishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModBlocks.CITRINE_CLUSTER, "Racimo de citrino");
         translationBuilder.add(ModBlocks.CITRINE, "Bloque de citrino");
 
+        translationBuilder.add(Blocks.DEEPSLATE_IRON_ORE, "Mena de hematita de pizarra profunda");
+
         translationBuilder.add(ModBlocks.GALENA_ORE, "Mena de galena");
+
+        translationBuilder.add(Blocks.IRON_ORE, "Mena de hematita");
 
         translationBuilder.add(ModBlocks.LARGE_CITRINE_BUD, "Brote grande de citrino");
         translationBuilder.add(ModBlocks.LARGE_ROSE_BUD, "Brote grande de cuarzo rosa");
@@ -80,6 +87,7 @@ public class RegnumLapideumSpanishLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ModBlocks.PYRITE_ORE, "Mena de pirita");
 
+        translationBuilder.add(Blocks.RAW_IRON_BLOCK, "Bloque de hematita bruta");
         translationBuilder.add(ModBlocks.ROCK_SALT, "Sal de roca");
         translationBuilder.add(ModBlocks.ROSE_QUARTZ_CLUSTER, "Racimo de cuarzo rosa");
         translationBuilder.add(ModBlocks.ROSE_QUARTZ, "Bloque de cuarzo rosa");

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "multi_bench",
+  "key": {
+    "q": "minecraft:quartz",
+    "r": "regnum_lapideum:rose_quartz_shard"
+  },
+  "pattern": [
+    "rq",
+    "qr"
+  ],
+  "result": {
+    "count": 4,
+    "id": "regnum_lapideum:rose_quartz_crystal"
+  }
+}

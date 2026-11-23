@@ -8,9 +8,8 @@
     "n": "minecraft:iron_nugget"
   },
   "pattern": [
-    "gn ",
-    "ni ",
-    "   "
+    "gn",
+    "ni"
   ],
   "result": {
     "count": 4,

@@ -7,9 +7,8 @@
     "s": "regnum_lapideum:sulfur_powder"
   },
   "pattern": [
-    "sc ",
-    "bb ",
-    "   "
+    "sc",
+    "bb"
   ],
   "result": {
     "count": 4,

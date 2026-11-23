@@ -138,7 +138,12 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
                         .add(LootItem.lootTableItem(ModItems.RAW_LEAD)
                                 .apply(SetItemCountFunction.setCount(new ConstantValue((1)))))))
         );
-
+        add(ModBlocks.DEEPSLATE_GALENA, LootTable.lootTable().withPool
+                (applyExplosionCondition(ModItems.RAW_LEAD, LootPool.lootPool()
+                        .setRolls(new ConstantValue((1.0F)))
+                        .add(LootItem.lootTableItem(ModItems.RAW_LEAD)
+                                .apply(SetItemCountFunction.setCount(new ConstantValue((1)))))))
+        );
 
     }
 

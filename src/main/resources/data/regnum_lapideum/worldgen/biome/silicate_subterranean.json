@@ -92,7 +92,9 @@
       "minecraft:disk_clay",
       "minecraft:disk_gravel"
     ],
-    [],
+    [
+      "regnum_lapideum:opal_geode"
+    ],
     [
       "minecraft:glow_lichen",
       "minecraft:patch_tall_grass_2",

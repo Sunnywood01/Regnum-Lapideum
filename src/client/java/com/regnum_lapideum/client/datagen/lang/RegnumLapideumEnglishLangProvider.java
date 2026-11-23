@@ -8,6 +8,7 @@ import com.regnum_lapideum.potion.ModPotions;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -73,6 +74,8 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModBlocks.CHRYSOCOLLAORE, "Chrysocolla Ore");
         translationBuilder.add(ModBlocks.CITRINE_CLUSTER, "Citrine Cluster");
         translationBuilder.add(ModBlocks.CITRINE, "Block of Citrine");
+
+        translationBuilder.add(Blocks.DEEPSLATE_IRON_ORE, "Mena de hematita de pizarra profunda");
 
         translationBuilder.add(ModBlocks.GALENA_ORE, "Galena Ore");
 

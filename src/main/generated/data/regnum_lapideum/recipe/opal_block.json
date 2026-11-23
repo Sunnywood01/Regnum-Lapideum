@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "multi_bench",
+  "key": {
+    "o": "regnum_lapideum:opal"
+  },
+  "pattern": [
+    "oo",
+    "oo"
+  ],
+  "result": {
+    "count": 4,
+    "id": "regnum_lapideum:opal_block"
+  }
+}
