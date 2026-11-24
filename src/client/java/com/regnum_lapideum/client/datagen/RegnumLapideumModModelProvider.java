@@ -172,6 +172,8 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
         );
 
         itemModelGenerator.generateFlatItem(ModItems.SILI_CATO_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.BORE_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
+
         itemModelGenerator.generateFlatItem(ModItems.MINERAL_ADDON_TEMPLATE, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(ModItems.BORE_ROD, ModelTemplates.FLAT_ITEM);

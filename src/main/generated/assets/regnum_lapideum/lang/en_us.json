@@ -1,4 +1,7 @@
 {
+  "block.minecraft.deepslate_iron_ore": "Deepslate Hematite Ore",
+  "block.minecraft.iron_ore": "Hematite Ore",
+  "block.minecraft.raw_iron_block": "Raw Hematite Block",
   "block.regnum_lapideum.bauxite": "Bauxite",
   "block.regnum_lapideum.budding_citrine": "Budding Citrine",
   "block.regnum_lapideum.budding_rose_quartz": "Budding Rose Quartz",
@@ -30,7 +33,9 @@
   "entity.regnum_lapideum.sili_cato": "Sili Cato",
   "item.minecraft.potion.effect.diminish": "Potion of Diminishing",
   "item.minecraft.potion.effect.diminish_ii": "Potion of Diminishing II",
+  "item.minecraft.raw_iron": "Raw Hematite",
   "item.regnum_lapideum.aluminum_ingot": "Aluminum Ingot",
+  "item.regnum_lapideum.bore_spawn_egg": "Bore Spawn Egg",
   "item.regnum_lapideum.chrysocolla": "Chrysocolla",
   "item.regnum_lapideum.cinnabar_powder": "Cinnabar Powder",
   "item.regnum_lapideum.citrine_shard": "Citrine Shard",

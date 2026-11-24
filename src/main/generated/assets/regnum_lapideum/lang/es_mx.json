@@ -1,4 +1,7 @@
 {
+  "block.minecraft.deepslate_iron_ore": "Mena de hematita de pizarra profunda",
+  "block.minecraft.iron_ore": "Mena de hematita",
+  "block.minecraft.raw_iron_block": "Bloque de hematita bruta",
   "block.regnum_lapideum.bauxite": "Bauxita",
   "block.regnum_lapideum.budding_citrine": "Citrino en crecimiento",
   "block.regnum_lapideum.budding_rose_quartz": "Cuarzo rosa en crecimiento",
@@ -23,6 +26,7 @@
   "effect.regnum_lapideum.diminishing_ii": "Disminución II",
   "item.minecraft.potion.effect.diminish": "Poción de disminución",
   "item.minecraft.potion.effect.diminish_ii": "Poción de disminución II",
+  "item.minecraft.raw_iron": "Hematita bruta",
   "item.regnum_lapideum.aluminum_ingot": "Lingote de aluminio",
   "item.regnum_lapideum.chrysocolla": "Crisocola",
   "item.regnum_lapideum.cinnabar_powder": "Polvo de cinabrio",

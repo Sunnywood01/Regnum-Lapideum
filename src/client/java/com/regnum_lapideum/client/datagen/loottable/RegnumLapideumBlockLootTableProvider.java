@@ -33,6 +33,7 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
         dropSelf(ModBlocks.MINI_GEODE);
         dropSelf(ModBlocks.MINI_GEODE_C);
         dropSelf(ModBlocks.MINI_GEODE_R);
+        dropSelf(ModBlocks.OPAL_BLOCK);
 
         // Make Chrysocolla Ore drop themselves with silk touch only
         dropWhenSilkTouch(ModBlocks.CHRYSOCOLLAORE);
@@ -48,7 +49,7 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
         dropWhenSilkTouch(ModBlocks.CITRINE_CLUSTER);
         dropWhenSilkTouch(ModBlocks.ROSE_QUARTZ_CLUSTER);
 
-        add(ModBlocks.ROCK_SALT, createOreDrop(ModBlocks.ROCK_SALT, ModItems.HALITE));
+
 
         add(ModBlocks.PYRITE_ORE, LootTable.lootTable().withPool
                 (applyExplosionCondition(ModItems.PYRITE_CRYSTAL, LootPool.lootPool()
@@ -132,18 +133,9 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
                                         new ConstantValue(4)))))))
         );
 
-        add(ModBlocks.GALENA_ORE, LootTable.lootTable().withPool
-                (applyExplosionCondition(ModItems.RAW_LEAD, LootPool.lootPool()
-                        .setRolls(new ConstantValue((1.0F)))
-                        .add(LootItem.lootTableItem(ModItems.RAW_LEAD)
-                                .apply(SetItemCountFunction.setCount(new ConstantValue((1)))))))
-        );
-        add(ModBlocks.DEEPSLATE_GALENA, LootTable.lootTable().withPool
-                (applyExplosionCondition(ModItems.RAW_LEAD, LootPool.lootPool()
-                        .setRolls(new ConstantValue((1.0F)))
-                        .add(LootItem.lootTableItem(ModItems.RAW_LEAD)
-                                .apply(SetItemCountFunction.setCount(new ConstantValue((1)))))))
-        );
+        add(ModBlocks.GALENA_ORE, createOreDrop(ModBlocks.DEEPSLATE_GALENA, ModItems.RAW_LEAD));
+        add(ModBlocks.DEEPSLATE_GALENA, createOreDrop(ModBlocks.DEEPSLATE_GALENA, ModItems.RAW_LEAD));
+
 
     }
 

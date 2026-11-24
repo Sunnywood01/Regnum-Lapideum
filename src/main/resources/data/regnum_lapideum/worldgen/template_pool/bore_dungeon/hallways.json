@@ -1,0 +1,23 @@
+{
+  "fallback": "regnum_lapideum:bore_dungeon/dead_ends",
+  "elements": [
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "regnum_lapideum:bore_dungeon/hallway1",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "regnum_lapideum:bore_dungeon/dead_end1",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

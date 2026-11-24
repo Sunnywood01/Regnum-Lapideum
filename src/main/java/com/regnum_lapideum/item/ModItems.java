@@ -101,6 +101,10 @@ public class ModItems {
     public static final Item MINERAL_SHARD = register(ModItemsId.MINERAL_SHARD,
             Item::new, new Item.Properties());
 
+    public static final Item BORE_SPAWN_EGG = register(
+            ModItemsId.BORE_SPAWN_EGG, SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntityTypes.BORE)
+    );
+
 
 
 
@@ -129,7 +133,7 @@ public class ModItems {
 		.title(Component.translatable("mineralsTab.regnum_lapideum"))
 		.displayItems((params, output) -> {
 
-            // RECUERDA ORDENAR LA LISTA
+                // RECUERDA ORDENAR LA LISTA
 
 
             // ====== MENAS Y MINERALES ======
@@ -143,6 +147,9 @@ public class ModItems {
             output.accept(ModBlocks.GALENA_ORE);
             output.accept(ModBlocks.STIBNITE);
             output.accept(ModBlocks.WOLFRAMITE);
+
+                    output.accept(ModItems.RAW_LEAD);
+                    output.accept(ModItems.LEAD_INGOT);
 
             // Sulfuros
             output.accept(ModBlocks.PYRITE_ORE);
@@ -251,8 +258,10 @@ public class ModItems {
             // ====== OBJETOS ESPECIALES ======
 
             output.accept(ModItems.BORE_ROD);
+                    output.accept(ModItems.MINERAL_SHARD);
             output.accept(ModItems.MINERAL_ADDON_TEMPLATE);
             output.accept(ModItems.SILI_CATO_SPAWN_EGG);
+            output.accept(ModItems.BORE_SPAWN_EGG);
 
 
 

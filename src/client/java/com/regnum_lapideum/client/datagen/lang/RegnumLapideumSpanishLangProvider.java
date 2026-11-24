@@ -26,7 +26,6 @@ public class RegnumLapideumSpanishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.CITRINE_SHARD, "Fragmento de citrino");
 
         translationBuilder.add(ModItems.IRON_BALL, "Bola de hierro");
-        translationBuilder.add(Items.RAW_IRON, "Hematita bruta");
 
         translationBuilder.add(ModItems.HALITE, "Halita");
 
@@ -35,6 +34,7 @@ public class RegnumLapideumSpanishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.PYRITE_CRYSTAL, "Cristal de pirita");
         translationBuilder.add(ModItems.PYRITE_GUN, "Pistola de chispa de pirita");
 
+        translationBuilder.add(Items.RAW_IRON, "Hematita bruta");
         translationBuilder.add(ModItems.ROCK_HAMMER, "Martillo de roca");
         translationBuilder.add(ModItems.ROSE_SHARD, "Fragmento de cuarzo rosa");
 

@@ -15,7 +15,7 @@ public class ModSounds {
     public static final SoundEvent SILICATO_HURT = register("entity.sili_cato.hurt");
     public static final SoundEvent SILICATO_DEATH = register("entity.sili_cato.death");
 
-    public static final SoundEvent BORE_HURT = register("entity.bore.borehurt");
+    public static final SoundEvent BORE_HURT = register("entity.bore.hurt");
 
     // los ids de mod
     private static SoundEvent register(String name) {

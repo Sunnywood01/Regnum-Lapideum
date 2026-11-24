@@ -8,6 +8,7 @@ import com.regnum_lapideum.potion.ModPotions;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.concurrent.CompletableFuture;
@@ -25,6 +26,8 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ModItems.ALUMINUM_INGOT, "Aluminum Ingot");
 
+        translationBuilder.add(ModItems.BORE_SPAWN_EGG, "Bore Spawn Egg");
+
         translationBuilder.add(ModItems.CHRYSOCOLLA, "Chrysocolla");
         translationBuilder.add(ModItems.CINNABAR_POWDER, "Cinnabar Powder");
         translationBuilder.add(ModItems.CITRINE_SHARD, "Citrine Shard");
@@ -38,6 +41,8 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.PYRITE_CRYSTAL, "Pyrite Crystal");
         translationBuilder.add(ModItems.PYRITE_GUN, "Pyrite Wheel-Lock");
 
+
+        translationBuilder.add(Items.RAW_IRON, "Raw Hematite");
         translationBuilder.add(ModItems.ROCK_HAMMER, "Rock Hammer");
         translationBuilder.add(ModItems.ROSE_SHARD, "Rose Quartz Shard");
 
@@ -75,9 +80,11 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModBlocks.CITRINE_CLUSTER, "Citrine Cluster");
         translationBuilder.add(ModBlocks.CITRINE, "Block of Citrine");
 
-        translationBuilder.add(Blocks.DEEPSLATE_IRON_ORE, "Mena de hematita de pizarra profunda");
+        translationBuilder.add(Blocks.DEEPSLATE_IRON_ORE, "Deepslate Hematite Ore");
 
         translationBuilder.add(ModBlocks.GALENA_ORE, "Galena Ore");
+
+        translationBuilder.add(Blocks.IRON_ORE, "Hematite Ore");
 
         translationBuilder.add(ModBlocks.LARGE_CITRINE_BUD, "Large Citrine Bud");
         translationBuilder.add(ModBlocks.LARGE_ROSE_BUD, "Large Rose Bud");
@@ -90,6 +97,7 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ModBlocks.PYRITE_ORE, "Pyrite Ore");
 
+        translationBuilder.add(Blocks.RAW_IRON_BLOCK, "Raw Hematite Block");
         translationBuilder.add(ModBlocks.ROCK_SALT, "Rock Salt");
         translationBuilder.add(ModBlocks.ROSE_QUARTZ_CLUSTER, "Rose Quartz Cluster");
         translationBuilder.add(ModBlocks.ROSE_QUARTZ, "Block of Rose Quartz");

@@ -100,6 +100,17 @@ public class RegnumLapideum implements ModInitializer {
 			);
 		});
 
+		FabricPotionBrewingBuilder.BUILD.register(builder -> {
+			builder.addMix(
+					// Input potion.
+					Potions.AWKWARD,
+					// Ingredient
+					ModItems.MINERAL_SHARD,
+					// Output potion.
+					BURROWING_POTION
+			);
+		});
+
 		// Spawns everywhere in the overworld
 		BiomeModifications.addFeature(
 				BiomeSelectors.tag(BiomeTags.IS_MOUNTAIN)

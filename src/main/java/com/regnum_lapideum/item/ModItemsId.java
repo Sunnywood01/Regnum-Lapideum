@@ -51,4 +51,6 @@ public class ModItemsId {
 
     public static final ResourceKey<Item> MINERAL_SHARD = create("mineral_shard");
 
+    public static final ResourceKey<Item> BORE_SPAWN_EGG = create("bore_spawn_egg");
+
 }
