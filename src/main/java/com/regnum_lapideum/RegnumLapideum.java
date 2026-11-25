@@ -83,7 +83,7 @@ public class RegnumLapideum implements ModInitializer {
 					// Input potion.
 					Potions.THICK,
 					// Ingredient
-					ModItems.TUNGSTEN,
+					ModItems.LEAD_INGOT,
 					// Output potion.
 					DENSITY_POTION
 			);

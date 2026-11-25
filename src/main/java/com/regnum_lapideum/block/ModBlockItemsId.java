@@ -49,7 +49,7 @@ public class ModBlockItemsId {
             create("halite_block");
 
     // metales q aun no sé donde clasificar
-    public static final BlockItemId  WOLFRAMITE = create("wolframite");
+//    public static final BlockItemId  WOLFRAMITE = create("wolframite");
 
     // silicatos
     public static final BlockItemId CITRINE =

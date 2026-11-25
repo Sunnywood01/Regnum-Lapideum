@@ -84,8 +84,8 @@ public class ModItems {
     public static final Item ALUMINUM_INGOT = register(ModItemsId.ALUMINUM_INGOT,
             Item::new, new Item.Properties());
 
-    public static final Item TUNGSTEN = register(ModItemsId.TUNGSTEN,
-            Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
+//    public static final Item TUNGSTEN = register(ModItemsId.TUNGSTEN,
+//            Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 
     public static final Item BORE_ROD = register(ModItemsId.BORE_ROD,
             Item::new, new Item.Properties());
@@ -208,7 +208,7 @@ public class ModItems {
             // ====== METALES Y MATERIALES REFINADOS ======
 
             output.accept(ModItems.ALUMINUM_INGOT);
-            output.accept(ModItems.TUNGSTEN);
+//            output.accept(ModItems.TUNGSTEN);
 
             // ====== CONSTRUCCIÓN: PILARES ======
 

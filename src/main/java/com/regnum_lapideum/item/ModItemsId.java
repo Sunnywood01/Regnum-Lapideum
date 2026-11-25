@@ -39,7 +39,7 @@ public class ModItemsId {
     public static final ResourceKey<Item> MINERAL_ADDON_TEMPLATE = create("mineral_addition_template");
 
     public static final ResourceKey<Item> ALUMINUM_INGOT = create("aluminum_ingot");
-    public static final ResourceKey<Item> TUNGSTEN = create("tungsten");
+//    public static final ResourceKey<Item> TUNGSTEN = create("tungsten");
 
     public static final ResourceKey<Item> BORE_ROD = create("bore_rod");
 
