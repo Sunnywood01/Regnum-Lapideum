@@ -106,9 +106,6 @@ public class ModItems {
     );
 
 
-
-
-
     // ================= TERMINA REGISTRO DE ITEMS ======================
 
 
@@ -118,156 +115,155 @@ public class ModItems {
         // (lo cambié a natural blocks)
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(creativeTab -> {
-            creativeTab.accept(ModItems.SILI_CATO_SPAWN_EGG);});
+            creativeTab.accept(ModItems.SILI_CATO_SPAWN_EGG);
+        });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).
-                register((creativeTab)->creativeTab.accept(ModItems.CHRYSOCOLLA));
+                register((creativeTab) -> creativeTab.accept(ModItems.CHRYSOCOLLA));
     }
+
     public static final ResourceKey<CreativeModeTab> CUSTOM_CREATIVE_TAB_KEY = ResourceKey.create(
-		BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "minerals_tab"));
+            BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.fromNamespaceAndPath(RegnumLapideum.MOD_ID, "minerals_tab"));
     // nombre de la tab en el inventario de creativo
 
     // =================== AQUI AÑADES OBJETOS A LA TAB, RECUERDALO =================================
     public static final CreativeModeTab CUSTOM_CREATIVE_TAB = FabricCreativeModeTab.builder()
-		.icon(() -> new ItemStack(ModItems.PYRITE_CRYSTAL))
-		.title(Component.translatable("mineralsTab.regnum_lapideum"))
-		.displayItems((params, output) -> {
-
-                // RECUERDA ORDENAR LA LISTA
+            .icon(() -> new ItemStack(ModItems.PYRITE_CRYSTAL))
+            .title(Component.translatable("mineralsTab.regnum_lapideum")).displayItems((params, output) -> {
+                        // RECUERDA ORDENAR LA LISTA
 
 
-            // ====== MENAS Y MINERALES ======
+                        // ====== MENAS Y MINERALES ======
 
-            // Cobre y minerales metálicos
-            output.accept(ModBlocks.CHRYSOCOLLAORE);
-            output.accept(ModItems.CHRYSOCOLLA);
+                        // Cobre y minerales metálicos
+                        output.accept(ModBlocks.CHRYSOCOLLAORE);
+                        output.accept(ModItems.CHRYSOCOLLA);
 
-            output.accept(ModBlocks.BAUXITE);
+                        output.accept(ModBlocks.BAUXITE);
 
-            output.accept(ModBlocks.GALENA_ORE);
-            output.accept(ModBlocks.STIBNITE);
-            output.accept(ModBlocks.WOLFRAMITE);
+                        output.accept(ModBlocks.GALENA_ORE);
+                        output.accept(ModBlocks.STIBNITE);
+                        output.accept(ModBlocks.WOLFRAMITE);
 
-                    output.accept(ModItems.RAW_LEAD);
-                    output.accept(ModItems.LEAD_INGOT);
+                        output.accept(ModItems.RAW_LEAD);
+                        output.accept(ModItems.LEAD_INGOT);
 
-            // Sulfuros
-            output.accept(ModBlocks.PYRITE_ORE);
-            output.accept(ModBlocks.SULFUR_PYRITE_ORE);
+                        // Sulfuros
+                        output.accept(ModBlocks.PYRITE_ORE);
+                        output.accept(ModBlocks.SULFUR_PYRITE_ORE);
 
-            // ====== SALES ======
+                        // ====== SALES ======
 
-            output.accept(ModBlocks.ROCK_SALT);
-            output.accept(ModBlocks.SALT_BLOCK);
-            output.accept(ModItems.HALITE);
+                        output.accept(ModBlocks.ROCK_SALT);
+                        output.accept(ModBlocks.SALT_BLOCK);
+                        output.accept(ModItems.HALITE);
 
 
-            // ====== CRISTALES Y GEODAS ======
+                        // ====== CRISTALES Y GEODAS ======
 
-            output.accept(Blocks.AMETHYST_BLOCK);
-            output.accept(Blocks.BUDDING_AMETHYST);
-            output.accept(Blocks.SMALL_AMETHYST_BUD);
-            output.accept(Blocks.MEDIUM_AMETHYST_BUD);
-            output.accept(Blocks.LARGE_AMETHYST_BUD);
-            output.accept(Blocks.AMETHYST_CLUSTER);
+                        output.accept(Blocks.AMETHYST_BLOCK);
+                        output.accept(Blocks.BUDDING_AMETHYST);
+                        output.accept(Blocks.SMALL_AMETHYST_BUD);
+                        output.accept(Blocks.MEDIUM_AMETHYST_BUD);
+                        output.accept(Blocks.LARGE_AMETHYST_BUD);
+                        output.accept(Blocks.AMETHYST_CLUSTER);
 
-            // Citrino
-            output.accept(ModBlocks.CITRINE);
-            output.accept(ModBlocks.BUDDING_CITRINE);
-            output.accept(ModBlocks.SMALL_CITRINE_BUD);
-            output.accept(ModBlocks.MEDIUM_CITRINE_BUD);
-            output.accept(ModBlocks.LARGE_CITRINE_BUD);
-            output.accept(ModBlocks.CITRINE_CLUSTER);
+                        // Citrino
+                        output.accept(ModBlocks.CITRINE);
+                        output.accept(ModBlocks.BUDDING_CITRINE);
+                        output.accept(ModBlocks.SMALL_CITRINE_BUD);
+                        output.accept(ModBlocks.MEDIUM_CITRINE_BUD);
+                        output.accept(ModBlocks.LARGE_CITRINE_BUD);
+                        output.accept(ModBlocks.CITRINE_CLUSTER);
 
-            // Cuarzo rosa
-            output.accept(ModBlocks.ROSE_QUARTZ);
-            output.accept(ModBlocks.BUDDING_ROSE);
-            output.accept(ModBlocks.SMALL_ROSE_BUD);
-            output.accept(ModBlocks.MEDIUM_ROSE_BUD);
-            output.accept(ModBlocks.LARGE_ROSE_BUD);
-            output.accept(ModBlocks.ROSE_QUARTZ_CLUSTER);
+                        // Cuarzo rosa
+                        output.accept(ModBlocks.ROSE_QUARTZ);
+                        output.accept(ModBlocks.BUDDING_ROSE);
+                        output.accept(ModBlocks.SMALL_ROSE_BUD);
+                        output.accept(ModBlocks.MEDIUM_ROSE_BUD);
+                        output.accept(ModBlocks.LARGE_ROSE_BUD);
+                        output.accept(ModBlocks.ROSE_QUARTZ_CLUSTER);
 
-            // Geodas
-            output.accept(ModBlocks.MINI_GEODE);
-            output.accept(ModBlocks.MINI_GEODE_C);
-            output.accept(ModBlocks.MINI_GEODE_R);
+                        // Geodas
+                        output.accept(ModBlocks.MINI_GEODE);
+                        output.accept(ModBlocks.MINI_GEODE_C);
+                        output.accept(ModBlocks.MINI_GEODE_R);
 
-            // ====== CRISTALES, FRAGMENTOS Y POLVOS ======
+                        // ====== CRISTALES, FRAGMENTOS Y POLVOS ======
 
-            output.accept(Items.AMETHYST_SHARD);
-            output.accept(ModItems.CITRINE_SHARD);
-            output.accept(ModItems.ROSE_SHARD);
-            output.accept(ModItems.ROSE_QUARTZ);
-            output.accept(ModItems.OPAL);
-            output.accept(ModItems.PYRITE_CRYSTAL);
-            output.accept(ModItems.SULPHUR_CRYSTAL);
+                        output.accept(Items.AMETHYST_SHARD);
+                        output.accept(ModItems.CITRINE_SHARD);
+                        output.accept(ModItems.ROSE_SHARD);
+                        output.accept(ModItems.ROSE_QUARTZ);
+                        output.accept(ModItems.OPAL);
+                        output.accept(ModItems.PYRITE_CRYSTAL);
+                        output.accept(ModItems.SULPHUR_CRYSTAL);
 
-            output.accept(ModItems.SULPHUR_POWDER);
-            output.accept(ModItems.CINNABAR_POWDER);
+                        output.accept(ModItems.SULPHUR_POWDER);
+                        output.accept(ModItems.CINNABAR_POWDER);
 
-            // ====== METALES Y MATERIALES REFINADOS ======
+                        // ====== METALES Y MATERIALES REFINADOS ======
 
-            output.accept(ModItems.ALUMINUM_INGOT);
+                        output.accept(ModItems.ALUMINUM_INGOT);
 //            output.accept(ModItems.TUNGSTEN);
 
-            // ====== CONSTRUCCIÓN: PILARES ======
+                        // ====== CONSTRUCCIÓN: PILARES ======
 
-            output.accept(ModBlocks.AMETHYST_PILLAR);
-            output.accept(ModBlocks.CITRINE_PILLAR);
-            output.accept(ModBlocks.ROSE_QUARTZ_PILLAR);
+                        output.accept(ModBlocks.AMETHYST_PILLAR);
+                        output.accept(ModBlocks.CITRINE_PILLAR);
+                        output.accept(ModBlocks.ROSE_QUARTZ_PILLAR);
 
-            // ====== CONSTRUCCIÓN: LADRILLOS =====
-            // Amatista
-            output.accept(ModBlocks.AMETHYST_BRICKS);
-            output.accept(ModBlocks.CHISELED_AMETHYST_BRICKS);
-            output.accept(ModBlocks.AMETHYST_BRICKS_STAIRS);
-            output.accept(ModBlocks.AMETHYST_BRICKS_SLAB);
+                        // ====== CONSTRUCCIÓN: LADRILLOS =====
+                        // Amatista
+                        output.accept(ModBlocks.AMETHYST_BRICKS);
+                        output.accept(ModBlocks.CHISELED_AMETHYST_BRICKS);
+                        output.accept(ModBlocks.AMETHYST_BRICKS_STAIRS);
+                        output.accept(ModBlocks.AMETHYST_BRICKS_SLAB);
 
-            // Citrino
-            output.accept(ModBlocks.CITRINE_BRICKS);
-            output.accept(ModBlocks.CHISELED_CITRINE_BRICKS);
-            output.accept(ModBlocks.CITRINE_BRICKS_STAIRS);
-            output.accept(ModBlocks.CITRINE_BRICKS_SLAB);
+                        // Citrino
+                        output.accept(ModBlocks.CITRINE_BRICKS);
+                        output.accept(ModBlocks.CHISELED_CITRINE_BRICKS);
+                        output.accept(ModBlocks.CITRINE_BRICKS_STAIRS);
+                        output.accept(ModBlocks.CITRINE_BRICKS_SLAB);
 
-            // Cuarzo rosa
-            output.accept(ModBlocks.ROSE_QUARTZ_BRICKS);
-            output.accept(ModBlocks.CHISELED_ROSE_BRICKS);
-            output.accept(ModBlocks.ROSE_QUARTZ_BRICKS_STAIRS);
-            output.accept(ModBlocks.ROSE_QUARTZ_BRICKS_SLAB);
+                        // Cuarzo rosa
+                        output.accept(ModBlocks.ROSE_QUARTZ_BRICKS);
+                        output.accept(ModBlocks.CHISELED_ROSE_BRICKS);
+                        output.accept(ModBlocks.ROSE_QUARTZ_BRICKS_STAIRS);
+                        output.accept(ModBlocks.ROSE_QUARTZ_BRICKS_SLAB);
 
-            // ====== CONSTRUCCIÓN: CUARZO ROSA ======
+                        // ====== CONSTRUCCIÓN: CUARZO ROSA ======
 
-             output.accept(ModBlocks.ROSE_QUARTZ_BLOCK);
-            output.accept(ModBlocks.ROSE_QUARTZ_BLOCK_STAIRS);
-            output.accept(ModBlocks.ROSE_QUARTZ_BLOCK_SLAB);
+                        output.accept(ModBlocks.ROSE_QUARTZ_BLOCK);
+                        output.accept(ModBlocks.ROSE_QUARTZ_BLOCK_STAIRS);
+                        output.accept(ModBlocks.ROSE_QUARTZ_BLOCK_SLAB);
 
-            output.accept(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK);
-            output.accept(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS);
-            output.accept(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB);
+                        output.accept(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK);
+                        output.accept(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS);
+                        output.accept(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB);
 
-            output.accept(ModBlocks.R_QUARTZ_PILLAR);
-            output.accept(ModBlocks.R_QUARTZ_BRICKS);
-            output.accept(ModBlocks.CHISELED_ROSE_QUARTZ_BLOCK);
+                        output.accept(ModBlocks.R_QUARTZ_PILLAR);
+                        output.accept(ModBlocks.R_QUARTZ_BRICKS);
+                        output.accept(ModBlocks.CHISELED_ROSE_QUARTZ_BLOCK);
 
-            // ====== HERRAMIENTAS Y ARMAS ======
+                        // ====== HERRAMIENTAS Y ARMAS ======
 
-            output.accept(ModItems.ROCK_HAMMER);
-            output.accept(ModItems.PYRITE_GUN);
-            output.accept(ModItems.IRON_BALL);
+                        output.accept(ModItems.ROCK_HAMMER);
+                        output.accept(ModItems.PYRITE_GUN);
+                        output.accept(ModItems.IRON_BALL);
 
-            // ====== OBJETOS ESPECIALES ======
+                        // ====== OBJETOS ESPECIALES ======
 
-            output.accept(ModItems.BORE_ROD);
-                    output.accept(ModItems.MINERAL_SHARD);
-            output.accept(ModItems.MINERAL_ADDON_TEMPLATE);
-            output.accept(ModItems.SILI_CATO_SPAWN_EGG);
-            output.accept(ModItems.BORE_SPAWN_EGG);
+                        output.accept(ModItems.BORE_ROD);
+                        output.accept(ModItems.MINERAL_SHARD);
+                        output.accept(ModItems.MINERAL_ADDON_TEMPLATE);
+                        output.accept(ModItems.SILI_CATO_SPAWN_EGG);
+                        output.accept(ModItems.BORE_SPAWN_EGG);
 
 
+                        // output.accept(ModBlocks.);
+                    }
 
-                    // output.accept(ModBlocks.);
-		}
-
-        )
+            )
             .build(); // contruir wazzaaaaaaa
 }

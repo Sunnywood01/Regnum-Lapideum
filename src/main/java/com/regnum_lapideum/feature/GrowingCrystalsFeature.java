@@ -76,7 +76,7 @@ public class GrowingCrystalsFeature extends Feature<NoneFeatureConfiguration>
                 // otra config para hacer q el cristal siempre vea hacia el "aire2 d la cueva
                 crystalState = crystalState.setValue(BlockStateProperties.FACING, direction);
 
-                if (!crystalState.canSurvive(world, pos)){continue;}
+                if (!crystalState.canSurvive(world, crytalPos)){continue;}
                 if (world.setBlock(crytalPos,crystalState, Block.UPDATE_CLIENTS)){placed++;}
 
             }

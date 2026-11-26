@@ -1,5 +1,6 @@
 package com.regnum_lapideum.client.datagen.loottable;
 
+import com.regnum_lapideum.block.ModBlockItemsId;
 import com.regnum_lapideum.block.ModBlocks;
 import com.regnum_lapideum.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -34,6 +35,41 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
         dropSelf(ModBlocks.MINI_GEODE_C);
         dropSelf(ModBlocks.MINI_GEODE_R);
         dropSelf(ModBlocks.OPAL_BLOCK);
+
+        dropSelf(ModBlocks.AMETHYST_PILLAR);
+        dropSelf(ModBlocks.CITRINE_PILLAR);
+        dropSelf(ModBlocks.ROSE_QUARTZ_PILLAR);
+        dropSelf(ModBlocks.R_QUARTZ_PILLAR);
+
+        dropSelf(ModBlocks.AMETHYST_BRICKS);
+        dropSelf(ModBlocks.AMETHYST_BRICKS_STAIRS);
+        add(ModBlocks.AMETHYST_BRICKS_SLAB, createSlabItemTable(ModBlocks.AMETHYST_BRICKS_SLAB));
+
+        dropSelf(ModBlocks.CITRINE_BRICKS);
+        dropSelf(ModBlocks.CITRINE_BRICKS_STAIRS);
+        add(ModBlocks.CITRINE_BRICKS_SLAB, createSlabItemTable(ModBlocks.CITRINE_BRICKS_SLAB));
+
+        dropSelf(ModBlocks.ROSE_QUARTZ_BRICKS);
+        dropSelf(ModBlocks.ROSE_QUARTZ_BRICKS_STAIRS);
+        add(ModBlocks.ROSE_QUARTZ_BRICKS_SLAB, createSlabItemTable(ModBlocks.ROSE_QUARTZ_BRICKS_SLAB));
+
+        dropSelf(ModBlocks.CHISELED_AMETHYST_BRICKS);
+        dropSelf(ModBlocks.CHISELED_CITRINE_BRICKS);
+        dropSelf(ModBlocks.CHISELED_ROSE_BRICKS);
+
+        dropSelf(ModBlocks.ROSE_QUARTZ_BLOCK);
+        dropSelf(ModBlocks.ROSE_QUARTZ_BLOCK_STAIRS);
+        dropSelf(ModBlocks.ROSE_QUARTZ_BLOCK_SLAB);
+
+        dropSelf(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK);
+        dropSelf(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS);
+        dropSelf(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB);
+
+        dropSelf(ModBlocks.CHISELED_ROSE_QUARTZ_BLOCK);
+
+
+
+
 
         // Make Chrysocolla Ore drop themselves with silk touch only
         dropWhenSilkTouch(ModBlocks.CHRYSOCOLLAORE);

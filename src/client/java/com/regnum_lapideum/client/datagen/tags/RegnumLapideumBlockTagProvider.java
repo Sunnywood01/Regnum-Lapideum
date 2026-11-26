@@ -29,6 +29,8 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
 
                 .add(ModBlockItemsId.BAUXITE)
                 .add(ModBlockItemsId.GALENA_ORE)
+                .add(ModBlockItemsId.DEEPSLATE_GALENA)
+
                 .add(ModBlockItemsId.ROCK_SALT)
                 .add(ModBlockItemsId.STIBNITE)
                 .add(ModBlockItemsId.SALT_BLOCK)
@@ -45,7 +47,42 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
                 .add(ModBlockItemsId.BUDDING_ROSE)
                 .add(ModBlockItemsId.SMALL_ROSE_BUD)
                 .add(ModBlockItemsId.MEDIUM_ROSE_BUD)
-                .add(ModBlockItemsId.LARGE_ROSE_BUD);
+                .add(ModBlockItemsId.LARGE_ROSE_BUD)
+
+
+                // bloques de construccion
+                .add(ModBlockItemsId.AMETHYST_PILLAR)
+                .add(ModBlockItemsId.CITRINE_PILLAR)
+                .add(ModBlockItemsId.ROSE_QUARTZ_PILLAR)
+                .add(ModBlockItemsId.R_QUARTZ_PILLAR)
+
+                .add(ModBlockItemsId.AMETHYST_BRICKS)
+                .add(ModBlockItemsId.AMETHYST_BRICKS_SLAB)
+                .add(ModBlockItemsId.AMETHYST_BRICKS_STAIRS)
+
+                .add(ModBlockItemsId.CITRINE_BRICKS)
+                .add(ModBlockItemsId.CITRINE_BRICKS_SLAB)
+                .add(ModBlockItemsId.CITRINE_BRICKS_STAIRS)
+
+                .add(ModBlockItemsId.ROSE_QUARTZ_BRICKS)
+                .add(ModBlockItemsId.ROSE_QUARTZ_BRICKS_SLAB)
+                .add(ModBlockItemsId.ROSE_QUARTZ_BRICKS_STAIRS)
+
+                .add(ModBlockItemsId.CHISELED_AMETHYST_BRICKS)
+                .add(ModBlockItemsId.CHISELED_CITRINE_BRICKS)
+                .add(ModBlockItemsId.CHISELED_ROSE_BRICKS)
+
+                .add(ModBlockItemsId.ROSE_QUARTZ_BLOCK)
+                .add(ModBlockItemsId.ROSE_QUARTZ_BLOCK_STAIRS)
+                .add(ModBlockItemsId.ROSE_QUARTZ_BLOCK_SLAB)
+
+                .add(ModBlockItemsId.SMOOTH_ROSE_QUARTZ_BLOCK)
+                .add(ModBlockItemsId.SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS)
+                .add(ModBlockItemsId.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB)
+
+                .add(ModBlockItemsId.CHISELED_ROSE_QUARTZ_BLOCK)
+
+                .add(ModBlockItemsId.OPAL_BLOCK);
 
         // Usa escala de Mohs
         // Wood = 2 a 3
@@ -55,12 +92,11 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
         // Iron = 5 a 7 (Como si fuera Steel)
         // Diamond = 10
         builder(BlockTags.NEEDS_STONE_TOOL) // cualquiero cosa mayor que 1 pero menor que 3
-                .add(ModBlockItemsId.ROCK_SALT);
+                .add(ModBlockItemsId.ROCK_SALT)
 
-        builder(BlockTags.NEEDS_STONE_TOOL) // Cualquier cosa mayor que 4 pero menor que 6
+                // Cualquier cosa mayor que 4 pero menor que 6
                 .add(ModBlockItemsId.CHRYSOCOLLAORE)
                 .add(ModBlockItemsId.BAUXITE)
-                .add(ModBlockItemsId.GALENA_ORE)
                 .add(ModBlockItemsId.DEEPSLATE_GALENA)
 
                 .add(ModBlockItemsId.STIBNITE)
@@ -68,7 +104,8 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
 
         builder(BlockTags.NEEDS_IRON_TOOL) // Cualquier cosa mayor que 5 pero menor que 8
                 .add(ModBlockItemsId.PYRITE_ORE)
-                .add(ModBlockItemsId.SULFUR_PYRITE_ORE);
+                .add(ModBlockItemsId.SULFUR_PYRITE_ORE)
+                .add(ModBlockItemsId.OPAL_BLOCK);
 
 
         builder(ModBlockTags.gold_ore_replaceable)

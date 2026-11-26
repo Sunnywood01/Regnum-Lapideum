@@ -284,15 +284,15 @@ public class ModBlocks {
     );
     // =============== parte de luego ======================
 
-    public static final Block WOLFRAMITE = register(
-            ModBlockItemsId.WOLFRAMITE,
-            Block::new,
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
-                    .sound(SoundType.LANTERN)
-                    .requiresCorrectToolForDrops()
-                    .strength(3f)
-    );
+//    public static final Block WOLFRAMITE = register(
+//            ModBlockItemsId.WOLFRAMITE,
+//            Block::new,
+//            BlockBehaviour.Properties.of()
+//                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+//                    .sound(SoundType.LANTERN)
+//                    .requiresCorrectToolForDrops()
+//                    .strength(3f)
+//    );
 
     public static final Block MINI_GEODE = register(
             ModBlockItemsId.MINI_GEODE,
@@ -360,7 +360,7 @@ public class ModBlocks {
             ModBlockItemsId.AMETHYST_BRICKS_STAIRS,
             settings -> new StairBlock(AMETHYST_BRICKS.defaultBlockState(), settings), BlockBehaviour.Properties.of()
     .sound(SoundType.AMETHYST
-    ));
+    ).strength(1.5F, 1.5F));
 
     public static final Block AMETHYST_BRICKS_SLAB = register(
             ModBlockItemsId.AMETHYST_BRICKS_SLAB,

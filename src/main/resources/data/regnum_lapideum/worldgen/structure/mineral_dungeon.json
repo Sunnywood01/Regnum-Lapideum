@@ -1,6 +1,6 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "#regnum_lapideum:has_structure/miner_camp",
+  "biomes": "#regnum_lapideum:has_structure/mineral_dungeon",
   "step": "underground_structures",
   "terrain_adaptation": "encapsulate",
   "start_pool": "regnum_lapideum:bore_dungeon/start_pool",
