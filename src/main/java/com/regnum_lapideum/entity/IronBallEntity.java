@@ -9,6 +9,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.EntityHitResult;
@@ -34,6 +35,13 @@ public class IronBallEntity extends Projectile implements ItemSupplier {
         else {target.hurt(this.damageSources().generic(), 16.0F);}
         // Esto controa el daño, recuerda q 2 = 1 cora
         this.discard();
+    }
+    @Override
+    protected void onHitBlock(BlockHitResult hitResult) {
+        super.onHitBlock(hitResult);
+        if (!this.level().isClientSide()) {
+            this.discard(); // esto hace q la bola desaparezac al chocar con un bloque
+        }
     }
 
     @Override

@@ -115,8 +115,13 @@ public class ModItems {
         // (lo cambié a natural blocks)
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(creativeTab -> {
-            creativeTab.accept(ModItems.SILI_CATO_SPAWN_EGG);
-        });
+                    creativeTab.accept(ModItems.SILI_CATO_SPAWN_EGG);
+                }
+        );
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(creativeTab -> {
+                    creativeTab.accept(ModItems.BORE_SPAWN_EGG);
+                }
+        );
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).
                 register((creativeTab) -> creativeTab.accept(ModItems.CHRYSOCOLLA));
@@ -142,8 +147,9 @@ public class ModItems {
                         output.accept(ModBlocks.BAUXITE);
 
                         output.accept(ModBlocks.GALENA_ORE);
+                        output.accept(ModBlocks.DEEPSLATE_GALENA);
                         output.accept(ModBlocks.STIBNITE);
-                        output.accept(ModBlocks.WOLFRAMITE);
+//                        output.accept(ModBlocks.WOLFRAMITE);
 
                         output.accept(ModItems.RAW_LEAD);
                         output.accept(ModItems.LEAD_INGOT);

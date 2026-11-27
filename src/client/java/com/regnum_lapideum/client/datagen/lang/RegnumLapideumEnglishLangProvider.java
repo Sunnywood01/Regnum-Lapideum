@@ -61,15 +61,38 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
                 "Potion of Diminishing"
         ); // Aqui las pociones de los efectos
 
-        translationBuilder.add(
-                "item.minecraft.potion.effect.diminish_ii",
-                "Potion of Diminishing II"
-        ); // Aqui las pociones de los efectos
 
         translationBuilder.add(
-                "effect.regnum_lapideum.diminishing_ii",
-                "Diminishing II"
+                "effect.regnum_lapideum.conservation",
+                "Conservation"
         ); // Aqui los efectos
+
+        translationBuilder.add(
+                "item.minecraft.potion.effect.conservation",
+                "Potion of Conservation"
+        ); // Aqui las pociones de los efectos
+
+
+        translationBuilder.add(
+                "effect.regnum_lapideum.burrowing",
+                "Burrowing"
+        ); // Aqui los efectos
+
+        translationBuilder.add(
+                "item.minecraft.potion.effect.burrowing",
+                "Potion of Burrowing"
+        ); // Aqui las pociones de los efectos
+
+
+        translationBuilder.add(
+                "effect.regnum_lapideum.density",
+                "Density"
+        ); // Aqui los efectos
+
+        translationBuilder.add(
+                "item.minecraft.potion.effect.density",
+                "Potion of Density"
+        ); // Aqui las pociones de los efectos
 
 
         translationBuilder.add(ModBlocks.BAUXITE, "Bauxite");
