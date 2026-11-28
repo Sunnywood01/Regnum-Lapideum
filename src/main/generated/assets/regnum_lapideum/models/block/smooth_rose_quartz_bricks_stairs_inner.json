@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "regnum_lapideum:block/smooth_rose_quartz_block",
+    "side": "regnum_lapideum:block/smooth_rose_quartz_block",
+    "top": "regnum_lapideum:block/smooth_rose_quartz_block"
+  }
+}

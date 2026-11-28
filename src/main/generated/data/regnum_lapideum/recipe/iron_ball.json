@@ -4,12 +4,11 @@
   "group": "multi_bench",
   "key": {
     "g": "minecraft:gunpowder",
-    "i": "minecraft:iron_ingot",
     "n": "minecraft:iron_nugget"
   },
   "pattern": [
     "gn",
-    "ni"
+    "ng"
   ],
   "result": {
     "count": 4,

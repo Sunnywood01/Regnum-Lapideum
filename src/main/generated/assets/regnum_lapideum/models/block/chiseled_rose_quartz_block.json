@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "regnum_lapideum:block/chiseled_rose_quartz_block_top",
+    "side": "regnum_lapideum:block/chiseled_rose_quartz_block"
+  }
+}

@@ -75,12 +75,14 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
                 .add(ModBlockItemsId.ROSE_QUARTZ_BLOCK)
                 .add(ModBlockItemsId.ROSE_QUARTZ_BLOCK_STAIRS)
                 .add(ModBlockItemsId.ROSE_QUARTZ_BLOCK_SLAB)
-
                 .add(ModBlockItemsId.SMOOTH_ROSE_QUARTZ_BLOCK)
                 .add(ModBlockItemsId.SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS)
                 .add(ModBlockItemsId.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB)
-
                 .add(ModBlockItemsId.CHISELED_ROSE_QUARTZ_BLOCK)
+                .add(ModBlockItemsId.R_QUARTZ_BRICKS)
+                .add(ModBlockItemsId.R_QUARTZ_PILLAR)
+
+
 
                 .add(ModBlockItemsId.OPAL_BLOCK);
 

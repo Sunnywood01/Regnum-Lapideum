@@ -60,7 +60,13 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
                 "item.minecraft.potion.effect.diminish",
                 "Potion of Diminishing"
         ); // Aqui las pociones de los efectos
-
+        translationBuilder.add(
+                "item.minecraft.lingering_potion.effect.diminish",
+                "Potion of Diminishing"
+        );translationBuilder.add(
+                "item.minecraft.splash_potion.effect.diminish",
+                "Potion of Diminishing"
+        );
 
         translationBuilder.add(
                 "effect.regnum_lapideum.conservation",
@@ -71,7 +77,14 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
                 "item.minecraft.potion.effect.conservation",
                 "Potion of Conservation"
         ); // Aqui las pociones de los efectos
-
+        translationBuilder.add(
+                "item.minecraft.lingering_potion.effect.conservation",
+                "Potion of Conservation"
+        );
+        translationBuilder.add(
+                "item.minecraft.splash_potion.effect.conservation",
+                "Potion of Conservation"
+        );
 
         translationBuilder.add(
                 "effect.regnum_lapideum.burrowing",
@@ -82,7 +95,13 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
                 "item.minecraft.potion.effect.burrowing",
                 "Potion of Burrowing"
         ); // Aqui las pociones de los efectos
-
+        translationBuilder.add(
+                "item.minecraft.lingering_potion.effect.burrowing",
+                "Potion of Burrowing"
+        ); translationBuilder.add(
+                "item.minecraft.splash_potion.effect.burrowing",
+                "Potion of Burrowing"
+        );
 
         translationBuilder.add(
                 "effect.regnum_lapideum.density",
@@ -93,7 +112,13 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
                 "item.minecraft.potion.effect.density",
                 "Potion of Density"
         ); // Aqui las pociones de los efectos
-
+        translationBuilder.add(
+                "item.minecraft.lingering_potion.effect.density",
+                "Potion of Density"
+        );translationBuilder.add(
+                "item.minecraft.splash_potion.effect.density",
+                "Potion of Density"
+        );
 
         translationBuilder.add(ModBlocks.BAUXITE, "Bauxite");
         translationBuilder.add(ModBlocks.BUDDING_CITRINE, "Budding Citrine");

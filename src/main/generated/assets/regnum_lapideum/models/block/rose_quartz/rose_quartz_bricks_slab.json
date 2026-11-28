@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "regnum_lapideum:block/rose_quartz/rose_quartz_block",
-    "side": "regnum_lapideum:block/rose_quartz/rose_quartz_block",
-    "top": "regnum_lapideum:block/rose_quartz/rose_quartz_block"
-  }
-}

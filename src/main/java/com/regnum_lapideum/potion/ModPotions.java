@@ -21,7 +21,7 @@
                 Registry.registerForHolder(
                         BuiltInRegistries.POTION, ModPotionIds.DENSITY_POTION, // potion id igual q item ids
                         new Potion("density", new MobEffectInstance( // el registro de la pocion
-                                ModEffects.DENSITY,1500, 0)));
+                                ModEffects.DENSITY,1800, 0)));
 
         public static final Holder<Potion> CONSERVATION_POTION =
                 Registry.registerForHolder(

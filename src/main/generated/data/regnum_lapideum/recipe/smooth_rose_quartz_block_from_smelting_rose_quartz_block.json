@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "experience": 0.1,
+  "group": "smooth_rose_quartz",
+  "ingredient": "regnum_lapideum:rose_quartz_block",
+  "result": {
+    "id": "regnum_lapideum:smooth_rose_quartz_block"
+  }
+}

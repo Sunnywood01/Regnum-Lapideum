@@ -59,12 +59,13 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
 
         dropSelf(ModBlocks.ROSE_QUARTZ_BLOCK);
         dropSelf(ModBlocks.ROSE_QUARTZ_BLOCK_STAIRS);
-        dropSelf(ModBlocks.ROSE_QUARTZ_BLOCK_SLAB);
+        add(ModBlocks.ROSE_QUARTZ_BLOCK_SLAB, createSlabItemTable(ModBlocks.ROSE_QUARTZ_BLOCK_SLAB));
 
         dropSelf(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK);
         dropSelf(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS);
-        dropSelf(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB);
+        add(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB, createSlabItemTable(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB));
 
+        dropSelf(ModBlocks.ROSE_QUARTZ_BRICKS);
         dropSelf(ModBlocks.CHISELED_ROSE_QUARTZ_BLOCK);
 
 

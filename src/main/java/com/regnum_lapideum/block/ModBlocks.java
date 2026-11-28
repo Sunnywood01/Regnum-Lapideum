@@ -327,7 +327,7 @@ public class ModBlocks {
             ModBlockItemsId.AMETHYST_PILLAR,
             RotatedPillarBlock::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.AMETHYST).requiresCorrectToolForDrops()
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -335,14 +335,14 @@ public class ModBlocks {
             ModBlockItemsId.CITRINE_PILLAR,
             RotatedPillarBlock::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.AMETHYST).requiresCorrectToolForDrops()
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
     public static final Block ROSE_QUARTZ_PILLAR = register(
             ModBlockItemsId.ROSE_QUARTZ_PILLAR,
             RotatedPillarBlock::new,
-            BlockBehaviour.Properties.of()
+            BlockBehaviour.Properties.of().requiresCorrectToolForDrops()
                     .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
@@ -351,7 +351,7 @@ public class ModBlocks {
     public static final Block AMETHYST_BRICKS = register(
             ModBlockItemsId.AMETHYST_BRICKS,
             Block::new,
-            BlockBehaviour.Properties.of()
+            BlockBehaviour.Properties.of().requiresCorrectToolForDrops()
                     .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
@@ -360,12 +360,12 @@ public class ModBlocks {
             ModBlockItemsId.AMETHYST_BRICKS_STAIRS,
             settings -> new StairBlock(AMETHYST_BRICKS.defaultBlockState(), settings), BlockBehaviour.Properties.of()
     .sound(SoundType.AMETHYST
-    ).strength(1.5F, 1.5F));
+    ).strength(1.5F, 1.5F).requiresCorrectToolForDrops());
 
     public static final Block AMETHYST_BRICKS_SLAB = register(
             ModBlockItemsId.AMETHYST_BRICKS_SLAB,
             SlabBlock::new,
-            BlockBehaviour.Properties.of()
+            BlockBehaviour.Properties.of().requiresCorrectToolForDrops()
                     .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
@@ -380,7 +380,7 @@ public class ModBlocks {
     public static final Block CITRINE_BRICKS = register(
             ModBlockItemsId.CITRINE_BRICKS,
             Block::new,
-            BlockBehaviour.Properties.of()
+            BlockBehaviour.Properties.of().requiresCorrectToolForDrops()
                     .sound(SoundType.AMETHYST)
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
@@ -392,7 +392,7 @@ public class ModBlocks {
                     settings
             ),
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.AMETHYST).requiresCorrectToolForDrops()
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -401,7 +401,7 @@ public class ModBlocks {
             ModBlockItemsId.CITRINE_BRICKS_SLAB,
             SlabBlock::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.AMETHYST).requiresCorrectToolForDrops()
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -416,7 +416,7 @@ public class ModBlocks {
             ModBlockItemsId.ROSE_QUARTZ_BRICKS,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.AMETHYST).requiresCorrectToolForDrops()
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -428,7 +428,7 @@ public class ModBlocks {
                     settings
             ),
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.AMETHYST).requiresCorrectToolForDrops()
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -437,7 +437,7 @@ public class ModBlocks {
             ModBlockItemsId.ROSE_QUARTZ_BRICKS_SLAB,
             SlabBlock::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.AMETHYST).requiresCorrectToolForDrops()
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -452,7 +452,7 @@ public class ModBlocks {
             ModBlockItemsId.CHISELED_AMETHYST_BRICKS,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.AMETHYST).requiresCorrectToolForDrops()
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -460,7 +460,7 @@ public class ModBlocks {
             ModBlockItemsId.CHISELED_CITRINE_BRICKS,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.AMETHYST).requiresCorrectToolForDrops()
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -468,7 +468,7 @@ public class ModBlocks {
             ModBlockItemsId.CHISELED_ROSE_BRICKS,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.AMETHYST).requiresCorrectToolForDrops()
                     .strength(1.5F, 1.5F)
                     .lightLevel(state -> 1)
     );
@@ -480,7 +480,7 @@ public class ModBlocks {
             ModBlockItemsId.ROSE_QUARTZ_BLOCK,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.STONE)
+                    .sound(SoundType.STONE).requiresCorrectToolForDrops()
                     .strength(.8F, 1.5F)
     );
 
@@ -490,7 +490,7 @@ public class ModBlocks {
                     ROSE_QUARTZ_BRICKS.defaultBlockState(),
                     settings
             ),
-            BlockBehaviour.Properties.of()
+            BlockBehaviour.Properties.of().requiresCorrectToolForDrops()
                     .sound(SoundType.STONE)
                     .strength(.8F, 1.5F)
     );
@@ -498,7 +498,7 @@ public class ModBlocks {
     public static final Block ROSE_QUARTZ_BLOCK_SLAB = register(
             ModBlockItemsId.ROSE_QUARTZ_BLOCK_SLAB,
             SlabBlock::new,
-            BlockBehaviour.Properties.of()
+            BlockBehaviour.Properties.of().requiresCorrectToolForDrops()
                     .sound(SoundType.STONE)
                     .strength(.8F, 1.5F)
     );
@@ -506,7 +506,7 @@ public class ModBlocks {
     public static final Block SMOOTH_ROSE_QUARTZ_BLOCK = register(
             ModBlockItemsId.SMOOTH_ROSE_QUARTZ_BLOCK,
             Block::new,
-            BlockBehaviour.Properties.of()
+            BlockBehaviour.Properties.of().requiresCorrectToolForDrops()
                     .sound(SoundType.STONE)
                     .strength(2F, 1.5F)
     );
@@ -517,7 +517,7 @@ public class ModBlocks {
                     ROSE_QUARTZ_BRICKS.defaultBlockState(),
                     settings
             ),
-            BlockBehaviour.Properties.of()
+            BlockBehaviour.Properties.of().requiresCorrectToolForDrops()
                     .sound(SoundType.STONE)
                     .strength(2F, 1.5F)
     );
@@ -526,7 +526,7 @@ public class ModBlocks {
             ModBlockItemsId.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB,
             SlabBlock::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.STONE)
+                    .sound(SoundType.STONE).requiresCorrectToolForDrops()
                     .strength(2F, 1.5F)
     );
 
@@ -534,7 +534,7 @@ public class ModBlocks {
             ModBlockItemsId.R_QUARTZ_BRICKS,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.STONE)
+                    .sound(SoundType.STONE).requiresCorrectToolForDrops()
                     .strength(.8F, 1.5F)
     );
 
@@ -543,7 +543,7 @@ public class ModBlocks {
             ModBlockItemsId.R_QUARTZ_PILLAR,
             RotatedPillarBlock::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.STONE)
+                    .sound(SoundType.STONE).requiresCorrectToolForDrops()
                     .strength(.8F, 1.5F)
     );
 
@@ -551,7 +551,7 @@ public class ModBlocks {
             ModBlockItemsId.CHISELED_ROSE_QUARTZ_BLOCK,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.STONE)
+                    .sound(SoundType.STONE).requiresCorrectToolForDrops()
                     .strength(.8F, 1.5F)
     );
 
@@ -559,7 +559,7 @@ public class ModBlocks {
             ModBlockItemsId.OPAL_BLOCK,
             Block::new,
             BlockBehaviour.Properties.of()
-                    .sound(SoundType.AMETHYST)
+                    .sound(SoundType.AMETHYST).requiresCorrectToolForDrops()
                     .strength(1.2F, 1.5F)
                     .lightLevel(state -> 1)
     );

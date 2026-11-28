@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "regnum_lapideum:block/rose_quartz_bricks_slab"
+    },
+    "type=double": {
+      "model": "regnum_lapideum:block/rose_quartz_block"
+    },
+    "type=top": {
+      "model": "regnum_lapideum:block/rose_quartz_bricks_slab_top"
+    }
+  }
+}

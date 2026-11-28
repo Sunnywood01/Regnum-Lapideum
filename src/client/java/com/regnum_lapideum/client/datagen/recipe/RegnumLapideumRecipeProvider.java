@@ -213,8 +213,6 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .define('r', ModBlocks.ROSE_QUARTZ)
                         .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ), has(ModBlocks.ROSE_QUARTZ))
                         .save(output);
-
-                // ahora en stone cutting:
                 
 
 
@@ -376,6 +374,43 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         // - groups are shown in one slot in the recipe book
                         .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ_BLOCK_SLAB), has(ModBlocks.ROSE_QUARTZ_BLOCK_SLAB))
                         .save(output);
+
+                // stonecutting
+
+                // Bloque normal
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROSE_QUARTZ_BLOCK_STAIRS, ModBlocks.ROSE_QUARTZ_BLOCK, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROSE_QUARTZ_BLOCK_SLAB, ModBlocks.ROSE_QUARTZ_BLOCK, 2);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK, ModBlocks.ROSE_QUARTZ_BLOCK, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.R_QUARTZ_PILLAR, ModBlocks.ROSE_QUARTZ_BLOCK, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.R_QUARTZ_BRICKS, ModBlocks.ROSE_QUARTZ_BLOCK, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_ROSE_QUARTZ_BLOCK, ModBlocks.ROSE_QUARTZ_BLOCK, 1);
+
+                // Bloque liso
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS, ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB, ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK, 2);
+
+                // ===== AMETHYST =====
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMETHYST_PILLAR, Blocks.AMETHYST_BLOCK, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMETHYST_BRICKS, Blocks.AMETHYST_BLOCK, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMETHYST_BRICKS_STAIRS, Blocks.AMETHYST_BLOCK, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMETHYST_BRICKS_SLAB, Blocks.AMETHYST_BLOCK, 2);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_AMETHYST_BRICKS, Blocks.AMETHYST_BLOCK, 1);
+
+                // ===== CITRINE =====
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CITRINE_PILLAR, ModBlocks.CITRINE, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CITRINE_BRICKS, ModBlocks.CITRINE, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CITRINE_BRICKS_STAIRS, ModBlocks.CITRINE, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CITRINE_BRICKS_SLAB, ModBlocks.CITRINE, 2);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_CITRINE_BRICKS, ModBlocks.CITRINE, 1);
+
+                // ===== ROSE QUARTZ =====
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROSE_QUARTZ_PILLAR, ModBlocks.ROSE_QUARTZ, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROSE_QUARTZ_BRICKS, ModBlocks.ROSE_QUARTZ, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROSE_QUARTZ_BRICKS_STAIRS, ModBlocks.ROSE_QUARTZ, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROSE_QUARTZ_BRICKS_SLAB, ModBlocks.ROSE_QUARTZ, 2);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_ROSE_BRICKS, ModBlocks.ROSE_QUARTZ, 1);
+
+
 
                 nineBlockStorageRecipes(RecipeCategory.BUILDING_BLOCKS, ModItems.HALITE,
                         RecipeCategory.BUILDING_BLOCKS, ModBlocks.SALT_BLOCK);
