@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "regnum_lapideum:smooth_rose_quartz_block",
+  "result": {
+    "id": "regnum_lapideum:smooth_rose_quartz_bricks_stairs"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "regnum_lapideum:citrine",
+  "result": {
+    "id": "regnum_lapideum:citrine_bricks_stairs"
+  }
+}

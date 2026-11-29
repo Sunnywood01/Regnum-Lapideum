@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "regnum_lapideum:rose_quartz_block",
+  "result": {
+    "id": "regnum_lapideum:chiseled_rose_quartz_block"
+  }
+}

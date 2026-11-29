@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_citrine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "regnum_lapideum:citrine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "regnum_lapideum:citrine_bricks_slab_from_citrine_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_citrine"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "regnum_lapideum:citrine_bricks_slab_from_citrine_stonecutting"
+    ]
+  }
+}
