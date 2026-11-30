@@ -4,9 +4,14 @@
     { "weight": 10, "element": { "element_type": "minecraft:single_pool_element", "location": "regnum_lapideum:bore_dungeon/hallway1", "processors": "minecraft:empty", "projection": "rigid" } },
     { "weight": 10, "element": { "element_type": "minecraft:single_pool_element", "location": "regnum_lapideum:bore_dungeon/hallway2", "processors": "minecraft:empty", "projection": "rigid" } },
     { "weight": 5, "element": { "element_type": "minecraft:single_pool_element", "location": "regnum_lapideum:bore_dungeon/hallway3", "processors": "minecraft:empty", "projection": "rigid" } },
+    { "weight": 5, "element": { "element_type": "minecraft:single_pool_element", "location": "regnum_lapideum:bore_dungeon/hallway_l", "processors": "minecraft:empty", "projection": "rigid" } },
+    { "weight": 5, "element": { "element_type": "minecraft:single_pool_element", "location": "regnum_lapideum:bore_dungeon/hallway_r", "processors": "minecraft:empty", "projection": "rigid" } },
+    { "weight": 5, "element": { "element_type": "minecraft:single_pool_element", "location": "regnum_lapideum:bore_dungeon/hallway_t", "processors": "minecraft:empty", "projection": "rigid" } },
+
 
     { "weight": 2, "element": { "element_type": "minecraft:single_pool_element", "location": "regnum_lapideum:bore_dungeon/dead_end1", "processors": "minecraft:empty", "projection": "rigid" } },
     { "weight": 2, "element": { "element_type": "minecraft:single_pool_element", "location": "regnum_lapideum:bore_dungeon/dead_end2", "processors": "minecraft:empty", "projection": "rigid" } },
+    { "weight": 2, "element": { "element_type": "minecraft:single_pool_element", "location": "regnum_lapideum:bore_dungeon/dead_end3", "processors": "minecraft:empty", "projection": "rigid" } },
     { "weight": 1, "element": { "element_type": "minecraft:single_pool_element", "location": "regnum_lapideum:bore_dungeon/dead_end_chest", "processors": "minecraft:empty", "projection": "rigid" } },
     { "weight": 2, "element": { "element_type": "minecraft:single_pool_element", "location": "regnum_lapideum:bore_dungeon/dead_end_quarters", "processors": "minecraft:empty", "projection": "rigid" } },
     { "weight": 2, "element": { "element_type": "minecraft:single_pool_element", "location": "regnum_lapideum:bore_dungeon/dead_end_work", "processors": "minecraft:empty", "projection": "rigid" } },
