@@ -9,6 +9,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Blocks;
 
 public class RegnumLapideumModModelProvider extends FabricModelProvider {
     public RegnumLapideumModModelProvider(FabricPackOutput output) {
@@ -104,6 +105,17 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
         blockStateModelGenerator.createTrivialCube(ModBlocks.OPAL_BLOCK);
 
         blockStateModelGenerator.createTrivialCube(ModBlocks.PYRITE_BLOCK);
+
+        // ==================== azufreeee wazaaaaaaaaa ====================
+
+        // Fogata de azufre
+        blockStateModelGenerator.createCampfires(ModBlocks.SULFUR_CAMPFIRE);
+
+        // Antorcha de azufre
+        blockStateModelGenerator.createNormalTorch(ModBlocks.SULFUR_TORCH, ModBlocks.SULFUR_WALL_TORCH);
+
+        // Farol de azufre
+        blockStateModelGenerator.createLantern(ModBlocks.SULFUR_LANTERN);
 
     }
 

@@ -12,7 +12,7 @@
           "type": "minecraft:item",
           "conditions": [
             {
-              "chance": 0.1,
+              "chance": 0.3,
               "condition": "minecraft:random_chance"
             }
           ],
@@ -21,12 +21,12 @@
               "count": {
                 "type": "minecraft:uniform",
                 "max": 1.0,
-                "min": 0.0
+                "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:raw_iron"
+          "name": "regnum_lapideum:sulfur_powder"
         },
         {
           "type": "minecraft:item",

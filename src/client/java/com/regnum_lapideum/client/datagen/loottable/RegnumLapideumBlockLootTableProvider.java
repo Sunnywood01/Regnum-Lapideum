@@ -118,10 +118,10 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
                                 // muchas más veces
                                 // Es como -> Primero rolls de pool, cuantas veces va a droppear -> Luego chance de droppear
                                 // el item en el .add(LootItem... -> Cuántos items de este droppeará
-                                .add(LootItem.lootTableItem(Items.RAW_IRON)
-                                        .when(LootItemRandomChanceCondition.randomChance(0.1f))
+                                .add(LootItem.lootTableItem(ModItems.SULPHUR_POWDER)
+                                        .when(LootItemRandomChanceCondition.randomChance(0.3f))
                                         .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                                new ConstantValue(0),
+                                                new ConstantValue(1),
                                                 new ConstantValue(1))))))
                                 .add(LootItem.lootTableItem(ModItems.PYRITE_CRYSTAL)
                                         .when(LootItemRandomChanceCondition.randomChance(0.9f))
@@ -158,7 +158,7 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
                         .add(LootItem.lootTableItem(ModItems.CITRINE_SHARD)
                                 .when(LootItemRandomChanceCondition.randomChance(1.0f))
                                 .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                        new ConstantValue(2),
+                                        new ConstantValue(4),
                                         new ConstantValue(4)))))))
         );
         add(ModBlocks.ROSE_QUARTZ_CLUSTER, LootTable.lootTable().withPool
@@ -167,7 +167,7 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
                         .add(LootItem.lootTableItem(ModItems.ROSE_SHARD)
                                 .when(LootItemRandomChanceCondition.randomChance(1.0f))
                                 .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                        new ConstantValue(4),
+                                        new ConstantValue(2),
                                         new ConstantValue(4)))))))
         );
 

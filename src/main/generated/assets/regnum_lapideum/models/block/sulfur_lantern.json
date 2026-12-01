@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_lantern",
+  "textures": {
+    "lantern": "regnum_lapideum:block/sulfur_lantern"
+  }
+}

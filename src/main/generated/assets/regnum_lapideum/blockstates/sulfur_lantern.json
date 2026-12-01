@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "regnum_lapideum:block/sulfur_lantern"
+    },
+    "hanging=true": {
+      "model": "regnum_lapideum:block/sulfur_lantern_hanging"
+    }
+  }
+}

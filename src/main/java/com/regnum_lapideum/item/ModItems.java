@@ -266,6 +266,11 @@ public class ModItems {
                         output.accept(ModItems.SILI_CATO_SPAWN_EGG);
                         output.accept(ModItems.BORE_SPAWN_EGG);
 
+                        // ====== cosas de azufre ======
+
+                        output.accept(ModBlocks.SULFUR_CAMPFIRE);
+                        output.accept(ModBlocks.SULFUR_TORCH);
+                        output.accept(ModBlocks.SULFUR_LANTERN);
 
                         // output.accept(ModBlocks.);
                     }
