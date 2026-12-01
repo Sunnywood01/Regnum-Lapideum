@@ -35,6 +35,7 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
         dropSelf(ModBlocks.MINI_GEODE_C);
         dropSelf(ModBlocks.MINI_GEODE_R);
         dropSelf(ModBlocks.OPAL_BLOCK);
+        dropSelf(ModBlocks.PYRITE_BLOCK);
 
         dropSelf(ModBlocks.AMETHYST_PILLAR);
         dropSelf(ModBlocks.CITRINE_PILLAR);

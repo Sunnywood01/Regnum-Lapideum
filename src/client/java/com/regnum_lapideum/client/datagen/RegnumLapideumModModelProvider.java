@@ -102,6 +102,9 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
         );
 
         blockStateModelGenerator.createTrivialCube(ModBlocks.OPAL_BLOCK);
+
+        blockStateModelGenerator.createTrivialCube(ModBlocks.PYRITE_BLOCK);
+
     }
 
     @Override // AQUI LOS ITEMS WAZAAAAAAA

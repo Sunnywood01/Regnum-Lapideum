@@ -564,6 +564,15 @@ public class ModBlocks {
                     .lightLevel(state -> 1)
     );
 
+    public static final Block PYRITE_BLOCK = register(
+            ModBlockItemsId.PYRITE_BLOCK,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.METAL).requiresCorrectToolForDrops()
+                    .strength(5.2F, 6F)
+    );
+
+
 
     public static void initialize() {
     }

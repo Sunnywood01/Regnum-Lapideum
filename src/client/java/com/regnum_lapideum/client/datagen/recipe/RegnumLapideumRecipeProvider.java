@@ -415,6 +415,10 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                 nineBlockStorageRecipes(RecipeCategory.BUILDING_BLOCKS, ModItems.HALITE,
                         RecipeCategory.BUILDING_BLOCKS, ModBlocks.SALT_BLOCK);
 
+                nineBlockStorageRecipes(RecipeCategory.BUILDING_BLOCKS, ModItems.PYRITE_CRYSTAL,
+                        RecipeCategory.BUILDING_BLOCKS, ModBlocks.PYRITE_BLOCK);
+
+
                 oreSmelting(
                         List.of(ModBlocks.BAUXITE),
                         RecipeCategory.TOOLS,

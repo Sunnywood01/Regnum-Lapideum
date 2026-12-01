@@ -154,5 +154,7 @@ public class ModBlockItemsId {
     public static final BlockItemId OPAL_BLOCK =
             create("opal_block");
 
+    public static final BlockItemId PYRITE_BLOCK =
+            create("pyrite_block");
 
 }
