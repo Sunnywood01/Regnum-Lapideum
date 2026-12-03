@@ -1,6 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "building",
+  "group": "multi_bench",
   "key": {
     "a": "minecraft:amethyst_block"
   },

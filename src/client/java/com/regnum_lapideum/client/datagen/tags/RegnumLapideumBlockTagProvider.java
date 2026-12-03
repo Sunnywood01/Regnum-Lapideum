@@ -23,16 +23,21 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
     protected void addTags(HolderLookup.Provider wrapperLookup) {
 
         builder(BlockTags.MINEABLE_WITH_PICKAXE)
+
                 .add(ModBlockItemsId.CHRYSOCOLLAORE)
+
                 .add(ModBlockItemsId.PYRITE_ORE)
+                .add(ModBlockItemsId.PYRITE_BLOCK)
                 .add(ModBlockItemsId.SULFUR_PYRITE_ORE)
 
+                .add(ModBlockItemsId.STIBNITE)
+
                 .add(ModBlockItemsId.BAUXITE)
+
                 .add(ModBlockItemsId.GALENA_ORE)
                 .add(ModBlockItemsId.DEEPSLATE_GALENA)
 
                 .add(ModBlockItemsId.ROCK_SALT)
-                .add(ModBlockItemsId.STIBNITE)
                 .add(ModBlockItemsId.SALT_BLOCK)
 
                 // Todos los clusters, siligatos y etc.
@@ -84,7 +89,12 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
 
 
 
-                .add(ModBlockItemsId.OPAL_BLOCK);
+                .add(ModBlockItemsId.OPAL_BLOCK)
+
+                .add(ModBlockItemsId.SULFUR_LANTERN);
+
+        builder(BlockTags.MINEABLE_WITH_AXE)
+                .add(ModBlockItemsId.SULFUR_CAMPFIRE);
 
         // Usa escala de Mohs
         // Wood = 2 a 3

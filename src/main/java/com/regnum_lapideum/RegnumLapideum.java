@@ -8,6 +8,7 @@ import com.regnum_lapideum.entity.SiliCatoEntity;
 import com.regnum_lapideum.feature.ModFeatures;
 import com.regnum_lapideum.hammer.HammerBreaking;
 import com.regnum_lapideum.item.*;
+import com.regnum_lapideum.particle.ModParticles;
 import com.regnum_lapideum.potion.ModPotions;
 import com.regnum_lapideum.recipes.ModRecipes;
 import com.regnum_lapideum.sounds.ModSounds;
@@ -18,8 +19,10 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
 import net.minecraft.core.Registry;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
@@ -30,10 +33,18 @@ import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.HashSet;
+import java.util.Set;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import com.regnum_lapideum.mixin.BlockEntityTypeAccessor;
 
 import static com.regnum_lapideum.item.ModItems.CUSTOM_CREATIVE_TAB;
 import static com.regnum_lapideum.item.ModItems.CUSTOM_CREATIVE_TAB_KEY;
@@ -48,6 +59,12 @@ public class RegnumLapideum implements ModInitializer {
 	// That way, it's clear which mod wrote info, warnings, and errors.
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+//	// ============== PARTICULAAAAS ============================
+//
+//	// This DefaultParticleType gets called when you want to use your particle in code.
+//	public static final SimpleParticleType SULFUR_FLAME = FabricParticleTypes.simple();
+
+
 	@Override
 	public void onInitialize() {
 
@@ -55,6 +72,12 @@ public class RegnumLapideum implements ModInitializer {
 		ModFeatures.initialize();
 		ModItems.initialize();
 		ModBlocks.initialize();
+		BlockEntityTypeAccessor accessor = (BlockEntityTypeAccessor) BlockEntityTypes.CAMPFIRE;
+		Set<Block> bloques = new HashSet<>(accessor.getValidBlocks()); // copia editable
+		bloques.add(ModBlocks.SULFUR_CAMPFIRE);
+		accessor.setValidBlocks(bloques); // tdo lo q permite q sulfur ampfire exista dx
+
+		ModParticles.initialize();
 		ModEffects.initialize();
 		ModEntityTypes.initialize();
 		HammerBreaking.initialize();
@@ -172,6 +195,10 @@ public class RegnumLapideum implements ModInitializer {
 				20,
 				40
 		);
+
+
+		// Register our custom particle type in the mod initializer.
+//		Registry.register(BuiltInRegistries.PARTICLE_TYPE, RegnumLapideum.id("sulfur_flame"), SULFUR_FLAME);
 
 		// Register the group.
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CUSTOM_CREATIVE_TAB_KEY, CUSTOM_CREATIVE_TAB);

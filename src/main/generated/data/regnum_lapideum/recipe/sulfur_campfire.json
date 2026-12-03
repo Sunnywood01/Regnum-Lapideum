@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "multi_bench",
+  "key": {
+    "l": "#minecraft:logs",
+    "p": "regnum_lapideum:sulfur_powder",
+    "s": "minecraft:stick"
+  },
+  "pattern": [
+    " s ",
+    "sps",
+    "lll"
+  ],
+  "result": {
+    "id": "regnum_lapideum:sulfur_campfire"
+  }
+}

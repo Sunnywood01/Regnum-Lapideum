@@ -1,9 +1,11 @@
 package com.regnum_lapideum.effect;
 
 import com.regnum_lapideum.item.ModComponents;
+import com.regnum_lapideum.particle.ModParticles;
 import com.regnum_lapideum.tier.MineralSlots;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -39,6 +41,7 @@ public class MineralEffects { // recuerda registrar los ids aqui para q s tomen 
         ServerLivingEntityEvents.AFTER_DAMAGE.register((entidad, fuente, Base, Recibido, bloqueado) -> {
             if (!(fuente.getDirectEntity() instanceof LivingEntity atacante)) return;
 
+
             // axufre, da nausea a jugadores y "ciega" a los mobs
             int azufre = contar(entidad, SULFUR);
             if (azufre > 0) {
@@ -46,25 +49,46 @@ public class MineralEffects { // recuerda registrar los ids aqui para q s tomen 
                 if (atacante instanceof Mob mob) {
                     mob.setTarget(null);
                 }
+                if (atacante.level() instanceof ServerLevel nivel) {
+                    nivel.sendParticles(ModParticles.SULFUR_FUMES,
+                            atacante.getX(), atacante.getY() + atacante.getBbHeight() * 0.7, atacante.getZ(),
+                            8, 0.3, 0.3, 0.3, 0.01);
+                }
             }
 
             // Aturde aplicando lentitud fuerte por 2 segundos
             if (contar(entidad, CITRINE) > 0) {
-                atacante.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 25, 5));}// receurda q se usan ticks, 40 son 2, pq
+                atacante.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 25, 5));
+                if (atacante.level() instanceof ServerLevel nivel) {nivel.sendParticles(ModParticles.CITRINE_STUN,
+                            atacante.getX(), atacante.getY() + atacante.getBbHeight() + 0.3, atacante.getZ(),
+                            5, 0.3, 0.1, 0.3, 0.02);}
+            }// receurda q se usan ticks, 40 son 2, pq
             // 20 es 1 segundo
 
             // Repeler y empuja al atacante lejos
             int piezas = contar(entidad, AMETHYST);
             if (piezas > 0) {double dx = atacante.getX() - entidad.getX();double dz = atacante.getZ() - entidad.getZ();double largo = Math.sqrt(dx * dx + dz * dz);
                 if (largo > 0) {double fuerza = 0.45 * piezas;atacante.push(dx / largo * fuerza, 0.3, dz / largo * fuerza);
-                    atacante.hurtMarked = true;}}
+                    atacante.hurtMarked = true;
+                    if (entidad.level() instanceof ServerLevel nivel) {
+                        nivel.sendParticles(ModParticles.AMETHYST_RESONANCE,
+                                entidad.getX(), entidad.getY() + 1.0, entidad.getZ(),
+                                10, 0.5, 0.5, 0.5, 0.05);
+                    }
+                }}
         });
 
         // Curación rápida haciendo q cada 2 segundos se cura 1 punto por pieza
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             if (server.getTickCount() % 40 != 0) return;
             for (ServerPlayer jugador : server.getPlayerList().getPlayers()) {
-                int piezas = contar(jugador, ROSE_QUARTZ);if (piezas > 0) {jugador.heal(1.0f * piezas);}
+                int piezas = contar(jugador, ROSE_QUARTZ);if (piezas > 0) {jugador.heal(1.0f * piezas);
+                        if (jugador.level() instanceof ServerLevel nivel) {
+                            nivel.sendParticles(ModParticles.ROSE_HEAL,
+                                    jugador.getX(), jugador.getY() + 1.0, jugador.getZ(),
+                                    3, 0.4, 0.5, 0.4, 0.02);
+                        }
+                    }
             }
         });
 

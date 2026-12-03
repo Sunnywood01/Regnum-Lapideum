@@ -2,7 +2,9 @@ package com.regnum_lapideum.block;
 
 import com.regnum_lapideum.RegnumLapideum;
 import com.regnum_lapideum.item.ModItems;
+import com.regnum_lapideum.particle.ModParticles;
 import net.fabricmc.api.ModInitializer;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
@@ -15,6 +17,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -46,7 +49,7 @@ public class ModBlocks {
     }
 
     public static final Block SULFUR_FIRE = register(
-            ModBlockItemsId.SULFUR_FIRE,
+            ModBlockItemsId.SULFUR_FIRE.block(),
             SulfurFireBlock::new,
             BlockBehaviour.Properties.of()
                     .noCollision()
@@ -590,27 +593,22 @@ public class ModBlocks {
                     .sound(SoundType.WOOD)
     );
 
+
     public static final Block SULFUR_TORCH = register(
-            ModBlockItemsId.SULFUR_TORCH,
-            SulfurTorchBlock::new,
+            ModBlockItemsId.SULFUR_TORCH.block(),
+            properties -> new TorchBlock(ModParticles.SULFUR_FLAME, properties),
             BlockBehaviour.Properties.of()
                     .noCollision()
                     .instabreak()
                     .lightLevel(state -> 14)
                     .noOcclusion()
+                    .sound(SoundType.WOOD)
                     .pushReaction(PushReaction.DESTROY)
     );
     public static final Block SULFUR_WALL_TORCH = register(
-            ResourceKey.create(
-                    Registries.BLOCK,
-                    Identifier.fromNamespaceAndPath(
-                            RegnumLapideum.MOD_ID,
-                            "sulfur_wall_torch"
-                    )
-            ),
-            properties -> new WallTorchBlock(
-                    ParticleTypes.FLAME,
-                    properties
+            ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath
+                    (RegnumLapideum.MOD_ID, "sulfur_wall_torch"))
+            ,properties -> new WallTorchBlock(ModParticles.SULFUR_FLAME, properties
             ),
             BlockBehaviour.Properties.of()
                     .noCollision()
@@ -619,6 +617,20 @@ public class ModBlocks {
                     .noOcclusion()
                     .pushReaction(PushReaction.DESTROY)
     );
+    public static final Item SULFUR_TORCH_ITEM = Registry.register(
+            BuiltInRegistries.ITEM,
+            ModBlockItemsId.SULFUR_TORCH.item(),
+            new StandingAndWallBlockItem(
+                    SULFUR_TORCH,
+                    SULFUR_WALL_TORCH,
+                    Direction.DOWN,
+                    new Item.Properties()
+                            .useBlockDescriptionPrefix()
+                            .setId(ModBlockItemsId.SULFUR_TORCH.item())
+            )
+    );
+
+
 
     public static final Block SULFUR_LANTERN = register(
             ModBlockItemsId.SULFUR_LANTERN,
@@ -629,6 +641,7 @@ public class ModBlocks {
                     .lightLevel(state -> 15)
                     .noOcclusion()
                     .sound(SoundType.LANTERN)
+                    .pushReaction(PushReaction.DESTROY)
     );
 
 

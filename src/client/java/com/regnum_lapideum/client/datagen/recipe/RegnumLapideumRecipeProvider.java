@@ -112,6 +112,8 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .pattern("aa")
                         .pattern("aa")
                         .define('a', Blocks.AMETHYST_BLOCK)
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
                         .unlockedBy(getHasName(Blocks.AMETHYST_BLOCK), has(Blocks.AMETHYST_BLOCK))
                         .save(output);
 
@@ -131,6 +133,8 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .pattern("s")
                         .pattern("s")
                         .define('s', ModBlocks.AMETHYST_BRICKS_SLAB)
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
                         .unlockedBy(getHasName(ModBlocks.AMETHYST_BRICKS_SLAB),
                                 has(ModBlocks.AMETHYST_BRICKS_SLAB))
                         .save(output);
@@ -140,6 +144,8 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .pattern("a")
                         .pattern("a")
                         .define('a', Blocks.AMETHYST_BLOCK)
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
                         .unlockedBy(getHasName(Blocks.AMETHYST_BLOCK), has(Blocks.AMETHYST_BLOCK))
                         .save(output);
 
@@ -150,6 +156,8 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .pattern("cc")
                         .pattern("cc")
                         .define('c', ModBlocks.CITRINE)
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
                         .unlockedBy(getHasName(ModBlocks.CITRINE), has(ModBlocks.CITRINE))
                         .save(output);
 
@@ -166,6 +174,8 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .pattern("s")
                         .pattern("s")
                         .define('s', ModBlocks.CITRINE_BRICKS_SLAB)
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
                         .unlockedBy(getHasName(ModBlocks.CITRINE_BRICKS_SLAB),
                                 has(ModBlocks.CITRINE_BRICKS_SLAB))
                         .save(output);
@@ -174,6 +184,8 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .pattern("c")
                         .pattern("c")
                         .define('c', ModBlocks.CITRINE)
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
                         .unlockedBy(getHasName(ModBlocks.CITRINE), has(ModBlocks.CITRINE))
                         .save(output);
 
@@ -184,6 +196,8 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .pattern("rr")
                         .pattern("rr")
                         .define('r', ModBlocks.ROSE_QUARTZ)
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
                         .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ), has(ModBlocks.ROSE_QUARTZ))
                         .save(output);
 
@@ -203,6 +217,9 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .pattern("s")
                         .pattern("s")
                         .define('s', ModBlocks.ROSE_QUARTZ_BRICKS_SLAB)
+
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
                         .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ_BRICKS_SLAB),
                                 has(ModBlocks.ROSE_QUARTZ_BRICKS_SLAB))
                         .save(output);
@@ -211,6 +228,8 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .pattern("r")
                         .pattern("r")
                         .define('r', ModBlocks.ROSE_QUARTZ)
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
                         .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ), has(ModBlocks.ROSE_QUARTZ))
                         .save(output);
                 
@@ -311,16 +330,13 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.ROSE_SHARD), has(Items.QUARTZ))
                         .save(output);
 
-                stairBuilder(
-                        ModBlocks.ROSE_QUARTZ_BLOCK_STAIRS,
-                        Ingredient.of(ModBlocks.ROSE_QUARTZ_BLOCK)
-                );
+                stairBuilder(ModBlocks.ROSE_QUARTZ_BLOCK_STAIRS, Ingredient.of(ModBlocks.ROSE_QUARTZ_BLOCK))
+                        .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ_BLOCK), has(ModBlocks.ROSE_QUARTZ_BLOCK))
+                        .save(output);
 
-                slabBuilder(
-                        RecipeCategory.BUILDING_BLOCKS,
-                        ModBlocks.ROSE_QUARTZ_BLOCK_SLAB,
-                        Ingredient.of(ModBlocks.ROSE_QUARTZ_BLOCK)
-                );
+                slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROSE_QUARTZ_BLOCK_SLAB, Ingredient.of(ModBlocks.ROSE_QUARTZ_BLOCK))
+                        .unlockedBy(getHasName(ModBlocks.ROSE_QUARTZ_BLOCK), has(ModBlocks.ROSE_QUARTZ_BLOCK))
+                        .save(output);
 
                 oreSmelting(
                         List.of(ModBlocks.ROSE_QUARTZ_BLOCK),
@@ -331,16 +347,14 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
                         200,
                         "smooth_rose_quartz"
                 );
-                stairBuilder(
-                        ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS,
-                        Ingredient.of(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK)
-                );
 
-                slabBuilder(
-                        RecipeCategory.BUILDING_BLOCKS,
-                        ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB,
-                        Ingredient.of(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK)
-                );
+                stairBuilder(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS, Ingredient.of(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK))
+                        .unlockedBy(getHasName(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK), has(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK))
+                        .save(output);
+
+                slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB, Ingredient.of(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK))
+                        .unlockedBy(getHasName(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK), has(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK))
+                        .save(output);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.R_QUARTZ_PILLAR, 2)
                         .pattern("r")
@@ -417,6 +431,44 @@ public class RegnumLapideumRecipeProvider extends FabricRecipeProvider {
 
                 nineBlockStorageRecipes(RecipeCategory.BUILDING_BLOCKS, ModItems.PYRITE_CRYSTAL,
                         RecipeCategory.BUILDING_BLOCKS, ModBlocks.PYRITE_BLOCK);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SULFUR_CAMPFIRE, 1)
+                        .pattern(" s ")
+                        .pattern("sps")
+                        .pattern("lll")
+
+                        .define('l', ItemTags.LOGS)
+                        .define('s', Items.STICK)
+                        .define('p', ModItems.SULPHUR_POWDER)
+
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
+                        .unlockedBy(getHasName(ModItems.SULPHUR_POWDER), has(ModItems.SULPHUR_POWDER))
+                        .save(output);
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SULFUR_TORCH, 4)
+                        .pattern("p")
+                        .pattern("s")
+
+                        .define('s', Items.STICK)
+                        .define('p', ModItems.SULPHUR_POWDER)
+
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
+                        .unlockedBy(getHasName(ModItems.SULPHUR_POWDER), has(ModItems.SULPHUR_POWDER))
+                        .save(output);
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SULFUR_LANTERN, 1)
+                        .pattern("ggg")
+                        .pattern("gsg")
+                        .pattern("ggg")
+
+                        .define('g', Items.GOLD_NUGGET)
+                        .define('s', ModBlocks.SULFUR_TORCH)
+
+                        .group("multi_bench") // Put it in a group called "multi_bench"
+                        // - groups are shown in one slot in the recipe book
+                        .unlockedBy(getHasName(ModBlocks.SULFUR_TORCH), has(ModBlocks.SULFUR_TORCH))
+                        .save(output);
+
 
 
                 oreSmelting(

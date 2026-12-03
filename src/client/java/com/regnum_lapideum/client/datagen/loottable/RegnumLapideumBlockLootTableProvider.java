@@ -66,7 +66,7 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
         dropSelf(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS);
         add(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB, createSlabItemTable(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB));
 
-        dropSelf(ModBlocks.ROSE_QUARTZ_BRICKS);
+        dropSelf(ModBlocks.R_QUARTZ_BRICKS);
         dropSelf(ModBlocks.CHISELED_ROSE_QUARTZ_BLOCK);
 
 
@@ -170,6 +170,21 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
                                         new ConstantValue(2),
                                         new ConstantValue(4)))))))
         );
+
+
+        add(ModBlocks.SULFUR_CAMPFIRE, LootTable.lootTable().withPool
+                (applyExplosionCondition(ModItems.SULPHUR_POWDER, LootPool.lootPool()
+                        .setRolls(new UniformGenerator(new ConstantValue(1), new ConstantValue(1)))
+                        .add(LootItem.lootTableItem(ModItems.SULPHUR_POWDER)
+                                .when(LootItemRandomChanceCondition.randomChance(1.0f))
+                                .apply(SetItemCountFunction.setCount(new UniformGenerator(
+                                        new ConstantValue(1),
+                                        new ConstantValue(1)))))))
+        );
+
+        dropOther(ModBlocks.SULFUR_WALL_TORCH, ModBlocks.SULFUR_TORCH);
+        dropSelf(ModBlocks.SULFUR_TORCH);
+        dropSelf(ModBlocks.SULFUR_LANTERN);
 
         add(ModBlocks.GALENA_ORE, createOreDrop(ModBlocks.DEEPSLATE_GALENA, ModItems.RAW_LEAD));
         add(ModBlocks.DEEPSLATE_GALENA, createOreDrop(ModBlocks.DEEPSLATE_GALENA, ModItems.RAW_LEAD));

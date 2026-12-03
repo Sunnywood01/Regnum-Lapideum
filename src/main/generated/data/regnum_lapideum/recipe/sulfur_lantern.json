@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "multi_bench",
+  "key": {
+    "g": "minecraft:gold_nugget",
+    "s": "regnum_lapideum:sulfur_torch"
+  },
+  "pattern": [
+    "ggg",
+    "gsg",
+    "ggg"
+  ],
+  "result": {
+    "id": "regnum_lapideum:sulfur_lantern"
+  }
+}

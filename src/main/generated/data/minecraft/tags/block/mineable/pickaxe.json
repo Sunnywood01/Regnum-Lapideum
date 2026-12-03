@@ -2,12 +2,13 @@
   "values": [
     "regnum_lapideum:chrysocolla_ore",
     "regnum_lapideum:pyrite_ore",
+    "regnum_lapideum:pyrite_block",
     "regnum_lapideum:sulfur_pyrite_ore",
+    "regnum_lapideum:stibnite",
     "regnum_lapideum:bauxite",
     "regnum_lapideum:galena_ore",
     "regnum_lapideum:deepslate_galena_ore",
     "regnum_lapideum:halite_ore",
-    "regnum_lapideum:stibnite",
     "regnum_lapideum:halite_block",
     "regnum_lapideum:citrine",
     "regnum_lapideum:citrine_cluster",
@@ -46,6 +47,7 @@
     "regnum_lapideum:chiseled_rose_quartz_block",
     "regnum_lapideum:rose_quartz_bricks",
     "regnum_lapideum:rose_quartz_pillar",
-    "regnum_lapideum:opal_block"
+    "regnum_lapideum:opal_block",
+    "regnum_lapideum:sulfur_lantern"
   ]
 }

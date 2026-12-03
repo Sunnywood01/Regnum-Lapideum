@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "multi_bench",
+  "key": {
+    "p": "regnum_lapideum:sulfur_powder",
+    "s": "minecraft:stick"
+  },
+  "pattern": [
+    "p",
+    "s"
+  ],
+  "result": {
+    "count": 4,
+    "id": "regnum_lapideum:sulfur_torch"
+  }
+}

@@ -26,6 +26,7 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ModItems.ALUMINUM_INGOT, "Aluminum Ingot");
 
+        translationBuilder.add(ModItems.BORE_ROD, "Bore Rod");
         translationBuilder.add(ModItems.BORE_SPAWN_EGG, "Bore Spawn Egg");
 
         translationBuilder.add(ModItems.CHRYSOCOLLA, "Chrysocolla");
@@ -36,13 +37,18 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ModItems.IRON_BALL, "Iron balls");
 
+        translationBuilder.add(ModItems.LEAD_INGOT, "Lead Ingot");
+
         translationBuilder.add(ModItems.MINERAL_ADDON_TEMPLATE, "Mineral Addition Template");
+        translationBuilder.add(ModItems.MINERAL_SHARD, "Mineral Shard");
 
         translationBuilder.add(ModItems.PYRITE_CRYSTAL, "Pyrite Crystal");
         translationBuilder.add(ModItems.PYRITE_GUN, "Pyrite Wheel-Lock");
 
+        translationBuilder.add(ModItems.OPAL, "Opal");
 
         translationBuilder.add(Items.RAW_IRON, "Raw Hematite");
+        translationBuilder.add(ModItems.RAW_LEAD, "Raw Galena");
         translationBuilder.add(ModItems.ROCK_HAMMER, "Rock Hammer");
         translationBuilder.add(ModItems.ROSE_SHARD, "Rose Quartz Shard");
 
@@ -120,15 +126,32 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
                 "Potion of Density"
         );
 
+        translationBuilder.add(ModBlocks.AMETHYST_BRICKS, "Amethyst Bricks");
+        translationBuilder.add(ModBlocks.AMETHYST_BRICKS_SLAB, "Amethyst Bricks Slab");
+        translationBuilder.add(ModBlocks.AMETHYST_BRICKS_STAIRS, "Amethyst Bricks Stairs");
+        translationBuilder.add(ModBlocks.AMETHYST_PILLAR, "Amethyst Pillar");
+
+
         translationBuilder.add(ModBlocks.BAUXITE, "Bauxite");
         translationBuilder.add(ModBlocks.BUDDING_CITRINE, "Budding Citrine");
         translationBuilder.add(ModBlocks.BUDDING_ROSE, "Budding Rose Quartz");
 
+        translationBuilder.add(ModBlocks.CHISELED_AMETHYST_BRICKS, "Chiseled Amethyst Bricks");
+        translationBuilder.add(ModBlocks.CHISELED_CITRINE_BRICKS, "Chiseled Citrine Bricks");
+        translationBuilder.add(ModBlocks.CHISELED_ROSE_BRICKS, "Chiseled Rose Bricks");
+        translationBuilder.add(ModBlocks.CHISELED_ROSE_QUARTZ_BLOCK, "Chiseled Rose Quartz Block");
+
         translationBuilder.add(ModBlocks.CHRYSOCOLLAORE, "Chrysocolla Ore");
         translationBuilder.add(ModBlocks.CITRINE_CLUSTER, "Citrine Cluster");
         translationBuilder.add(ModBlocks.CITRINE, "Block of Citrine");
+        translationBuilder.add(ModBlocks.CITRINE_BRICKS, "Citrine Bricks");
+        translationBuilder.add(ModBlocks.CITRINE_BRICKS_SLAB, "Citrine Bricks Slab");
+        translationBuilder.add(ModBlocks.CITRINE_BRICKS_STAIRS, "Citrine Bricks Stairs");
+        translationBuilder.add(ModBlocks.CITRINE_PILLAR, "Citrine Pillar");
+
 
         translationBuilder.add(Blocks.DEEPSLATE_IRON_ORE, "Deepslate Hematite Ore");
+        translationBuilder.add(ModBlocks.DEEPSLATE_GALENA, "Deepslate Galena Ore");
 
         translationBuilder.add(ModBlocks.GALENA_ORE, "Galena Ore");
 
@@ -143,19 +166,43 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModBlocks.MINI_GEODE_C, "Small Citrine Geode");
         translationBuilder.add(ModBlocks.MINI_GEODE_R, "Small Rose Quartz Geode");
 
+        translationBuilder.add(ModBlocks.OPAL_BLOCK, "Opal Block");
+
+
         translationBuilder.add(ModBlocks.PYRITE_BLOCK, "Block of Pyrite");
         translationBuilder.add(ModBlocks.PYRITE_ORE, "Pyrite Ore");
+
+        // ================ R =======================0
+        translationBuilder.add(ModBlocks.R_QUARTZ_BRICKS, "Rose Quartz Bricks");
+        translationBuilder.add(ModBlocks.R_QUARTZ_PILLAR, "Rose Quartz Pillar");
+        translationBuilder.add(ModBlocks.ROSE_QUARTZ_BLOCK, "Rose Quartz Block");
+        translationBuilder.add(ModBlocks.ROSE_QUARTZ_BLOCK_SLAB, "Rose Quartz Slab");
+        translationBuilder.add(ModBlocks.ROSE_QUARTZ_BLOCK_STAIRS, "Rose Quartz Stairs");
+        translationBuilder.add(ModBlocks.ROSE_QUARTZ_BRICKS, "Rose Bricks");
+        translationBuilder.add(ModBlocks.ROSE_QUARTZ_BRICKS_SLAB, "Rose Slab");
+        translationBuilder.add(ModBlocks.ROSE_QUARTZ_BRICKS_STAIRS, "Rose Stairs");
+        translationBuilder.add(ModBlocks.ROSE_QUARTZ_PILLAR, "Rose Pillar");
 
         translationBuilder.add(Blocks.RAW_IRON_BLOCK, "Raw Hematite Block");
         translationBuilder.add(ModBlocks.ROCK_SALT, "Rock Salt");
         translationBuilder.add(ModBlocks.ROSE_QUARTZ_CLUSTER, "Rose Quartz Cluster");
         translationBuilder.add(ModBlocks.ROSE_QUARTZ, "Block of Rose Quartz");
 
+        // ================ S ======================
         translationBuilder.add(ModBlocks.SALT_BLOCK, "Salt Block");
         translationBuilder.add(ModBlocks.SMALL_CITRINE_BUD, "Small Citrine Bud");
         translationBuilder.add(ModBlocks.SMALL_ROSE_BUD, "Small Rose Bud");
         translationBuilder.add(ModBlocks.STIBNITE, "Stibnite");
         translationBuilder.add(ModBlocks.SULFUR_PYRITE_ORE, "Sulfur Pyrite Ore");
+
+        translationBuilder.add(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK, "Smooth Rose Quartz Block");
+        translationBuilder.add(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_SLAB, "Smooth Rose Quartz Slab");
+        translationBuilder.add(ModBlocks.SMOOTH_ROSE_QUARTZ_BLOCK_STAIRS, "Smooth Rose Quartz Stairs");
+
+        translationBuilder.add(ModBlocks.SULFUR_CAMPFIRE, "Sulfur Campfire");
+        translationBuilder.add(ModBlocks.SULFUR_FIRE, "Sulfur Fire");
+        translationBuilder.add(ModBlocks.SULFUR_LANTERN, "Sulfur Lantern");
+        translationBuilder.add(ModBlocks.SULFUR_TORCH, "Sulfur Torch");
 
 
         translationBuilder.add(ModEntityTypes.BORE, "Bore");
@@ -165,6 +212,7 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModEntityTypes.ROCK, "Rock");
 
         translationBuilder.add(ModEntityTypes.SILI_CATO, "Sili Cato");
+
 
 
         translationBuilder.add(ModItems.CUSTOM_CREATIVE_TAB_KEY, "Kingdom of Minerals");
