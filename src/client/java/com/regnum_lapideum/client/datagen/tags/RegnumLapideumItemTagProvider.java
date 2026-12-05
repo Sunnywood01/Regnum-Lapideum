@@ -76,7 +76,13 @@ public class RegnumLapideumItemTagProvider extends FabricTagsProvider.ItemTagsPr
                 .add(ItemIds.AMETHYST_SHARD)
                 .add(ModItemsId.HALITE)
                 .add(ModItemsId.SULPHUR_CRYSTAL)
-                .add(ModItemsId.ALUMINUM_INGOT);
+                .add(ModItemsId.PYRITE_CRYSTAL)
+                .add(ModItemsId.OPAL)
+                .add(ItemIds.DIAMOND)
+                .add(ItemIds.EMERALD)
+                .add(ItemIds.LAPIS_LAZULI)
+                .add(BlockItemIds.REDSTONE_DUST)
+                .add(ItemIds.QUARTZ);
 
         builder(mineral_equipment)
                 .forceAddTag(ItemTags.HEAD_ARMOR)

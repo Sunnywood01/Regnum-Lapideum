@@ -13,6 +13,12 @@ public class ModRecipes {
             MineralAdditionsRecipe.SERIALIZER
     );
 
+    public static final RecipeSerializer<MineralRemovalRecipe> MINERAL_REMOVAL = Registry.register(
+            BuiltInRegistries.RECIPE_SERIALIZER,
+            Identifier.fromNamespaceAndPath("regnum_lapideum", "mineral_removal"),
+            MineralRemovalRecipe.SERIALIZER
+    );
+
     // cosa para forzar la carga
     public static void initialize() {}
 }

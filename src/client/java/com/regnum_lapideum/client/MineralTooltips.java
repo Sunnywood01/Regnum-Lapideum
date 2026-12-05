@@ -21,6 +21,13 @@ public class MineralTooltips {
         if (mineral.equals(MineralEffects.AMETHYST)) {return Component.literal("Repels Attackers").withStyle(ChatFormatting.DARK_PURPLE);}
         if (mineral.equals(MineralEffects.HALITE)) {return Component.literal("Restores Hunger").withStyle(ChatFormatting.RED);}
         if (mineral.equals(MineralEffects.SULFUR)) {return Component.literal("Confuses Attackers").withStyle(ChatFormatting.DARK_GREEN);}
+        if (mineral.equals(MineralEffects.PYRITE)) {return Component.literal("Ignites Attackers").withStyle(ChatFormatting.YELLOW);}
+        if (mineral.equals(MineralEffects.DIAMOND)) {return Component.literal("Diamond is Unbreakable").withStyle(ChatFormatting.AQUA);}
+        if (mineral.equals(MineralEffects.OPAL)) {return Component.literal("Prosperity (Full Set)").withStyle(ChatFormatting.GREEN);}
+        if (mineral.equals(MineralEffects.EMERALD)) {return Component.literal("Villagers Hero (Full Set)").withStyle(ChatFormatting.DARK_GREEN);}
+        if (mineral.equals(MineralEffects.LAPIS)) {return Component.literal("Night Vision (Full Set)").withStyle(ChatFormatting.BLUE);}
+        if (mineral.equals(MineralEffects.REDSTONE)) {return Component.literal("Haste (Full Set)").withStyle(ChatFormatting.YELLOW);}
+        if (mineral.equals(MineralEffects.QUARTZ)) {return Component.literal("Pure Shield (Full Set)").withStyle(ChatFormatting.GRAY);}
 
         return null;
     }

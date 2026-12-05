@@ -1,0 +1,6 @@
+{
+  "type": "regnum_lapideum:mineral_removal",
+  "template": "regnum_lapideum:mineral_addition_template",
+  "base": "#regnum_lapideum:mineral_equipment",
+  "addition": "minecraft:flint"
+}

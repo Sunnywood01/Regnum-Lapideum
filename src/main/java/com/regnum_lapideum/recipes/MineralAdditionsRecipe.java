@@ -58,11 +58,9 @@ public class MineralAdditionsRecipe extends SimpleSmithingRecipe {
 
         // aqui suma los slots que ya están usados
         int usados = 0;
-        for (String existente : actuales.minerals()) {Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(existente));
-            usados += MineralSlots.cost(new ItemStack(item));}
-
+        for (String existente : actuales.minerals()) {usados += MineralSlots.cost(existente); }
         // y si no cabe el nuevo mineral, no hay resultado
-        if (usados + MineralSlots.cost(mineral) > MAX_SLOTS) {return ItemStack.EMPTY;}
+        if (usados + MineralSlots.cost(id) > MAX_SLOTS) { return ItemStack.EMPTY;}
 
         // Copia la pieza y le agrega el mineral
         List<String> nueva = new ArrayList<>(actuales.minerals());nueva.add(id);

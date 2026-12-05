@@ -5,6 +5,12 @@
     "minecraft:amethyst_shard",
     "regnum_lapideum:halite",
     "regnum_lapideum:sulfur_crystal",
-    "regnum_lapideum:aluminum_ingot"
+    "regnum_lapideum:pyrite_crystal",
+    "regnum_lapideum:opal",
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "minecraft:lapis_lazuli",
+    "minecraft:redstone",
+    "minecraft:quartz"
   ]
 }
