@@ -74,7 +74,7 @@ public class MineralEffects { // recuerda registrar los ids aqui para q s tomen 
             // ================== DIAMOOND =============================00000
 
             if (tiene(entidad, DIAMOND) && !entidad.hasEffect(MobEffects.RESISTANCE)) {
-                entidad.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 40, 0));
+                entidad.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 40, 1));
             }
 
 

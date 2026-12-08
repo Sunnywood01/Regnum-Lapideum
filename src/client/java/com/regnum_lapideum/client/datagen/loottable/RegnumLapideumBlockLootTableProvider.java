@@ -1,12 +1,12 @@
 package com.regnum_lapideum.client.datagen.loottable;
 
-import com.regnum_lapideum.block.ModBlockItemsId;
 import com.regnum_lapideum.block.ModBlocks;
 import com.regnum_lapideum.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -74,10 +74,7 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
 
 
         // Make Chrysocolla Ore drop themselves with silk touch only
-        dropWhenSilkTouch(ModBlocks.CHRYSOCOLLAORE);
-        dropWhenSilkTouch(ModBlocks.PYRITE_ORE);
-        dropWhenSilkTouch(ModBlocks.GALENA_ORE);
-        dropWhenSilkTouch(ModBlocks.ROCK_SALT);
+
         dropWhenSilkTouch(ModBlocks.SMALL_CITRINE_BUD);
         dropWhenSilkTouch(ModBlocks.SMALL_ROSE_BUD);
         dropWhenSilkTouch(ModBlocks.MEDIUM_CITRINE_BUD);
@@ -87,30 +84,25 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
         dropWhenSilkTouch(ModBlocks.CITRINE_CLUSTER);
         dropWhenSilkTouch(ModBlocks.ROSE_QUARTZ_CLUSTER);
 
+        LootPool.Builder Pyrite = LootPool.lootPool()  // nuevo metodo para permitir q un bloque tenga un pool
+                //pero tenga la posibilidad de sssssssssssssssssssssssssssilk tocuh m estoy durmiedo
+                .setRolls(ConstantValue.exactly(1.0f))
+                // chance de rolls, 1 para todos los items, si hay más tiene chances de droppear
+                // muchas más veces
+                // Es como -> Primero rolls de pool, cuantas veces va a droppear -> Luego chance de droppear
+                // el item en el .add(LootItem... -> Cuántos items de este droppeará
+                .add(LootItem.lootTableItem(Items.RAW_IRON)
+                        .when(LootItemRandomChanceCondition.randomChance(0.1f))
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0f, 1.0f))))
+                .add(LootItem.lootTableItem(ModItems.PYRITE_CRYSTAL)
+                        .when(LootItemRandomChanceCondition.randomChance(0.9f))
+                        // CHANCES DE DROP, o sea hay 90% de prob de soltar el item, y luego la cantidad
+                        // aleatoria de drop de 1 a 2
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0f, 2.0f))));
+
+        add(ModBlocks.PYRITE_ORE, hasSilkTouch(ModBlocks.PYRITE_ORE, applyExplosionCondition(ModItems.PYRITE_CRYSTAL, Pyrite)));
 
 
-        add(ModBlocks.PYRITE_ORE, LootTable.lootTable().withPool
-                (applyExplosionCondition(ModItems.PYRITE_CRYSTAL, LootPool.lootPool()
-                        .setRolls(new UniformGenerator(new ConstantValue(1), new ConstantValue(1))) // primer
-                        // chance de rolls, 1 de 1 para todos los items, si hay más tiene chances de droppear
-                        // muchas más veces
-                        // Es como -> Primero rolls de pool, cuantas veces va a droppear -> Luego chance de droppear
-                        // el item en el .add(LootItem... -> Cuántos items de este droppeará
-                        .add(LootItem.lootTableItem(Items.RAW_IRON)
-                                .when(LootItemRandomChanceCondition.randomChance(0.1f))
-                                .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                new ConstantValue(0),
-                                new ConstantValue(1))))))
-                        .add(LootItem.lootTableItem(ModItems.PYRITE_CRYSTAL)
-                                .when(LootItemRandomChanceCondition.randomChance(0.9f))
-                                // CHANCES DE DROP, o sea hay 90% de prob de soltar el item, y luego la cantidad
-                                // aleatoria de drop de 1 a 2
-                                .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                        new ConstantValue(1),
-                                        new ConstantValue(2))))))
-                                        // Make Pyrite Ore drop between 1 and2 Crystals
-
-        );
         add(ModBlocks.SULFUR_PYRITE_ORE, LootTable.lootTable().withPool
                         (applyExplosionCondition(ModItems.PYRITE_CRYSTAL, LootPool.lootPool()
                                 .setRolls(new UniformGenerator(new ConstantValue(1), new ConstantValue(1))) // primer
@@ -186,11 +178,23 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
         dropSelf(ModBlocks.SULFUR_TORCH);
         dropSelf(ModBlocks.SULFUR_LANTERN);
 
-        add(ModBlocks.GALENA_ORE, createOreDrop(ModBlocks.DEEPSLATE_GALENA, ModItems.RAW_LEAD));
+        add(ModBlocks.GALENA_ORE, createOreDrop(ModBlocks.GALENA_ORE, ModItems.RAW_LEAD));
         add(ModBlocks.DEEPSLATE_GALENA, createOreDrop(ModBlocks.DEEPSLATE_GALENA, ModItems.RAW_LEAD));
 
 
     }
+
+    private LootTable.Builder hasSilkTouch(Block bloque, LootPool.Builder poolNormal) {
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0f))
+                        .when(hasSilkTouch()) // con silk touch suelta el bloque
+                        .add(LootItem.lootTableItem(bloque)))
+                .withPool(poolNormal.when(doesNotHaveSilkTouch())); // sn silktouch hace q suelte lo del add, para asi
+        // mantener la aleatoriedad pero tener el silc touch del bloque
+    }
+
+
 
     @Override
     public void generate() {

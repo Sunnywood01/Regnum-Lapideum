@@ -202,7 +202,9 @@ public class ModItems {
                         output.accept(ModItems.ROSE_SHARD);
                         output.accept(ModItems.ROSE_QUARTZ);
                         output.accept(ModItems.OPAL);
+                        output.accept(ModBlocks.OPAL_BLOCK);
                         output.accept(ModItems.PYRITE_CRYSTAL);
+                        output.accept(ModBlocks.PYRITE_BLOCK);
                         output.accept(ModItems.SULPHUR_CRYSTAL);
 
                         output.accept(ModItems.SULPHUR_POWDER);

@@ -35,7 +35,7 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ModItems.HALITE, "Halite");
 
-        translationBuilder.add(ModItems.IRON_BALL, "Iron balls");
+        translationBuilder.add(ModItems.IRON_BALL, "Iron ball");
 
         translationBuilder.add(ModItems.LEAD_INGOT, "Lead Ingot");
 
@@ -51,6 +51,7 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.RAW_LEAD, "Raw Galena");
         translationBuilder.add(ModItems.ROCK_HAMMER, "Rock Hammer");
         translationBuilder.add(ModItems.ROSE_SHARD, "Rose Quartz Shard");
+        translationBuilder.add(ModItems.ROSE_QUARTZ, "Rose Quartz Crystal");
 
         translationBuilder.add(ModItems.SILI_CATO_SPAWN_EGG, "Sili Cate Spawn Egg");
         translationBuilder.add(ModItems.SULPHUR_CRYSTAL, "Sulfur Crystal");
