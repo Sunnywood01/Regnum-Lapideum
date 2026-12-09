@@ -1,9 +1,8 @@
 # Regnum Lapideum
 
-## Setup
+**An expansion upon the mining experience, toolkit and playability, adding new Ores, Cave Biomes, Tools and more.** 
+(Still a work in progress)
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+## Modrinth Page
 
-## License
-
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+**- [Regnum Lapideum](https://modrinth.com/project/9yLxTdEH)**
