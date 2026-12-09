@@ -85,7 +85,7 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
         dropWhenSilkTouch(ModBlocks.ROSE_QUARTZ_CLUSTER);
 
         LootPool.Builder Pyrite = LootPool.lootPool()  // nuevo metodo para permitir q un bloque tenga un pool
-                //pero tenga la posibilidad de sssssssssssssssssssssssssssilk tocuh m estoy durmiedo
+                //pero tenga la posibilidad de sssssssssssssssssssssssssssilk tocuh m estoy durmiedoº
                 .setRolls(ConstantValue.exactly(1.0f))
                 // chance de rolls, 1 para todos los items, si hay más tiene chances de droppear
                 // muchas más veces
@@ -103,76 +103,86 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
         add(ModBlocks.PYRITE_ORE, hasSilkTouch(ModBlocks.PYRITE_ORE, applyExplosionCondition(ModItems.PYRITE_CRYSTAL, Pyrite)));
 
 
-        add(ModBlocks.SULFUR_PYRITE_ORE, LootTable.lootTable().withPool
-                        (applyExplosionCondition(ModItems.PYRITE_CRYSTAL, LootPool.lootPool()
-                                .setRolls(new UniformGenerator(new ConstantValue(1), new ConstantValue(1))) // primer
-                                // chance de rolls, 1 de 1 para todos los items, si hay más tiene chances de droppear
-                                // muchas más veces
-                                // Es como -> Primero rolls de pool, cuantas veces va a droppear -> Luego chance de droppear
-                                // el item en el .add(LootItem... -> Cuántos items de este droppeará
-                                .add(LootItem.lootTableItem(ModItems.SULPHUR_POWDER)
-                                        .when(LootItemRandomChanceCondition.randomChance(0.3f))
-                                        .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                                new ConstantValue(1),
-                                                new ConstantValue(1))))))
-                                .add(LootItem.lootTableItem(ModItems.PYRITE_CRYSTAL)
-                                        .when(LootItemRandomChanceCondition.randomChance(0.9f))
-                                        // CHANCES DE DROP, o sea hay 90% de prob de soltar el item, y luego la cantidad
-                                        // aleatoria de drop de 1 a 2
-                                        .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                                new ConstantValue(1),
-                                                new ConstantValue(2))))))// Make Pyrite Ore drop between 1 and2 Crystals
-        );
-
-        add(ModBlocks.CHRYSOCOLLAORE, LootTable.lootTable().withPool
-                (applyExplosionCondition(ModItems.CHRYSOCOLLA, LootPool.lootPool()
-                        .setRolls(new UniformGenerator(new ConstantValue(0), new ConstantValue(2)))
-                        .add(LootItem.lootTableItem(ModItems.CHRYSOCOLLA)
+        add(ModBlocks.SULFUR_PYRITE_ORE, hasSilkTouch(ModBlocks.SULFUR_PYRITE_ORE,
+                (applyExplosionCondition(ModItems.PYRITE_CRYSTAL, LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0f))
+                        // chance de rolls, 1 de 1 para todos los items, si hay más tiene chances de droppear
+                        // muchas más veces
+                        // Es como -> Primero rolls de pool, cuantas veces va a droppear -> Luego chance de droppear
+                        // el item en el .add(LootItem... -> Cuántos items de este droppeará
+                        .add(LootItem.lootTableItem(ModItems.SULPHUR_POWDER)
+                                .when(LootItemRandomChanceCondition.randomChance(0.3f))
+                                .apply(SetItemCountFunction.setCount(new UniformGenerator(
+                                        new ConstantValue(1),
+                                        new ConstantValue(1))))))
+                        .add(LootItem.lootTableItem(ModItems.PYRITE_CRYSTAL)
                                 .when(LootItemRandomChanceCondition.randomChance(0.9f))
+                                // CHANCES DE DROP, o sea hay 90% de prob de soltar el item, y luego la cantidad
+                                // aleatoria de drop de 1 a 2
                                 .apply(SetItemCountFunction.setCount(new UniformGenerator(
                                         new ConstantValue(1),
-                                        new ConstantValue(2)))))))
-        );
+                                        new ConstantValue(2))))))// Make Pyrite Ore drop between 1 and2 Crystals
+        ));
 
-        add(ModBlocks.ROCK_SALT, LootTable.lootTable().withPool
-                (applyExplosionCondition(ModItems.HALITE, LootPool.lootPool()
-                        .setRolls(new UniformGenerator(new ConstantValue(1), new ConstantValue(1)))
-                        .add(LootItem.lootTableItem(ModItems.HALITE)
-                                .when(LootItemRandomChanceCondition.randomChance(1.0f))
-                                .apply(SetItemCountFunction.setCount(new UniformGenerator(
-                                        new ConstantValue(1),
-                                        new ConstantValue(2)))))))
-        );
+        LootPool.Builder Chrysocolla = LootPool.lootPool()  // nuevo metodo para permitir q un bloque tenga un pool
+                //pero tenga la posibilidad de sssssssssssssssssssssssssssilk tocuh m estoy durmiedoº
+                .setRolls(ConstantValue.exactly(.9f))
+                // chance de rolls, 1 para todos los items, si hay más tiene chances de droppear
+                // muchas más veces
+                // Es como -> Primero rolls de pool, cuantas veces va a droppear -> Luego chance de droppear
+                // el item en el .add(LootItem... -> Cuántos items de este droppeará
+                .add(LootItem.lootTableItem(ModItems.CHRYSOCOLLA)
+                        .when(LootItemRandomChanceCondition.randomChance(.9f))
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f))));
 
-        add(ModBlocks.CITRINE_CLUSTER, LootTable.lootTable().withPool
+        add(ModBlocks.CHRYSOCOLLAORE, hasSilkTouch(ModBlocks.CHRYSOCOLLAORE, applyExplosionCondition(ModItems.CHRYSOCOLLA, Chrysocolla)));
+
+
+
+        LootPool.Builder Halite = LootPool.lootPool()  // nuevo metodo para permitir q un bloque tenga un pool
+                //pero tenga la posibilidad de sssssssssssssssssssssssssssilk tocuh m estoy durmiedoº
+                .setRolls(ConstantValue.exactly(1.0f))
+                // chance de rolls, 1 para todos los items, si hay más tiene chances de droppear
+                // muchas más veces
+                // Es como -> Primero rolls de pool, cuantas veces va a droppear -> Luego chance de droppear
+                // el item en el .add(LootItem... -> Cuántos items de este droppeará
+                .add(LootItem.lootTableItem(ModItems.HALITE)
+                        .when(LootItemRandomChanceCondition.randomChance(1f))
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f))));
+
+        add(ModBlocks.ROCK_SALT, hasSilkTouch(ModBlocks.ROCK_SALT, applyExplosionCondition(ModItems.HALITE, Halite)));
+
+
+
+        add(ModBlocks.CITRINE_CLUSTER, hasSilkTouch(ModBlocks.CITRINE_CLUSTER,
                 (applyExplosionCondition(ModItems.CITRINE_SHARD, LootPool.lootPool()
-                        .setRolls(new UniformGenerator(new ConstantValue(1), new ConstantValue(1)))
+                        .setRolls(ConstantValue.exactly(1.0f))
                         .add(LootItem.lootTableItem(ModItems.CITRINE_SHARD)
                                 .when(LootItemRandomChanceCondition.randomChance(1.0f))
                                 .apply(SetItemCountFunction.setCount(new UniformGenerator(
                                         new ConstantValue(4),
                                         new ConstantValue(4)))))))
-        );
-        add(ModBlocks.ROSE_QUARTZ_CLUSTER, LootTable.lootTable().withPool
+        ));
+        add(ModBlocks.ROSE_QUARTZ_CLUSTER, hasSilkTouch(ModBlocks.ROSE_QUARTZ_CLUSTER,
                 (applyExplosionCondition(ModItems.ROSE_SHARD, LootPool.lootPool()
-                        .setRolls(new UniformGenerator(new ConstantValue(1), new ConstantValue(1)))
+                        .setRolls(ConstantValue.exactly(1.0f))
                         .add(LootItem.lootTableItem(ModItems.ROSE_SHARD)
                                 .when(LootItemRandomChanceCondition.randomChance(1.0f))
                                 .apply(SetItemCountFunction.setCount(new UniformGenerator(
                                         new ConstantValue(2),
                                         new ConstantValue(4)))))))
-        );
+        ));
 
 
-        add(ModBlocks.SULFUR_CAMPFIRE, LootTable.lootTable().withPool
+        add(ModBlocks.SULFUR_CAMPFIRE, hasSilkTouch(ModBlocks.SULFUR_CAMPFIRE,
                 (applyExplosionCondition(ModItems.SULPHUR_POWDER, LootPool.lootPool()
-                        .setRolls(new UniformGenerator(new ConstantValue(1), new ConstantValue(1)))
+                        .setRolls(ConstantValue.exactly(1.0f))
                         .add(LootItem.lootTableItem(ModItems.SULPHUR_POWDER)
                                 .when(LootItemRandomChanceCondition.randomChance(1.0f))
                                 .apply(SetItemCountFunction.setCount(new UniformGenerator(
                                         new ConstantValue(1),
                                         new ConstantValue(1)))))))
-        );
+        ));
 
         dropOther(ModBlocks.SULFUR_WALL_TORCH, ModBlocks.SULFUR_TORCH);
         dropSelf(ModBlocks.SULFUR_TORCH);
