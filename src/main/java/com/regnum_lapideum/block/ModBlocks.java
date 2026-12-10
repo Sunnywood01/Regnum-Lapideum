@@ -580,6 +580,22 @@ public class ModBlocks {
                     .strength(5.2F, 6F)
     );
 
+    public static final Block RAW_LEAD_BLOCK = register(
+            ModBlockItemsId.RAW_LEAD_BLOCK,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.METAL).requiresCorrectToolForDrops()
+                    .strength(5.5F, 6F)
+    );
+
+    public static final Block LEAD_BLOCK = register(
+            ModBlockItemsId.LEAD_BLOCK,
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.METAL).requiresCorrectToolForDrops()
+                    .strength(6F, 7F)
+    );
+
     // ==================== cosas de azufre ====================
 
     public static final Block SULFUR_CAMPFIRE = register(

@@ -49,6 +49,8 @@ public class ModItemsId {
 
     public static final ResourceKey<Item> LEAD_INGOT = create("lead_ingot");
 
+    public static final ResourceKey<Item> LEAD_NUGGET = create("lead_nugget");
+
     public static final ResourceKey<Item> MINERAL_SHARD = create("mineral_shard");
 
     public static final ResourceKey<Item> BORE_SPAWN_EGG = create("bore_spawn_egg");

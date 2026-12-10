@@ -97,9 +97,14 @@ public class ModItems {
             Item::new, new Item.Properties());
     public static final Item LEAD_INGOT = register(ModItemsId.LEAD_INGOT,
             Item::new, new Item.Properties());
+    public static final Item LEAD_NUGGET = register(ModItemsId.LEAD_NUGGET,
+            Item::new, new Item.Properties());
+
 
     public static final Item MINERAL_SHARD = register(ModItemsId.MINERAL_SHARD,
             Item::new, new Item.Properties());
+
+
 
     public static final Item BORE_SPAWN_EGG = register(
             ModItemsId.BORE_SPAWN_EGG, SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntityTypes.BORE)

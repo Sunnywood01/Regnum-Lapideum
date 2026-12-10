@@ -106,6 +106,10 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
 
         blockStateModelGenerator.createTrivialCube(ModBlocks.PYRITE_BLOCK);
 
+        blockStateModelGenerator.createTrivialCube(ModBlocks.RAW_LEAD_BLOCK);
+
+        blockStateModelGenerator.createTrivialCube(ModBlocks.LEAD_BLOCK);
+
         // ==================== azufreeee wazaaaaaaaaa ====================
 
         // Fogata de azufre
@@ -195,6 +199,7 @@ public class RegnumLapideumModModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(ModItems.MINERAL_SHARD, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(ModItems.LEAD_INGOT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.LEAD_NUGGET, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.RAW_LEAD, ModelTemplates.FLAT_ITEM);
     }
 

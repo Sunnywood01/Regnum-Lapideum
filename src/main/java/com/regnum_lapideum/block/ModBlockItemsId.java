@@ -157,6 +157,13 @@ public class ModBlockItemsId {
     public static final BlockItemId PYRITE_BLOCK =
             create("pyrite_block");
 
+    public static final BlockItemId RAW_LEAD_BLOCK =
+            create("raw_lead_block");
+
+    public static final BlockItemId LEAD_BLOCK =
+            create("lead_block");
+
+
     public static final BlockItemId SULFUR_CAMPFIRE =
             create("sulfur_campfire");
 

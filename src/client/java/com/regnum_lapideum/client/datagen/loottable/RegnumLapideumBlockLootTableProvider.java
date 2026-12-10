@@ -27,15 +27,24 @@ public class RegnumLapideumBlockLootTableProvider extends FabricBlockLootSubProv
         // Also adds the condition that it survives the explosion that broke it, if applicable
         // Recuerda cambiar esto para bloques que lo necesitan, los Ores NOOOO
         dropSelf(ModBlocks.BAUXITE);
+
         dropSelf(ModBlocks.STIBNITE);
+
         dropSelf(ModBlocks.CITRINE);
         dropSelf(ModBlocks.ROSE_QUARTZ);
+
         dropSelf(ModBlocks.SALT_BLOCK);
+
         dropSelf(ModBlocks.MINI_GEODE);
         dropSelf(ModBlocks.MINI_GEODE_C);
         dropSelf(ModBlocks.MINI_GEODE_R);
+
         dropSelf(ModBlocks.OPAL_BLOCK);
+
         dropSelf(ModBlocks.PYRITE_BLOCK);
+
+        dropSelf(ModBlocks.RAW_LEAD_BLOCK);
+        dropSelf(ModBlocks.LEAD_BLOCK);
 
         dropSelf(ModBlocks.AMETHYST_PILLAR);
         dropSelf(ModBlocks.CITRINE_PILLAR);

@@ -36,6 +36,9 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
 
                 .add(ModBlockItemsId.GALENA_ORE)
                 .add(ModBlockItemsId.DEEPSLATE_GALENA)
+                .add(ModBlockItemsId.RAW_LEAD_BLOCK)
+                .add(ModBlockItemsId.LEAD_BLOCK)
+
 
                 .add(ModBlockItemsId.ROCK_SALT)
                 .add(ModBlockItemsId.SALT_BLOCK)
@@ -109,7 +112,11 @@ public class RegnumLapideumBlockTagProvider extends FabricTagsProvider.BlockTags
                 // Cualquier cosa mayor que 4 pero menor que 6
                 .add(ModBlockItemsId.CHRYSOCOLLAORE)
                 .add(ModBlockItemsId.BAUXITE)
+
+                .add(ModBlockItemsId.GALENA_ORE)
                 .add(ModBlockItemsId.DEEPSLATE_GALENA)
+                .add(ModBlockItemsId.RAW_LEAD_BLOCK)
+                .add(ModBlockItemsId.LEAD_BLOCK)
 
                 .add(ModBlockItemsId.STIBNITE)
                 .add(ModBlockItemsId.SALT_BLOCK);

@@ -38,6 +38,7 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.IRON_BALL, "Iron ball");
 
         translationBuilder.add(ModItems.LEAD_INGOT, "Lead Ingot");
+        translationBuilder.add(ModItems.LEAD_NUGGET, "Lead Nugget");
 
         translationBuilder.add(ModItems.MINERAL_ADDON_TEMPLATE, "Mineral Addition Template");
         translationBuilder.add(ModItems.MINERAL_SHARD, "Mineral Shard");
@@ -156,10 +157,12 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ModBlocks.GALENA_ORE, "Galena Ore");
 
+
         translationBuilder.add(Blocks.IRON_ORE, "Hematite Ore");
 
         translationBuilder.add(ModBlocks.LARGE_CITRINE_BUD, "Large Citrine Bud");
         translationBuilder.add(ModBlocks.LARGE_ROSE_BUD, "Large Rose Bud");
+        translationBuilder.add(ModBlocks.LEAD_BLOCK, "Lead Block");
 
         translationBuilder.add(ModBlocks.MEDIUM_CITRINE_BUD, "Medium Citrine Bud");
         translationBuilder.add(ModBlocks.MEDIUM_ROSE_BUD, "Medium Rose Bud");
@@ -173,6 +176,7 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModBlocks.PYRITE_BLOCK, "Block of Pyrite");
         translationBuilder.add(ModBlocks.PYRITE_ORE, "Pyrite Ore");
 
+
         // ================ R =======================0
         translationBuilder.add(ModBlocks.R_QUARTZ_BRICKS, "Rose Quartz Bricks");
         translationBuilder.add(ModBlocks.R_QUARTZ_PILLAR, "Rose Quartz Pillar");
@@ -185,9 +189,12 @@ public class RegnumLapideumEnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModBlocks.ROSE_QUARTZ_PILLAR, "Rose Pillar");
 
         translationBuilder.add(Blocks.RAW_IRON_BLOCK, "Raw Hematite Block");
+        translationBuilder.add(ModBlocks.RAW_LEAD_BLOCK, "Raw Galena Block");
+
         translationBuilder.add(ModBlocks.ROCK_SALT, "Rock Salt");
         translationBuilder.add(ModBlocks.ROSE_QUARTZ_CLUSTER, "Rose Quartz Cluster");
         translationBuilder.add(ModBlocks.ROSE_QUARTZ, "Block of Rose Quartz");
+
 
         // ================ S ======================
         translationBuilder.add(ModBlocks.SALT_BLOCK, "Salt Block");
